@@ -226,6 +226,11 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 
 
 /* keranjang dan pembayaran */
+.struk{width:100%;text-align:left;background:#fffaf3;color:#3b2a1d;border-radius:12px;padding:16px;font:500 13.5px/1.5 var(--f-body);display:grid;gap:6px}
+.struk h5{margin:0;text-align:center;font:600 18px var(--f-display)}
+.struk .sr{display:flex;justify-content:space-between;gap:10px}
+.struk hr{border:0;border-top:1px dashed #b89a7c;margin:4px 0}
+.struk .sb{font-weight:700;font-size:15px}
 .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:var(--forest-d);color:#fff;padding:10px 18px;border-radius:999px;font:600 14px var(--f-body);opacity:0;pointer-events:none;transition:all .25s;z-index:80;max-width:90vw;text-align:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .cartbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--forest);background:transparent;color:var(--forest);cursor:pointer;display:grid;place-items:center;flex:none;transition:all .15s}
@@ -554,6 +559,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
       <p class="ck-note" id="minNote" style="color:var(--amber-l);font-weight:600"></p>
       <form class="fields" id="form" autocomplete="off" style="margin-top:18px">
         <label>Nama<input id="fNama" type="text" placeholder="Nama kamu" maxlength="60"></label>
+        <label>No. HP / WhatsApp<input id="fHp" type="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890" maxlength="20" autocomplete="tel"></label>
         <label>Ambil di cabang
           <select id="fCabang">
             <option value="">Belum memilih</option>
@@ -585,6 +591,10 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
         <h4 id="doneTitle">Pesanan tercatat</h4>
         <div class="done-code" id="doneCode"></div>
         <p id="doneText"></p>
+        <div class="struk" id="struk"></div>
+        <button type="button" class="btn btn-chili" id="strukShare" style="width:100%">Kirim struk PDF ke WhatsApp</button>
+        <button type="button" class="pay-dl" id="strukDl">Unduh struk PDF</button>
+        <p class="ck-note" id="strukNote"></p>
         <a class="btn btn-gold" id="doneWa" href="#" target="_blank" rel="noopener">Buka WhatsApp</a>
         <button type="button" class="st-view" id="doneClose">Tutup dan pesan lagi</button>
       </div>
@@ -739,7 +749,8 @@ function boot(){
   var lines=document.getElementById("lines"), total=document.getElementById("total"), send=document.getElementById("send");
   var fNama=document.getElementById("fNama"), fCabang=document.getElementById("fCabang"), fCatatan=document.getElementById("fCatatan"), ckErr=document.getElementById("ckErr");
   var stepCart=document.getElementById("stepCart"), stepPay=document.getElementById("stepPay"), stepDone=document.getElementById("stepDone"), drTitle=document.getElementById("drTitle");
-  var pending=null, qris=null;
+  var pending=null, qris=null, receipt=null, fHp=document.getElementById("fHp");
+  function normHp(v){ var d=String(v||"").replace(/[^0-9]/g,""); if(d.indexOf("62")===0) d=d; else if(d.charAt(0)==="0") d="62"+d.slice(1); else if(d.charAt(0)==="8") d="62"+d; return /^62[0-9]{8,13}$/.test(d)?d:""; }
   function cartData(){
     var items=[],sum=0,cnt=0,txt=[];
     MENU.forEach(function(m){
@@ -784,10 +795,55 @@ function boot(){
     if(a==="+") s.q+=1; else if(a==="-") s.q = s.q<=(m.min||1)?0:s.q-1; else s.q=0;
     summary();
   });
-  [fNama,fCabang,fCatatan].forEach(function(el){ el.addEventListener("input",function(){ ckErr.textContent=""; }); el.addEventListener("change",function(){ ckErr.textContent=""; }); });
+  [fNama,fHp,fCabang,fCatatan].forEach(function(el){ el.addEventListener("input",function(){ ckErr.textContent=""; }); el.addEventListener("change",function(){ ckErr.textContent=""; }); });
   document.querySelectorAll('input[name="pm"]').forEach(function(r){ r.addEventListener("change",summary); });
   document.getElementById("form").addEventListener("submit",function(e){e.preventDefault()});
   buildCats(); build(); summary();
+
+
+  /* struk */
+  var NAMA_USAHA="Udang Keju Mas Senno";
+  function fmtTgl(d){ try{ return d.toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }catch(e){ return String(d); } }
+  function statusTxt(r){ return r.method==="qris" ? "QRIS (menunggu dicek admin)" : "Bayar tunai di cabang"; }
+  function renderStruk(){
+    var r=receipt; if(!r) return; var h='<h5>'+NAMA_USAHA+'</h5><div class="sr"><span>Kode</span><b>'+esc2(r.code)+'</b></div><div class="sr"><span>Waktu</span><span>'+esc2(fmtTgl(r.at))+'</span></div><div class="sr"><span>Nama</span><span>'+esc2(r.name)+'</span></div><div class="sr"><span>No. HP</span><span>+'+esc2(r.phone)+'</span></div><div class="sr"><span>Ambil di</span><span>Cabang '+esc2(r.branch)+'</span></div><hr>';
+    r.items.forEach(function(i){ h+='<div class="sr"><span>'+i.q+' x '+esc2(i.n)+(i.o?' ('+esc2(i.o)+')':'')+'</span><span>'+rp(i.sub)+'</span></div>'; });
+    h+='<hr><div class="sr sb"><span>Total</span><span>'+rp(r.total)+'</span></div><div class="sr"><span>Pembayaran</span><span>'+esc2(statusTxt(r))+'</span></div>'+(r.note?'<div class="sr"><span>Catatan</span><span>'+esc2(r.note)+'</span></div>':'');
+    document.getElementById("struk").innerHTML=h;
+    document.getElementById("strukNote").textContent="Simpan struk PDF ini. Kirim ke WhatsApp admin agar pesananmu diproses.";
+  }
+  function loadPdfLib(){ return new Promise(function(ok,no){ if(window.jspdf) return ok(); var sc=document.createElement("script"); sc.src="js/jspdf.umd.min.js"; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc); }); }
+  function makePdf(r){
+    return loadPdfLib().then(function(){
+      var W=80, lh=5.2, n=r.items.length, H=95+n*lh*1.6+(r.note?12:0);
+      var doc=new window.jspdf.jsPDF({unit:"mm",format:[W,H]}); var y=10, L=5, R=W-5;
+      function ctr(t,sz,b){ doc.setFontSize(sz); doc.setFont("helvetica",b?"bold":"normal"); doc.text(t,W/2,y,{align:"center"}); y+=lh+1; }
+      function row(a,b,bold){ doc.setFontSize(9); doc.setFont("helvetica",bold?"bold":"normal"); var w=doc.splitTextToSize(a,R-L-26); doc.text(w,L,y); doc.text(b,R,y,{align:"right"}); y+=lh*w.length; }
+      function line(){ doc.setDrawColor(150); doc.setLineDashPattern([1,1],0); doc.line(L,y-2,R,y-2); y+=2; }
+      ctr(NAMA_USAHA,13,true); ctr("Struk Pemesanan",9,false); line();
+      row("Kode",r.code,true); row("Waktu",fmtTgl(r.at)); row("Nama",r.name); row("No. HP","+"+r.phone); row("Ambil di","Cabang "+r.branch); line();
+      r.items.forEach(function(i){ row(i.q+" x "+i.n+(i.o?" ("+i.o+")":""),rp(i.sub).replace(/\u00a0/g," ")); });
+      line(); row("TOTAL",rp(r.total).replace(/\u00a0/g," "),true); row("Pembayaran",statusTxt(r));
+      if(r.note) row("Catatan",r.note);
+      y+=3; doc.setFontSize(8); doc.setFont("helvetica","normal"); doc.text("Terima kasih sudah memesan!",W/2,y,{align:"center"}); y+=4; doc.text("udangkejumassenno.my.id",W/2,y,{align:"center"});
+      return doc.output("blob");
+    });
+  }
+  function pdfName(r){ return "Struk-"+r.code+".pdf"; }
+  function downloadPdf(blob,name){ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500); }
+  document.getElementById("strukDl").onclick=function(){ if(!receipt) return; makePdf(receipt).then(function(b){ downloadPdf(b,pdfName(receipt)); }).catch(function(){ document.getElementById("strukNote").textContent="PDF gagal dibuat. Coba lagi."; }); };
+  document.getElementById("strukShare").onclick=function(){
+    if(!receipt) return; var r=receipt, note=document.getElementById("strukNote");
+    makePdf(r).then(function(b){
+      var f=new File([b],pdfName(r),{type:"application/pdf"});
+      if(navigator.canShare && navigator.canShare({files:[f]})){
+        return navigator.share({files:[f],title:"Struk "+r.code,text:"Struk pesanan "+r.code+" - "+NAMA_USAHA+"\nTotal "+rp(r.total)}).catch(function(e){ if(e&&e.name!=="AbortError") throw e; });
+      }
+      downloadPdf(b,pdfName(r));
+      note.textContent="PDF terunduh. Di WhatsApp yang terbuka, tekan lampirkan lalu pilih file "+pdfName(r)+".";
+      window.open(document.getElementById("doneWa").href,"_blank");
+    }).catch(function(){ note.textContent="Struk gagal dibuat. Coba lagi."; });
+  };
 
   /* alur pembayaran */
   function newCode(){ var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="MS-",r=new Uint8Array(5); (window.crypto||window.msCrypto).getRandomValues(r); for(var i=0;i<5;i++) o+=A[r[i]%A.length]; return o; }
@@ -802,25 +858,27 @@ function boot(){
   function buildMsg(c,code,method){
     var nm=fNama.value.trim();
     var head = method==="qris" ? "Halo Mas Senno, saya sudah membayar pesanan "+code+" lewat QRIS." : "Halo Mas Senno, saya mau pesan ("+code+"), bayar tunai saat ambil:";
-    return head+"\n"+c.txt.join("\n")+"\nTotal: "+rp(c.sum)+(nm?"\nNama: "+nm:"")+(fCabang.value?"\nAmbil di: Cabang "+fCabang.value:"")+(fCatatan.value.trim()?"\nCatatan: "+fCatatan.value.trim():"")+
+    return head+"\n"+c.txt.join("\n")+"\nTotal: "+rp(c.sum)+(nm?"\nNama: "+nm:"")+"\nNo. HP: +"+normHp(fHp.value)+(fCabang.value?"\nAmbil di: Cabang "+fCabang.value:"")+(fCatatan.value.trim()?"\nCatatan: "+fCatatan.value.trim():"")+
       (method==="qris"?"\nBukti pembayaran saya lampirkan di chat ini. Mohon dicek. Terima kasih.":"\nMohon konfirmasi stok. Terima kasih.");
   }
   function validate(c){
     if(!c.cnt) return "Keranjang masih kosong.";
     if(!minOk(c.sum)) return "Minimal belanja "+rp(CONFIG.minOrder)+".";
     if(!fNama.value.trim()) return "Isi nama kamu dulu.";
+    if(!normHp(fHp.value)) return "Isi nomor HP/WhatsApp yang benar, contoh 0812 3456 7890.";
     if(!fCabang.value) return "Pilih cabang pengambilan.";
     return "";
   }
   function finish(method,c){
     var code=pending||newCode(); pending=null;
     var msg=buildMsg(c,code,method), url=wa(msg);
-    sbPost("orders",{code:code,customer_name:fNama.value.trim()||null,branch:fCabang.value||null,note:fCatatan.value.trim()||null,items:c.items,total:c.sum,payment_method:method,pay_status:method==="qris"?"menunggu":"belum"});
+    receipt={code:code,method:method,name:fNama.value.trim(),phone:normHp(fHp.value),branch:fCabang.value,note:fCatatan.value.trim(),items:c.items,total:c.sum,at:new Date()};
+    sbPost("orders",{code:code,phone:receipt.phone,customer_name:fNama.value.trim()||null,branch:fCabang.value||null,note:fCatatan.value.trim()||null,items:c.items,total:c.sum,payment_method:method,pay_status:method==="qris"?"menunggu":"belum"});
     var w=window.open(url,"_blank");
     document.getElementById("doneCode").textContent=code;
     document.getElementById("doneTitle").textContent= method==="qris" ? "Pembayaran menunggu dicek" : "Pesanan tercatat";
     document.getElementById("doneText").textContent= method==="qris" ? "Kirim bukti pembayaran di chat WhatsApp bersama kode pesanan ini. Admin akan mengecek dan mengonfirmasi pesananmu." : "Admin akan mengonfirmasi stok lewat WhatsApp. Bayar tunai saat mengambil pesanan di cabang.";
-    var dw=document.getElementById("doneWa"); dw.href=url;
+    var dw=document.getElementById("doneWa"); dw.href=url; renderStruk();
     MENU.forEach(function(m){ state[m.id].q=0; });
     showStep("done"); summary(); if(list.length) render();
     return w;

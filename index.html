@@ -82,10 +82,8 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 .hero .meta li{font-weight:600;font-size:14.5px;color:#f5d9bf;display:flex;align-items:center;gap:8px}
 .hero .meta li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber)}
 .plate{position:relative;justify-self:center;width:min(460px,100%)}
-.plate img.main{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--sand);box-shadow:0 40px 60px -30px rgba(0,0,0,.6);animation:spin 28s linear infinite;cursor:grab}
-.plate:hover img.main{animation-play-state:paused}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.plate img.main{animation:none}}
+.plate img.main{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--sand);box-shadow:0 40px 60px -30px rgba(0,0,0,.6);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;will-change:transform}
+.plate img.main.drag{cursor:grabbing}
 .plate img.badge{position:absolute;left:-18px;bottom:-18px;width:104px;height:104px;border-radius:50%;border:5px solid var(--forest);box-shadow:0 12px 24px -10px rgba(0,0,0,.5);object-fit:cover}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:44px;color:var(--sand)}
@@ -562,6 +560,21 @@ function loadRemote(done){
   }).catch(go);
 }
 loadRemote(boot);
+
+/* piring putar: berputar pelan, bisa diputar dengan jari atau kursor */
+(function(){
+  var el=document.querySelector('.plate img.main'); if(!el) return;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var base=still?0:360/28, ang=0, vel=base, drag=false, last=0, lastA=0, lastT=0;
+  function pa(e){var r=el.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI}
+  el.addEventListener('dragstart',function(e){e.preventDefault()});
+  el.addEventListener('pointerdown',function(e){drag=true;el.classList.add('drag');lastA=pa(e);lastT=performance.now();vel=0;try{el.setPointerCapture(e.pointerId)}catch(x){}});
+  el.addEventListener('pointermove',function(e){if(!drag)return;var a=pa(e),d=a-lastA;if(d>180)d-=360;if(d<-180)d+=360;var t=performance.now(),dt=Math.max(t-lastT,1);ang+=d;vel=d/dt*1000*.6+vel*.4;lastA=a;lastT=t;el.style.transform='rotate('+ang+'deg)'});
+  function up(){if(!drag)return;drag=false;el.classList.remove('drag');if(performance.now()-lastT>120)vel=0}
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  function tick(t){var dt=Math.min((t-last)/1000||0,.05);last=t;if(!drag){vel+=(base-vel)*Math.min(dt*1.6,1);ang+=vel*dt;el.style.transform='rotate('+ang+'deg)'}requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>

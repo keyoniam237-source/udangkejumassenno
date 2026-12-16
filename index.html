@@ -237,7 +237,11 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
   v.addEventListener('error',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   var p=v.play(); if(p&&p.catch)p.catch(function(){close()});
-  setTimeout(function(){if(!done&&v.readyState<2&&v.currentTime===0)close()},6000);
+  setTimeout(function(){if(!done&&v.currentTime<0.2)close()},3500);
+  var last=-1,stuck=0;
+  var wd=setInterval(function(){if(done){clearInterval(wd);return}
+    if(v.currentTime===last&&!v.ended){if(++stuck>=4)close()}else{stuck=0;last=v.currentTime}},1000);
+  setTimeout(close,15000);
 })();
 </script>
 

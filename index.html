@@ -362,7 +362,13 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 <script>
 (function(){
   var box=document.getElementById('intro'),v=document.getElementById('introVid');
-  (function(){ var px=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1), big=px>=1200 && (!navigator.connection || !/(^|-)2g|3g/.test(navigator.connection.effectiveType||'')); v.src= big ? 'img/intro2-hd.mp4' : 'img/intro2-720.mp4'; })();
+  (function(){
+    var px=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1), c=navigator.connection||{}, slow=/(^|-)2g|3g/.test(c.effectiveType||'')||c.saveData===true;
+    var tier = slow ? 'img/intro2-720.mp4' : px>=3000 && (!c.effectiveType||c.effectiveType==='4g') && (c.downlink==null||c.downlink>=8) ? 'img/intro2-4k.mp4' : px>=1200 ? 'img/intro2-hd.mp4' : 'img/intro2-720.mp4';
+    v.addEventListener('error',function(){ if(/4k/.test(v.src)){ v.src='img/intro2-hd.mp4'; v.load(); try{ v.play(); }catch(e){} } },{once:true});
+    if(/4k/.test(tier)) v.poster='img/intro2-poster-4k.jpg';
+    v.src=tier;
+  })();
   var seen=false;
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(seen||calm){box.remove();return}

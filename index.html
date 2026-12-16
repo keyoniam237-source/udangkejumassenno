@@ -351,6 +351,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 
 /* bar pesanan */
 .cartbar{position:fixed;left:12px;right:12px;bottom:14px;z-index:60;max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--forest-d);color:#fff;border-radius:16px;padding:10px 10px 10px 22px;box-shadow:0 18px 36px -14px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12)}
+.cartbar{transform:translateY(140%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .25s,visibility .35s}
+.cartbar.on{transform:none;opacity:1;visibility:visible;pointer-events:auto}
 .cartbar .t{font-weight:600;line-height:1.25}
 .cartbar .t small{display:block;font-weight:500;color:#e0b58c;font-size:13px}
 .cartbar .btn{min-height:44px;padding:10px 20px;font-size:14.5px;box-shadow:none;background:var(--amber);color:var(--forest-d)}
@@ -826,6 +828,7 @@ function boot(){
     send.textContent = payMethod()==="qris" ? "Lanjut ke pembayaran" : "Kirim pesanan ke WhatsApp";
     if(list.length) renderBuy();
     var dc=document.getElementById("drCount"); if(dc) dc.textContent=c.cnt?c.cnt:"";
+    document.getElementById("cartbar").classList.toggle("on",c.cnt>0);
     var hb=document.getElementById("hdCount"); if(hb){ hb.textContent=c.cnt; hb.hidden=!c.cnt; }
     if(!c.cnt && !stepCart.hidden===false && !stepDone.hidden===false) {}
   }

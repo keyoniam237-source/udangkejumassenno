@@ -258,12 +258,13 @@ async function branches(){
   $("view").innerHTML='<div class="top"><h2>Cabang</h2><button class="btn" id="addBr">+ Tambah cabang</button></div><div class="list" id="brs"></div>';
   function row(b){
     var d=document.createElement("article"); d.className="card";
-    d.innerHTML='<div class="grid3"><label>Nama cabang<input data-f="name" maxlength="40" value="'+esc(b.name)+'"></label><label>Alamat atau area<input data-f="address" maxlength="120" value="'+esc(b.address)+'"></label><label>Urutan<input type="number" data-f="sort" value="'+b.sort+'"></label></div>'+
+    d.innerHTML='<div class="grid3"><label>Nama cabang<input data-f="name" maxlength="40" value="'+esc(b.name)+'"></label><label>Alamat atau area<input data-f="address" maxlength="120" value="'+esc(b.address)+'"></label><label>Urutan<input type="number" data-f="sort" value="'+b.sort+'"></label></div><label class="inl" style="display:block;margin-top:10px">Link Google Maps (disarankan)<input data-f="maps_url" maxlength="500" placeholder="https://maps.app.goo.gl/..." value="'+esc(b.maps_url||"")+'"><small style="display:block;color:var(--muted);margin-top:4px">Buka lokasi cabang di Google Maps, tekan Bagikan, salin link, lalu tempel di sini. Kalau kosong, web mencari otomatis dari nama cabang.</small></label>'+
       '<div class="actions"><label class="inl"><input type="checkbox" data-f="active" '+(b.active?'checked':'')+'> Tampil di web</label><button class="btn" data-save>Simpan</button><button class="btn danger" data-del>Hapus</button><span data-st></span></div>';
     var st=d.querySelector("[data-st]");
     d.querySelector("[data-save]").onclick=async function(){
-      var v={name:d.querySelector('[data-f="name"]').value.trim(),address:d.querySelector('[data-f="address"]').value.trim()||"Surakarta",sort:parseInt(d.querySelector('[data-f="sort"]').value,10)||0,active:d.querySelector('[data-f="active"]').checked};
+      var v={name:d.querySelector('[data-f="name"]').value.trim(),address:d.querySelector('[data-f="address"]').value.trim()||"Surakarta",sort:parseInt(d.querySelector('[data-f="sort"]').value,10)||0,active:d.querySelector('[data-f="active"]').checked,maps_url:(d.querySelector('[data-f="maps_url"]').value.trim()||null)};
       if(!v.name){ flash(st,false,"Nama wajib diisi."); return; }
+      if(v.maps_url&&!/^https:\/\//i.test(v.maps_url)){ flash(st,false,"Link Maps harus diawali https://"); return; }
       var x=b.id?await sb.from("branches").update(v).eq("id",b.id):await sb.from("branches").insert(v);
       if(x.error) flash(st,false,"Gagal menyimpan"); else { flash(st,true,"Tersimpan."); if(!b.id) setTimeout(branches,600); }
     };

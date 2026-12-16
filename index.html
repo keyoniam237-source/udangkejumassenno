@@ -183,8 +183,11 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 
 /* cabang */
 .branches{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.br{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:16px}
+.br{text-decoration:none;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:16px}
+.br:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:0 10px 22px -14px rgba(94,45,18,.5)}
+.br:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .br svg{width:30px;height:30px;color:var(--amber);flex:none}
+.br em{display:block;margin-top:4px;font:600 12.5px var(--f-body,inherit);font-style:normal;color:var(--forest)}
 .br b{display:block;font:600 20px var(--f-display);color:var(--forest)}
 .br span{font-size:14px;color:var(--muted)}
 @media (max-width:860px){.branches{grid-template-columns:1fr 1fr}}
@@ -376,12 +379,12 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
     <h2>Enam titik di Surakarta</h2>
     <p class="lead" id="cLead">Pilih cabang pengambilan saat memesan. Tanyakan jam buka dan stok hari ini ke admin.</p>
     <div class="branches">
-      <div class="br"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Cemani</b><span>Surakarta</span></div></div>
-      <div class="br"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Cuplik</b><span>Surakarta</span></div></div>
-      <div class="br"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Daleman</b><span>Surakarta</span></div></div>
-      <div class="br"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Gawok</b><span>Surakarta</span></div></div>
-      <div class="br"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>UMS</b><span>Surakarta</span></div></div>
-      <div class="br"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>UNS</b><span>Surakarta</span></div></div>
+      <a class="br" href="https://www.google.com/maps/search/?api=1&amp;query=Udang+Keju+Mas+Senno+Cemani+Surakarta" target="_blank" rel="noopener" aria-label="Buka Cemani di Google Maps"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Cemani</b><span>Surakarta</span><em>Buka di Google Maps</em></div></a>
+      <a class="br" href="https://www.google.com/maps/search/?api=1&amp;query=Udang+Keju+Mas+Senno+Cuplik+Surakarta" target="_blank" rel="noopener" aria-label="Buka Cuplik di Google Maps"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Cuplik</b><span>Surakarta</span><em>Buka di Google Maps</em></div></a>
+      <a class="br" href="https://www.google.com/maps/search/?api=1&amp;query=Udang+Keju+Mas+Senno+Daleman+Surakarta" target="_blank" rel="noopener" aria-label="Buka Daleman di Google Maps"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Daleman</b><span>Surakarta</span><em>Buka di Google Maps</em></div></a>
+      <a class="br" href="https://www.google.com/maps/search/?api=1&amp;query=Udang+Keju+Mas+Senno+Gawok+Surakarta" target="_blank" rel="noopener" aria-label="Buka Gawok di Google Maps"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Gawok</b><span>Surakarta</span><em>Buka di Google Maps</em></div></a>
+      <a class="br" href="https://www.google.com/maps/search/?api=1&amp;query=Udang+Keju+Mas+Senno+UMS+Surakarta" target="_blank" rel="noopener" aria-label="Buka UMS di Google Maps"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>UMS</b><span>Surakarta</span><em>Buka di Google Maps</em></div></a>
+      <a class="br" href="https://www.google.com/maps/search/?api=1&amp;query=Udang+Keju+Mas+Senno+UNS+Surakarta" target="_blank" rel="noopener" aria-label="Buka UNS di Google Maps"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>UNS</b><span>Surakarta</span><em>Buka di Google Maps</em></div></a>
     </div>
   </div>
 </section>
@@ -460,6 +463,11 @@ var MENU = [
    base:500, min:5, unit:"pcs"}
 ];
 
+function esc2(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function mapsHref(b){
+  if(b.maps_url&&/^https:\/\//i.test(b.maps_url)) return esc2(b.maps_url);
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Udang Keju Mas Senno "+b.name+" "+(b.address||"Surakarta"));
+}
 function boot(){
   var rp=function(n){return "Rp"+Math.round(n).toLocaleString("id-ID")};
   var wa=function(m){return "https://wa.me/"+CONFIG.wa+"?text="+encodeURIComponent(m)};
@@ -581,7 +589,7 @@ function sbPost(t,row){
 function loadRemote(done){
   var fin=false, go=function(){ if(!fin){ fin=true; done(); } };
   setTimeout(go,4000);
-  Promise.all([sbGet("menu_items?select=*&active=eq.true&order=sort"),sbGet("branches?select=name,address&active=eq.true&order=sort"),sbGet("site_settings?select=key,value"),sbGet("faqs?select=question,answer&active=eq.true&order=sort")]).then(function(r){
+  Promise.all([sbGet("menu_items?select=*&active=eq.true&order=sort"),sbGet("branches?select=name,address,maps_url&active=eq.true&order=sort"),sbGet("site_settings?select=key,value"),sbGet("faqs?select=question,answer&active=eq.true&order=sort")]).then(function(r){
     if(r[0].length){ MENU=r[0].map(function(x){ return {id:x.id,name:x.name,cat:x.cat,img:x.image,desc:x.description,base:x.base_price,opts:x.options,tops:x.toppings,flavors:x.flavors,toppicks:x.topping_picks,min:x.min_qty>1?x.min_qty:0,unit:x.unit}; }); }
     var st={}; r[2].forEach(function(x){ st[x.key]=x.value; });
     if(st.wa) CONFIG.wa=st.wa;
@@ -600,7 +608,7 @@ function loadRemote(done){
     if(r[1].length){
       var sel=document.getElementById("fCabang"); sel.innerHTML='<option value="">Belum memilih</option>'+r[1].map(function(b){return '<option>'+b.name+'</option>'}).join("");
       var pin=document.querySelector(".br svg").outerHTML;
-      document.querySelector(".branches").innerHTML=r[1].map(function(b){return '<div class="br">'+pin+'<div><b>'+b.name+'</b><span>'+b.address+'</span></div></div>'}).join("");
+      document.querySelector(".branches").innerHTML=r[1].map(function(b){return '<a class="br" href="'+mapsHref(b)+'" target="_blank" rel="noopener" aria-label="Buka '+esc2(b.name)+' di Google Maps">'+pin+'<div><b>'+esc2(b.name)+'</b><span>'+esc2(b.address)+'</span><em>Buka di Google Maps</em></div></a>'}).join("");
     }
     go();
   }).catch(go);

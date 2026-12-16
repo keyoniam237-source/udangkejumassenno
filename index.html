@@ -228,8 +228,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
   <div class="wrap">
     <div>
       <p class="eyebrow">Camilan dan dimsum dari Surakarta</p>
-      <h1>Udang keju dan dimsum <em>keju lumer</em> dari Surakarta.</h1>
-      <p class="sub">Udang keju, dimsum, lumpia udang, chikuro dan camilan lain dari Mas Senno. Pilih menu, kirim pesanan lewat WhatsApp, lalu ambil di cabang pilihanmu.</p>
+      <h1 id="hTitle">Udang keju dan dimsum <em>keju lumer</em> dari Surakarta.</h1>
+      <p class="sub" id="hSub">Udang keju, dimsum, lumpia udang, chikuro dan camilan lain dari Mas Senno. Pilih menu, kirim pesanan lewat WhatsApp, lalu ambil di cabang pilihanmu.</p>
       <div class="cta">
         <a class="btn btn-chili" href="#menu">Lihat menu</a>
         <a class="btn btn-out" href="#reseller">Jadi reseller</a>
@@ -261,7 +261,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
         <h3>Pesanan kamu</h3>
         <ul class="lines" id="lines"></ul>
         <div class="tot"><span>Perkiraan total</span><strong id="total">Rp0</strong></div>
-        <p class="ck-note">Stok dan total akhir dikonfirmasi admin lewat WhatsApp.</p>
+        <p class="ck-note" id="ckNote">Stok dan total akhir dikonfirmasi admin lewat WhatsApp.</p>
+        <p class="ck-note" id="minNote" style="color:var(--amber-l);font-weight:600"></p>
       </div>
       <form class="fields" id="form" autocomplete="off">
         <label>Nama<input id="fNama" type="text" placeholder="Nama kamu"></label>
@@ -296,7 +297,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
     <div>
       <p class="eyebrow">Program reseller</p>
       <h2>Jual lagi camilan Mas Senno</h2>
-      <p class="lead">Ingin menjual lagi produk Mas Senno? Hubungi admin lewat WhatsApp untuk harga reseller dan cara pemesanannya.</p>
+      <p class="lead" id="rLead">Ingin menjual lagi produk Mas Senno? Hubungi admin lewat WhatsApp untuk harga reseller dan cara pemesanannya.</p>
       <form class="rform" id="rform" autocomplete="off">
         <label>Nama<input id="rNama" type="text" maxlength="80" placeholder="Nama kamu atau usaha" required></label>
         <label>Nomor WhatsApp<input id="rWa" type="tel" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx" required></label>
@@ -326,7 +327,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
   <div class="wrap">
     <p class="eyebrow">Cabang</p>
     <h2>Enam titik di Surakarta</h2>
-    <p class="lead">Pilih cabang pengambilan saat memesan. Tanyakan jam buka dan stok hari ini ke admin.</p>
+    <p class="lead" id="cLead">Pilih cabang pengambilan saat memesan. Tanyakan jam buka dan stok hari ini ke admin.</p>
     <div class="branches">
       <div class="br"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Cemani</b><span>Surakarta</span></div></div>
       <div class="br"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 29s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><div><b>Cuplik</b><span>Surakarta</span></div></div>
@@ -342,7 +343,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
   <div class="wrap">
     <p class="eyebrow">Pertanyaan umum</p>
     <h2>Yang sering ditanyakan</h2>
-    <div class="faq">
+    <div class="faq" id="faqList">
       <details><summary>Bagaimana cara memesan?</summary><p>Pilih menu dan jumlah di bagian Menu, isi nama serta cabang pengambilan, lalu tekan Kirim pesanan ke WhatsApp. Admin akan mengonfirmasi stok dan total.</p></details>
       <details><summary>Apa bedanya isi 2, isi 3, isi 4 dan frozen?</summary><p>Isi 2, isi 3 dan isi 4 adalah pilihan porsi dengan jumlah potong berbeda. Frozen dijual per pcs.</p></details>
       <details><summary>Apakah bisa jadi reseller?</summary><p>Bisa. Hubungi admin lewat tombol di bagian Reseller untuk mendapat harga reseller dan aturan pemesanan.</p></details>
@@ -363,8 +364,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
       <h3>Hubungi kami</h3>
       <ul>
         <li><a data-wa data-msg="Halo Mas Senno, saya mau tanya menu." href="https://wa.me/62895331010707">WhatsApp 0895-3310-10707</a></li>
-        <li><a href="https://www.instagram.com/udangkejumassenno" target="_blank" rel="noopener">Instagram @udangkejumassenno</a></li>
-        <li><a href="https://www.tiktok.com/@udangkejumasenno" target="_blank" rel="noopener">TikTok @udangkejumasenno</a></li>
+        <li><a id="lnkIg" href="https://www.instagram.com/udangkejumassenno" target="_blank" rel="noopener">Instagram @udangkejumassenno</a></li>
+        <li><a id="lnkTt" href="https://www.tiktok.com/@udangkejumasenno" target="_blank" rel="noopener">TikTok @udangkejumasenno</a></li>
       </ul>
     </div>
     <div>
@@ -440,7 +441,7 @@ function boot(){
     MENU.forEach(function(m){
       if(activeCat!=="Semua" && m.cat!==activeCat) return;
       var s=state[m.id], el=document.createElement("article"); el.className="item";
-      var ph = m.img ? '<img src="'+PHOTO+m.img+'" alt="'+m.name+'" loading="lazy">' : glyph;
+      var ph = m.img ? '<img src="'+(/^https?:/.test(m.img)?m.img:PHOTO+m.img)+'" alt="'+m.name.replace(/"/g,'&quot;')+'" loading="lazy">' : glyph;
       var ctrl="";
       if(m.opts){ ctrl+='<select data-k="o" aria-label="Pilihan '+m.name+'">'+m.opts.map(function(o,i){return '<option value="'+i+'"'+(s.o===i?' selected':'')+'>'+o.l+' ('+rp(o.p)+')</option>'}).join("")+'</select>'; }
       if(m.flavors){ ctrl+='<select data-k="f" aria-label="Rasa '+m.name+'">'+m.flavors.map(function(o,i){return '<option value="'+i+'"'+(s.f===i?' selected':'')+'>Rasa '+o+'</option>'}).join("")+'</select>'; }
@@ -493,8 +494,10 @@ function boot(){
       (fNama.value.trim()?"\nNama: "+fNama.value.trim():"")+
       (fCabang.value?"\nAmbil di: Cabang "+fCabang.value:"")+
       (fCatatan.value.trim()?"\nCatatan: "+fCatatan.value.trim():"")+"\nMohon konfirmasi stok. Terima kasih.";
-    if(cnt){ send.href=wa(msg); send.setAttribute("aria-disabled","false"); } else { send.href="#menu"; send.setAttribute("aria-disabled","true"); send.removeAttribute("target"); }
-    if(cnt) send.target="_blank";
+    var minOk = !(CONFIG.minOrder>0 && sum<CONFIG.minOrder);
+    var mn=document.getElementById("minNote"); mn.textContent = (cnt && !minOk) ? "Minimal belanja "+rp(CONFIG.minOrder)+". Tambah pesananmu untuk melanjutkan." : "";
+    if(cnt && minOk){ send.href=wa(msg); send.setAttribute("aria-disabled","false"); } else { send.href="#menu"; send.setAttribute("aria-disabled","true"); send.removeAttribute("target"); }
+    if(cnt && minOk) send.target="_blank";
   }
   [fNama,fCabang,fCatatan].forEach(function(el){ el.addEventListener("input",summary); el.addEventListener("change",summary); });
   document.getElementById("form").addEventListener("submit",function(e){e.preventDefault()});
@@ -531,10 +534,21 @@ function sbPost(t,row){
 function loadRemote(done){
   var fin=false, go=function(){ if(!fin){ fin=true; done(); } };
   setTimeout(go,4000);
-  Promise.all([sbGet("menu_items?select=*&active=eq.true&order=sort"),sbGet("branches?select=name,address&active=eq.true&order=sort"),sbGet("site_settings?select=key,value")]).then(function(r){
+  Promise.all([sbGet("menu_items?select=*&active=eq.true&order=sort"),sbGet("branches?select=name,address&active=eq.true&order=sort"),sbGet("site_settings?select=key,value"),sbGet("faqs?select=question,answer&active=eq.true&order=sort")]).then(function(r){
     if(r[0].length){ MENU=r[0].map(function(x){ return {id:x.id,name:x.name,cat:x.cat,img:x.image,desc:x.description,base:x.base_price,opts:x.options,tops:x.toppings,flavors:x.flavors,toppicks:x.topping_picks,min:x.min_qty>1?x.min_qty:0,unit:x.unit}; }); }
     var st={}; r[2].forEach(function(x){ st[x.key]=x.value; });
     if(st.wa) CONFIG.wa=st.wa;
+    var $=function(i){return document.getElementById(i)};
+    var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+    if(st.hero_title) $("hTitle").innerHTML=esc(st.hero_title).replace(/\*([^*]+)\*/g,"<em>$1</em>");
+    if(st.hero_sub) $("hSub").textContent=st.hero_sub;
+    if(st.reseller_lead) $("rLead").textContent=st.reseller_lead;
+    var note=[st.aturan_pesanan,st.pembayaran].filter(Boolean).join(" "); if(note) $("ckNote").textContent=note;
+    if(st.jam_buka) $("cLead").textContent="Pilih cabang pengambilan saat memesan. Jam buka: "+st.jam_buka+".";
+    CONFIG.minOrder=parseInt(st.min_order,10)||0;
+    if(st.instagram){ $("lnkIg").href="https://www.instagram.com/"+st.instagram.replace(/^@/,""); $("lnkIg").textContent="Instagram @"+st.instagram.replace(/^@/,""); }
+    if(st.tiktok){ $("lnkTt").href="https://www.tiktok.com/@"+st.tiktok.replace(/^@/,""); $("lnkTt").textContent="TikTok @"+st.tiktok.replace(/^@/,""); }
+    if(r[3].length){ var fl=$("faqList"); fl.innerHTML=""; r[3].forEach(function(f){ var d=document.createElement("details"),sm=document.createElement("summary"),p=document.createElement("p"); sm.textContent=f.question; p.textContent=f.answer; d.appendChild(sm); d.appendChild(p); fl.appendChild(d); }); }
     if(st.wa_display){ var a=document.querySelector("footer a[data-wa]"); if(a) a.textContent="WhatsApp "+st.wa_display; }
     if(r[1].length){
       var sel=document.getElementById("fCabang"); sel.innerHTML='<option value="">Belum memilih</option>'+r[1].map(function(b){return '<option>'+b.name+'</option>'}).join("");

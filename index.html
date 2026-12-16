@@ -591,11 +591,11 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
         <h4 id="doneTitle">Pesanan tercatat</h4>
         <div class="done-code" id="doneCode"></div>
         <p id="doneText"></p>
-        <button type="button" class="btn btn-chili" id="strukShare" style="width:100%">Kirim ke WhatsApp (struk PDF)</button>
+        <button type="button" class="pay-dl" id="strukShare" style="width:100%">Kirim file PDF langsung (HP)</button>
         <div class="struk" id="struk"></div>
         <button type="button" class="pay-dl" id="strukDl">Unduh struk PDF</button>
         <p class="ck-note" id="strukNote"></p>
-        <a class="pay-dl" id="doneWa" href="#" target="_blank" rel="noopener">Kirim detail pesanan lewat chat WhatsApp</a>
+        <a class="btn btn-chili" id="doneWa" target="_blank" rel="noopener">Kirim ke WhatsApp admin</a>
         <button type="button" class="st-view" id="doneClose">Tutup dan pesan lagi</button>
       </div>
     </section>
@@ -837,7 +837,7 @@ function boot(){
     makePdf(r).then(function(b){
       var f=new File([b],pdfName(r),{type:"application/pdf"});
       if(navigator.canShare && navigator.canShare({files:[f]})){
-        return navigator.share({files:[f],title:"Struk "+r.code,text:"Struk pesanan "+r.code+" - "+NAMA_USAHA+"\nTotal "+rp(r.total)}).catch(function(e){ if(e&&e.name!=="AbortError") throw e; });
+        return navigator.share({files:[f],title:"Struk "+r.code,text:"Struk pesanan "+r.code+" - "+NAMA_USAHA+"\nTotal "+rp(r.total)+(r.strukUrl?"\n"+r.strukUrl:"")}).catch(function(e){ if(e&&e.name!=="AbortError") throw e; });
       }
       downloadPdf(b,pdfName(r));
       note.textContent="PDF terunduh. Di WhatsApp yang terbuka, tekan lampirkan lalu pilih file "+pdfName(r)+".";
@@ -855,10 +855,10 @@ function boot(){
     sbGet("payment_assets?key=eq.qris&select=data_url").then(function(r){ if(r.length&&/^data:image\//.test(r[0].data_url)){ qris=r[0].data_url; showQr(); } else qrFail(); }).catch(qrFail);
   }
   window.__prefetchQris=function(){ if(qris) return; sbGet("payment_assets?key=eq.qris&select=data_url").then(function(r){ if(r.length&&/^data:image\//.test(r[0].data_url)) qris=r[0].data_url; }).catch(function(){}); };
-  function buildMsg(c,code,method){
-    var nm=fNama.value.trim();
+  function buildMsg(c,code,method,r){
+    var nm=r.name;
     var head = method==="qris" ? "Halo Mas Senno, saya sudah membayar pesanan "+code+" lewat QRIS." : "Halo Mas Senno, saya mau pesan ("+code+"), bayar tunai saat ambil:";
-    return head+"\n"+c.txt.join("\n")+"\nTotal: "+rp(c.sum)+(nm?"\nNama: "+nm:"")+"\nNo. HP: +"+normHp(fHp.value)+(fCabang.value?"\nAmbil di: Cabang "+fCabang.value:"")+(fCatatan.value.trim()?"\nCatatan: "+fCatatan.value.trim():"")+
+    return head+"\n"+c.txt.join("\n")+"\nTotal: "+rp(c.sum)+(nm?"\nNama: "+nm:"")+"\nNo. HP: +"+r.phone+(r.branch?"\nAmbil di: Cabang "+r.branch:"")+(r.note?"\nCatatan: "+r.note:"")+
       (method==="qris"?"\nBukti pembayaran saya lampirkan di chat ini. Mohon dicek. Terima kasih.":"\nMohon konfirmasi stok. Terima kasih.");
   }
   function validate(c){
@@ -869,18 +869,33 @@ function boot(){
     if(!fCabang.value) return "Pilih cabang pengambilan.";
     return "";
   }
+  function rnd8(){ var A="abcdefghijklmnopqrstuvwxyz0123456789",r=new Uint8Array(8),o=""; (window.crypto||window.msCrypto).getRandomValues(r); for(var i=0;i<8;i++) o+=A[r[i]%A.length]; return o; }
+  function uploadStruk(r){
+    return makePdf(r).then(function(blob){
+      var path=r.code+"-"+rnd8()+".pdf";
+      return fetch(CONFIG.sbUrl+"/storage/v1/object/struk/"+path,{method:"POST",headers:Object.assign({"Content-Type":"application/pdf"},sbHeaders()),body:blob}).then(function(x){
+        if(!x.ok) throw 0; return CONFIG.sbUrl+"/storage/v1/object/public/struk/"+path; });
+    });
+  }
   function finish(method,c){
     var code=pending||newCode(); pending=null;
-    var msg=buildMsg(c,code,method), url=wa(msg);
     receipt={code:code,method:method,name:fNama.value.trim(),phone:normHp(fHp.value),branch:fCabang.value,note:fCatatan.value.trim(),items:c.items,total:c.sum,at:new Date()};
-    sbPost("orders",{code:code,phone:receipt.phone,customer_name:fNama.value.trim()||null,branch:fCabang.value||null,note:fCatatan.value.trim()||null,items:c.items,total:c.sum,payment_method:method,pay_status:method==="qris"?"menunggu":"belum"});
-    var w=window.open(url,"_blank");
+    var r=receipt, w=null; try{ w=window.open("about:blank","_blank"); }catch(e){}
+    var dw=document.getElementById("doneWa"), sh=document.getElementById("strukShare"); dw.removeAttribute("href"); dw.textContent="Menyiapkan struk PDF..."; dw.setAttribute("aria-disabled","true");
     document.getElementById("doneCode").textContent=code;
     document.getElementById("doneTitle").textContent= method==="qris" ? "Pembayaran menunggu dicek" : "Pesanan tercatat";
     document.getElementById("doneText").textContent= method==="qris" ? "Kirim bukti pembayaran di chat WhatsApp bersama kode pesanan ini. Admin akan mengecek dan mengonfirmasi pesananmu." : "Admin akan mengonfirmasi stok lewat WhatsApp. Bayar tunai saat mengambil pesanan di cabang.";
-    var dw=document.getElementById("doneWa"); dw.href=url; renderStruk();
+    renderStruk();
+    var snap={items:c.items,sum:c.sum,txt:c.txt,cnt:c.cnt}, nm=fNama.value.trim(), br=fCabang.value, nt=fCatatan.value.trim();
     MENU.forEach(function(m){ state[m.id].q=0; });
     showStep("done"); summary(); if(list.length) render();
+    uploadStruk(r).catch(function(){ return null; }).then(function(link){
+      r.strukUrl=link;
+      var msg=buildMsg(snap,code,method,r)+(link?"\n\nStruk PDF: "+link:""), url=wa(msg);
+      sbPost("orders",{code:code,phone:r.phone,customer_name:nm||null,branch:br||null,note:nt||null,items:snap.items,total:snap.sum,payment_method:method,pay_status:method==="qris"?"menunggu":"belum",struk_url:link||null});
+      dw.href=url; dw.textContent="Kirim ke WhatsApp admin (dengan tautan struk PDF)"; dw.removeAttribute("aria-disabled");
+      if(w && !w.closed){ try{ w.location.href=url; }catch(e){} }
+    });
     return w;
   }
   send.addEventListener("click",function(){

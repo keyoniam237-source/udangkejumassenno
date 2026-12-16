@@ -218,8 +218,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Animasi pembuka Udang Keju Mas Senno" hidden>
-  <video id="introVid" src="img/intro.mp4" poster="img/intro-poster.jpg" muted playsinline preload="auto"></video>
-  <div class="ic"><button type="button" id="introSnd">Nyalakan suara</button><button type="button" id="introSkip">Lewati</button></div>
+  <video id="introVid" src="img/intro.mp4" poster="img/intro-poster.jpg" playsinline preload="auto"></video>
+  <div class="ic"><button type="button" id="introSkip">Lewati</button></div>
 </div>
 <script>
 (function(){
@@ -233,11 +233,15 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
     box.classList.add('out');document.documentElement.style.overflow='';try{v.pause()}catch(e){}
     setTimeout(function(){box.remove()},800)}
   document.getElementById('introSkip').onclick=close;
-  document.getElementById('introSnd').onclick=function(){v.muted=!v.muted;this.textContent=v.muted?'Nyalakan suara':'Matikan suara';if(v.paused)v.play().catch(function(){})};
   v.addEventListener('ended',function(){setTimeout(close,400)});
   v.addEventListener('error',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  var p=v.play(); if(p&&p.catch)p.catch(function(){close()});
+  /* suara langsung menyala; bila diblokir browser, jalan tanpa suara lalu suara menyala saat layar pertama kali disentuh/diklik */
+  function unmute(){v.muted=false;v.volume=1;if(v.paused)v.play().catch(function(){})}
+  ['pointerdown','touchstart','keydown','wheel'].forEach(function(ev){window.addEventListener(ev,function h(){unmute();window.removeEventListener(ev,h)},{passive:true})});
+  v.muted=false;
+  var p=v.play();
+  if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(function(){close()})});
   setTimeout(function(){if(!done&&v.currentTime<0.2)close()},3500);
   var last=-1,stuck=0;
   var wd=setInterval(function(){if(done){clearInterval(wd);return}

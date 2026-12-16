@@ -223,12 +223,12 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 <script>
 (function(){
   var box=document.getElementById('intro'),v=document.getElementById('introVid');
-  var seen=false; try{seen=sessionStorage.getItem('uks_intro')==='1'}catch(e){}
+  var seen=false;
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(seen||calm){box.remove();return}
   box.hidden=false; document.documentElement.style.overflow='hidden';
   var done=false;
-  function close(){if(done)return;done=true;try{sessionStorage.setItem('uks_intro','1')}catch(e){}
+  function close(){if(done)return;done=true;
     box.classList.add('out');document.documentElement.style.overflow='';try{v.pause()}catch(e){}
     setTimeout(function(){box.remove()},800)}
   document.getElementById('introSkip').onclick=close;

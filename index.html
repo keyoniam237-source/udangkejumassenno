@@ -82,7 +82,10 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 .hero .meta li{font-weight:600;font-size:14.5px;color:#f5d9bf;display:flex;align-items:center;gap:8px}
 .hero .meta li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber)}
 .plate{position:relative;justify-self:center;width:min(460px,100%)}
-.plate img.main{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 40px 60px -30px rgba(0,0,0,.6);animation:bob 9s ease-in-out infinite}
+.plate img.main{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--sand);box-shadow:0 40px 60px -30px rgba(0,0,0,.6);animation:spin 28s linear infinite;cursor:grab}
+.plate:hover img.main{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.plate img.main{animation:none}}
 .plate img.badge{position:absolute;left:-18px;bottom:-18px;width:104px;height:104px;border-radius:50%;border:5px solid var(--forest);box-shadow:0 12px 24px -10px rgba(0,0,0,.5);object-fit:cover}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:44px;color:var(--sand)}

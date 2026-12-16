@@ -139,11 +139,13 @@ async function orders(){
   if(r.error){ $("view").innerHTML='<p class="empty">Gagal memuat: '+esc(r.error.message)+'</p>'; return; }
   if(!r.data.length){ $("view").innerHTML='<p class="empty">Belum ada pesanan dari web.</p>'; return; }
   $("view").innerHTML='<div class="list">'+r.data.map(function(o){
-    return '<article class="card row"><div><div class="t">'+when(o.created_at)+(o.branch?' &middot; Cabang '+esc(o.branch):'')+'</div><h3>'+esc(o.customer_name||"Tanpa nama")+'</h3><ul>'+
+    var pm=o.payment_method==="tunai"?"Tunai di tempat":"QRIS", ps=o.pay_status||"belum", pc={belum:"#8a6a4a",menunggu:"#b0531f",lunas:"#2f7d4f"}[ps]||"#8a6a4a";
+    return '<article class="card row"><div><div class="t">'+(o.code?'<b>'+esc(o.code)+'</b> &middot; ':'')+when(o.created_at)+(o.branch?' &middot; Cabang '+esc(o.branch):'')+'</div><h3>'+esc(o.customer_name||"Tanpa nama")+'</h3><div class="t" style="margin:4px 0 6px">'+pm+' &middot; <b style="color:'+pc+'">'+(ps==="lunas"?"Lunas":ps==="menunggu"?"Menunggu dicek":"Belum dibayar")+'</b></div><ul>'+
       o.items.map(function(i){return '<li>'+esc(i.q)+' x '+esc(i.n)+(i.o?' ('+esc(i.o)+')':'')+' &mdash; '+rp(i.sub)+'</li>'}).join("")+'</ul>'+(o.note?'<div class="t" style="margin-top:6px">Catatan: '+esc(o.note)+'</div>':'')+'</div>'+
-      '<div style="text-align:right;display:grid;gap:8px"><div class="tot">'+rp(o.total)+'</div><select data-id="'+o.id+'">'+["baru","diproses","selesai","batal"].map(function(s){return '<option'+(o.status===s?' selected':'')+'>'+s+'</option>'}).join("")+'</select></div></article>';
+      '<div style="text-align:right;display:grid;gap:8px"><div class="tot">'+rp(o.total)+'</div><select data-id="'+o.id+'">'+["baru","diproses","selesai","batal"].map(function(s){return '<option'+(o.status===s?' selected':'')+'>'+s+'</option>'}).join("")+'</select><select data-pay="'+o.id+'" aria-label="Status pembayaran">'+[["belum","Belum dibayar"],["menunggu","Menunggu dicek"],["lunas","Lunas"]].map(function(p){return '<option value="'+p[0]+'"'+(ps===p[0]?' selected':'')+'>'+p[1]+'</option>'}).join("")+'</select></div></article>';
   }).join("")+'</div>';
   $("view").querySelectorAll("select[data-id]").forEach(function(sel){ sel.onchange=function(){ sb.from("orders").update({status:sel.value}).eq("id",sel.getAttribute("data-id")).then(function(x){ if(x.error) alert("Gagal menyimpan"); }); }; });
+  $("view").querySelectorAll("select[data-pay]").forEach(function(sel){ sel.onchange=function(){ var v=sel.value; sb.from("orders").update({pay_status:v,paid_at:v==="lunas"?new Date().toISOString():null}).eq("id",sel.getAttribute("data-pay")).then(function(x){ if(x.error) alert("Gagal menyimpan"); else orders(); }); }; });
 }
 async function leads(){
   var r=await sb.from("reseller_leads").select("*").order("created_at",{ascending:false}).limit(200);
@@ -312,8 +314,21 @@ async function rules(){
     }).join("")+'</div></article>';
   });
   html+='<div class="actions" style="margin:0"><button class="btn" id="saveSet">Simpan semua aturan dan info</button><span id="setSt"></span></div>';
+  html+='<article class="card"><h3>QRIS pembayaran</h3><p class="help" style="margin:6px 0 12px">Gambar ini tampil ke pembeli saat memilih bayar QRIS. Unggah ulang jika QRIS berganti.</p><div id="qrisBox" style="display:grid;gap:12px;justify-items:start"><span class="help">Memuat...</span></div><div class="actions" style="margin:12px 0 0"><label class="btn out sm" style="cursor:pointer">Unggah gambar QRIS<input type="file" id="qrisFile" accept="image/*" hidden></label><span id="qrisSt"></span></div></article>';
   html+='<article class="card"><div class="top" style="margin:0 0 12px"><h3>Pertanyaan umum (FAQ)</h3><button class="btn out sm" id="addFaq">+ Tambah pertanyaan</button></div><div class="list" id="faqs"></div></article></div>';
   $("view").innerHTML=html;
+  function showQ(u){ $("qrisBox").innerHTML=u?'<img alt="QRIS" style="max-width:260px;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff" src="'+u+'">':'<span class="help">Belum ada gambar QRIS.</span>'; }
+  sb.from("payment_assets").select("data_url").eq("key","qris").then(function(x){ showQ(x.data&&x.data[0]?x.data[0].data_url:null); });
+  $("qrisFile").onchange=async function(e){
+    var f=e.target.files[0]; if(!f) return; var q=$("qrisSt"); q.textContent="Memproses...";
+    try{
+      var blob=await shrink(f,1000);
+      var url=await new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ok(r.result)}; r.onerror=no; r.readAsDataURL(blob); });
+      var x=await sb.from("payment_assets").upsert({key:"qris",data_url:url,updated_at:new Date().toISOString()});
+      if(x.error) throw x.error;
+      showQ(url); flash(q,true,"QRIS tersimpan dan sudah tampil di web.");
+    }catch(err){ flash(q,false,"Gagal: "+(err.message||err)); }
+  };
   $("saveSet").onclick=async function(){
     var rows=[]; $("view").querySelectorAll("[data-k]").forEach(function(el){ rows.push({key:el.getAttribute("data-k"),value:String(el.value).trim()}); });
     var x=await sb.from("site_settings").upsert(rows); flash($("setSt"),!x.error,x.error?"Gagal menyimpan: "+x.error.message:"Tersimpan. Sudah tampil di web.");

@@ -224,6 +224,50 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 }
 @media (prefers-reduced-motion:reduce){.st-img img{animation:none}}
 
+
+/* keranjang dan pembayaran */
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:var(--forest-d);color:#fff;padding:10px 18px;border-radius:999px;font:600 14px var(--f-body);opacity:0;pointer-events:none;transition:all .25s;z-index:80;max-width:90vw;text-align:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cartbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--forest);background:transparent;color:var(--forest);cursor:pointer;display:grid;place-items:center;flex:none;transition:all .15s}
+.cartbtn:hover{background:var(--forest);color:#fff}
+.cartbtn svg{width:22px;height:22px}
+.cartbtn b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:999px;background:var(--amber);color:var(--forest-d);font:700 11.5px/20px var(--f-body);text-align:center;padding:0 5px}
+.cartbtn b[hidden]{display:none}
+@media (max-width:520px){.cartbtn{display:none}}
+.lines li:not(.empty){display:grid;gap:8px}
+.lines .ln{display:flex;justify-content:space-between;gap:12px}
+.lines .lc{display:flex;gap:6px;align-items:center}
+.lines .lc button{min-width:34px;height:32px;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 16px/1 var(--f-body);cursor:pointer;padding:0 8px}
+.lines .lc button:hover{background:#fff7ec;color:var(--forest-d)}
+.lines .lc button[data-ln="x"]{font:600 12.5px var(--f-body);margin-left:auto;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.paym{border:0;margin:0;padding:0;display:grid;gap:10px}
+.paym legend{font-weight:600;font-size:13.5px;color:#f5d9bf;padding:0;margin-bottom:8px}
+.pm{display:flex!important;grid-template-columns:none!important;align-items:center;gap:12px!important;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;cursor:pointer;color:#fff!important}
+.pm input{width:18px!important;min-height:0!important;height:18px;accent-color:var(--amber);flex:none}
+.pm span{display:grid;gap:2px}
+.pm b{font-weight:700;font-size:15px}
+.pm small{font-weight:500;font-size:12.5px;color:#ecc8a6}
+.pm:has(input:checked){background:rgba(255,255,255,.16);border-color:var(--amber)}
+.ck-err{min-height:18px;margin:0;font-size:13.5px;font-weight:600;color:#ffd7a8}
+.dr-body section[hidden]{display:none}
+.pay-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px;display:grid;gap:14px;margin:12px 0 16px}
+.pay-code{margin:0;font-size:13.5px;color:#ecc8a6}
+.pay-code b{color:#fff;letter-spacing:.08em;font-size:15px}
+.pay-amt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pay-amt span{font-size:13.5px;color:#ecc8a6;flex-basis:100%}
+.pay-amt strong{font:600 34px/1 var(--f-display);color:var(--amber-l);font-variant-numeric:tabular-nums}
+.pay-amt button,.pay-dl{border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font:600 13px var(--f-body);cursor:pointer;text-decoration:none;text-align:center}
+.pay-amt button:hover,.pay-dl:hover{background:#fff7ec;color:var(--forest-d)}
+.qr{background:#fff;border-radius:16px;padding:12px;display:grid;place-items:center;min-height:200px;color:var(--ink)}
+.qr img{max-width:100%;max-height:430px;object-fit:contain;display:block}
+.qr p{margin:0;font-size:14px;text-align:center;color:var(--ink)}
+.qr a{color:var(--forest);font-weight:600}
+.pay-steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;color:#f5d9bf}
+.done-card{text-align:center;display:grid;gap:14px;justify-items:center;padding:18px 4px}
+.done-card h4{margin:0;font:600 26px var(--f-display)}
+.done-card p{margin:0;color:#f5d9bf;font-size:15px}
+.done-code{font:700 22px var(--f-body);letter-spacing:.12em;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 18px}
+
 /* keranjang geser dari kanan */
 .dim{position:fixed;inset:0;z-index:70;background:rgba(40,18,6,.5);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .dim.open{opacity:1;visibility:visible;transition:opacity .3s}
@@ -231,8 +275,8 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 .drawer.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .dr-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.14)}
 .dr-head h3{font-size:26px;display:flex;align-items:center;gap:10px}
-.dr-head h3 span{font:700 13px var(--f-body);background:var(--amber);color:var(--forest-d);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;padding:0 7px}
-.dr-head h3 span:empty{display:none}
+.dr-head h3 #drCount{font:700 13px var(--f-body);background:var(--amber);color:var(--forest-d);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;padding:0 7px}
+.dr-head h3 #drCount:empty{display:none}
 .dr-x{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:400 20px/1 var(--f-body);cursor:pointer}
 .dr-x:hover{background:#fff;color:var(--forest-d)}
 .dr-body{overflow:auto;padding:22px 24px 30px;display:grid;gap:22px;align-content:start}
@@ -354,6 +398,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
       <a href="#faq">FAQ</a>
       <a class="btn btn-chili" data-wa data-msg="Halo Mas Senno, saya mau tanya menu dan stok hari ini." href="https://wa.me/62895331010707">Chat WhatsApp</a>
     </nav>
+    <button type="button" class="cartbtn" id="hdCart" aria-label="Buka keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="hdCount" hidden>0</b></button>
   </div>
 </header>
 
@@ -499,32 +544,57 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 </footer>
 
 <div class="dim" id="dim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Pesanan kamu" inert>
-  <div class="dr-head"><h3>Pesanan kamu <span id="drCount"></span></h3><button type="button" class="dr-x" id="drClose" aria-label="Tutup pesanan">&#10005;</button></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Keranjang" inert>
+  <div class="dr-head"><h3><span id="drTitle">Keranjang</span> <span id="drCount"></span></h3><button type="button" class="dr-x" id="drClose" aria-label="Tutup keranjang">&#10005;</button></div>
   <div class="dr-body" id="pesanan">
-<div>
-        <ul class="lines" id="lines"></ul>
-        <div class="tot"><span>Perkiraan total</span><strong id="total">Rp0</strong></div>
-        <p class="ck-note" id="ckNote">Stok dan total akhir dikonfirmasi admin lewat WhatsApp.</p>
-        <p class="ck-note" id="minNote" style="color:var(--amber-l);font-weight:600"></p>
-      </div>
-      <form class="fields" id="form" autocomplete="off">
-        <label>Nama<input id="fNama" type="text" placeholder="Nama kamu"></label>
+    <section id="stepCart">
+      <ul class="lines" id="lines"></ul>
+      <div class="tot"><span>Perkiraan total</span><strong id="total">Rp0</strong></div>
+      <p class="ck-note" id="ckNote">Stok dan total akhir dikonfirmasi admin lewat WhatsApp.</p>
+      <p class="ck-note" id="minNote" style="color:var(--amber-l);font-weight:600"></p>
+      <form class="fields" id="form" autocomplete="off" style="margin-top:18px">
+        <label>Nama<input id="fNama" type="text" placeholder="Nama kamu" maxlength="60"></label>
         <label>Ambil di cabang
           <select id="fCabang">
             <option value="">Belum memilih</option>
             <option>Cemani</option><option>Cuplik</option><option>Daleman</option><option>Gawok</option><option>UMS</option><option>UNS</option>
                       </select>
         </label>
-        <label>Catatan<textarea id="fCatatan" placeholder="Contoh: pedas, tanpa mentai, ambil jam 4 sore"></textarea></label>
-        <a class="btn btn-chili" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Kirim pesanan ke WhatsApp</a>
+        <label>Catatan<textarea id="fCatatan" placeholder="Contoh: pedas, tanpa mentai, ambil jam 4 sore" maxlength="300"></textarea></label>
+        <fieldset class="paym"><legend>Pembayaran</legend>
+          <label class="pm"><input type="radio" name="pm" value="qris" checked><span><b>QRIS</b><small>Scan dan bayar sekarang, bukti dikirim lewat WhatsApp</small></span></label>
+          <label class="pm"><input type="radio" name="pm" value="tunai"><span><b>Bayar di tempat</b><small>Tunai saat ambil pesanan di cabang</small></span></label>
+        </fieldset>
+        <p class="ck-err" id="ckErr" role="alert"></p>
+        <button type="button" class="btn btn-chili" id="send">Lanjut ke pembayaran</button>
       </form>
+    </section>
+    <section id="stepPay" hidden>
+      <button type="button" class="st-view" id="payBack">&larr; Ubah pesanan</button>
+      <div class="pay-card">
+        <p class="pay-code">Kode pesanan <b id="payCode"></b></p>
+        <div class="pay-amt"><span>Total yang dibayar</span><strong id="payAmt">Rp0</strong><button type="button" id="payCopy">Salin jumlah</button></div>
+        <div class="qr" id="qrBox"><p>Memuat QRIS...</p></div>
+        <a class="pay-dl" id="qrDl" download="QRIS-Udang-Keju-Mas-Senno.jpg" hidden>Simpan gambar QRIS</a>
+        <ol class="pay-steps"><li>Buka aplikasi bank atau e-wallet, pilih Scan QRIS.</li><li>Bayar tepat sesuai total di atas.</li><li>Screenshot bukti bayar, tekan tombol di bawah, lalu kirim buktinya di chat WhatsApp.</li></ol>
+      </div>
+      <button type="button" class="btn btn-chili" id="payDone" style="width:100%">Saya sudah bayar, kirim bukti via WhatsApp</button>
+    </section>
+    <section id="stepDone" hidden>
+      <div class="done-card">
+        <h4 id="doneTitle">Pesanan tercatat</h4>
+        <div class="done-code" id="doneCode"></div>
+        <p id="doneText"></p>
+        <a class="btn btn-gold" id="doneWa" href="#" target="_blank" rel="noopener">Buka WhatsApp</a>
+        <button type="button" class="st-view" id="doneClose">Tutup dan pesan lagi</button>
+      </div>
+    </section>
   </div>
 </aside>
 
 <div class="cartbar" id="cartbar">
-  <div class="t"><span id="cbCount">Belum ada pesanan</span><small id="cbTotal">Pilih menu di atas</small></div>
-  <a class="btn" href="#pesanan">Lihat pesanan</a>
+  <div class="t"><span id="cbCount">Keranjang kosong</span><small id="cbTotal">Pilih menu di atas</small></div>
+  <a class="btn" href="#pesanan">Lihat keranjang</a>
 </div>
 
 <script>
@@ -608,8 +678,8 @@ function boot(){
   function renderBuy(){
     var m=list[cur]; if(!m) return; var s=state[m.id];
     var h='<div class="st-price">'+rp(unitPrice(m))+' <small>/ '+unitLabel(m)+'</small></div>';
-    if(!s.q) h+='<button type="button" class="st-add" data-a="add">Tambah ke pesanan</button>';
-    else h+='<div class="st-step"><button type="button" data-a="-" aria-label="Kurangi '+esc2(m.name)+'">&minus;</button><output>'+s.q+'</output><button type="button" data-a="+" aria-label="Tambah '+esc2(m.name)+'">+</button></div><button type="button" class="st-view" data-a="open">Lihat pesanan</button>';
+    if(!s.q) h+='<button type="button" class="st-add" data-a="add">Masukkan ke keranjang</button>';
+    else h+='<div class="st-step"><button type="button" data-a="-" aria-label="Kurangi '+esc2(m.name)+'">&minus;</button><output>'+s.q+'</output><button type="button" data-a="+" aria-label="Tambah '+esc2(m.name)+'">+</button></div><button type="button" class="st-view" data-a="open">Lihat keranjang</button>';
     if(m.min) h+='<div class="st-min">Minimal pesan '+m.min+'</div>';
     document.getElementById("stBuy").innerHTML=h;
   }
@@ -635,7 +705,9 @@ function boot(){
   }
   /* keranjang geser */
   var drawer=document.getElementById("drawer"), dim=document.getElementById("dim"), cartbar=document.getElementById("cartbar");
-  function openDrawer(){ drawer.inert=false; drawer.setAttribute("aria-hidden","false"); drawer.classList.add("open"); dim.classList.add("open"); document.documentElement.style.overflow="hidden"; cartbar.style.display="none"; document.getElementById("drClose").focus(); }
+  var toastEl=document.createElement("div"); toastEl.className="toast"; toastEl.setAttribute("role","status"); document.body.appendChild(toastEl); var toastT;
+  function toast(t){ toastEl.textContent=t; toastEl.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.classList.remove("on"); },1800); }
+  function openDrawer(){ if(window.__prefetchQris) window.__prefetchQris(); drawer.inert=false; drawer.setAttribute("aria-hidden","false"); drawer.classList.add("open"); dim.classList.add("open"); document.documentElement.style.overflow="hidden"; cartbar.style.display="none"; document.getElementById("drClose").focus(); }
   function closeDrawer(){ drawer.classList.remove("open"); dim.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); drawer.inert=true; document.documentElement.style.overflow=""; cartbar.style.display=""; }
   document.getElementById("drClose").onclick=closeDrawer; dim.onclick=closeDrawer;
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&drawer.classList.contains("open")) closeDrawer(); });
@@ -649,7 +721,7 @@ function boot(){
     if(a==="prev") goTo(cur-1);
     else if(a==="next") goTo(cur+1);
     else if(a==="open") openDrawer();
-    else if(a==="add"){ s.q=m.min||1; summary(); openDrawer(); }
+    else if(a==="add"){ s.q=m.min||1; summary(); toast(m.name+" masuk keranjang"); }
     else if(a==="+"){ s.q+=1; summary(); }
     else if(a==="-"){ s.q = s.q<=(m.min||1) ? 0 : s.q-1; summary(); }
   });
@@ -665,42 +737,112 @@ function boot(){
     });
   }
   var lines=document.getElementById("lines"), total=document.getElementById("total"), send=document.getElementById("send");
-  var fNama=document.getElementById("fNama"), fCabang=document.getElementById("fCabang"), fCatatan=document.getElementById("fCatatan");
-  function summary(){
-    var sum=0,cnt=0,txt=[]; lines.innerHTML="";
+  var fNama=document.getElementById("fNama"), fCabang=document.getElementById("fCabang"), fCatatan=document.getElementById("fCatatan"), ckErr=document.getElementById("ckErr");
+  var stepCart=document.getElementById("stepCart"), stepPay=document.getElementById("stepPay"), stepDone=document.getElementById("stepDone"), drTitle=document.getElementById("drTitle");
+  var pending=null, qris=null;
+  function cartData(){
+    var items=[],sum=0,cnt=0,txt=[];
     MENU.forEach(function(m){
       var s=state[m.id]; if(!s.q) return;
-      var up=unitPrice(m), sub=up*s.q; sum+=sub; cnt+=s.q;
-      var lb=label(m); var li=document.createElement("li");
-      li.innerHTML='<span>'+s.q+' x '+m.name+(lb?' ('+lb+')':'')+'</span><b>'+rp(sub)+'</b>'; lines.appendChild(li);
+      var up=unitPrice(m), sub=up*s.q, lb=label(m); sum+=sub; cnt+=s.q;
+      items.push({id:m.id,n:m.name,o:lb,q:s.q,p:up,sub:sub});
       txt.push("- "+s.q+" x "+m.name+(lb?" ("+lb+")":"")+" = "+rp(sub));
     });
-    if(!cnt){ var e=document.createElement("li"); e.className="empty"; e.textContent="Belum ada menu dipilih."; lines.appendChild(e); }
-    total.textContent=rp(sum);
-    document.getElementById("cbCount").textContent = cnt? cnt+" item dipilih":"Belum ada pesanan";
-    document.getElementById("cbTotal").textContent = cnt? "Total "+rp(sum):"Pilih menu di atas";
-    var msg="Halo Mas Senno, saya mau pesan:\n"+txt.join("\n")+"\nPerkiraan total: "+rp(sum)+
-      (fNama.value.trim()?"\nNama: "+fNama.value.trim():"")+
-      (fCabang.value?"\nAmbil di: Cabang "+fCabang.value:"")+
-      (fCatatan.value.trim()?"\nCatatan: "+fCatatan.value.trim():"")+"\nMohon konfirmasi stok. Terima kasih.";
-    var minOk = !(CONFIG.minOrder>0 && sum<CONFIG.minOrder);
-    var mn=document.getElementById("minNote"); mn.textContent = (cnt && !minOk) ? "Minimal belanja "+rp(CONFIG.minOrder)+". Tambah pesananmu untuk melanjutkan." : "";
-    if(cnt && minOk){ send.href=wa(msg); send.setAttribute("aria-disabled","false"); } else { send.href="#menu"; send.setAttribute("aria-disabled","true"); send.removeAttribute("target"); }
-    if(cnt && minOk) send.target="_blank";
-    if(list.length) renderBuy(); var dc=document.getElementById("drCount"); if(dc) dc.textContent=cnt?cnt:"";
+    return {items:items,sum:sum,cnt:cnt,txt:txt};
   }
-  [fNama,fCabang,fCatatan].forEach(function(el){ el.addEventListener("input",summary); el.addEventListener("change",summary); });
+  function minOk(sum){ return !(CONFIG.minOrder>0 && sum<CONFIG.minOrder); }
+  function payMethod(){ var r=document.querySelector('input[name="pm"]:checked'); return r?r.value:"qris"; }
+  function showStep(n){
+    stepCart.hidden=n!=="cart"; stepPay.hidden=n!=="pay"; stepDone.hidden=n!=="done";
+    drTitle.textContent = n==="pay" ? "Pembayaran QRIS" : n==="done" ? "Terima kasih" : "Keranjang";
+    document.getElementById("pesanan").scrollTop=0;
+  }
+  function summary(){
+    var c=cartData(); lines.innerHTML="";
+    c.items.forEach(function(it){
+      var li=document.createElement("li");
+      li.innerHTML='<div class="ln"><span>'+it.q+' x '+esc2(it.n)+(it.o?' ('+esc2(it.o)+')':'')+'</span><b>'+rp(it.sub)+'</b></div>'+
+        '<div class="lc"><button type="button" data-ln="-" data-id="'+esc2(it.id)+'" aria-label="Kurangi '+esc2(it.n)+'">&minus;</button><button type="button" data-ln="+" data-id="'+esc2(it.id)+'" aria-label="Tambah '+esc2(it.n)+'">+</button><button type="button" data-ln="x" data-id="'+esc2(it.id)+'">Hapus</button></div>';
+      lines.appendChild(li);
+    });
+    if(!c.cnt){ var e=document.createElement("li"); e.className="empty"; e.textContent="Keranjang masih kosong. Pilih menu dulu ya."; lines.appendChild(e); }
+    total.textContent=rp(c.sum);
+    document.getElementById("cbCount").textContent = c.cnt? c.cnt+" item di keranjang":"Keranjang kosong";
+    document.getElementById("cbTotal").textContent = c.cnt? "Total "+rp(c.sum):"Pilih menu di atas";
+    var mn=document.getElementById("minNote"); mn.textContent = (c.cnt && !minOk(c.sum)) ? "Minimal belanja "+rp(CONFIG.minOrder)+". Tambah pesananmu untuk melanjutkan." : "";
+    send.setAttribute("aria-disabled", (c.cnt && minOk(c.sum)) ? "false":"true");
+    send.textContent = payMethod()==="qris" ? "Lanjut ke pembayaran" : "Kirim pesanan ke WhatsApp";
+    if(list.length) renderBuy();
+    var dc=document.getElementById("drCount"); if(dc) dc.textContent=c.cnt?c.cnt:"";
+    var hb=document.getElementById("hdCount"); if(hb){ hb.textContent=c.cnt; hb.hidden=!c.cnt; }
+    if(!c.cnt && !stepCart.hidden===false && !stepDone.hidden===false) {}
+  }
+  lines.addEventListener("click",function(e){
+    var b=e.target.closest("[data-ln]"); if(!b) return;
+    var id=b.getAttribute("data-id"), m=MENU.filter(function(x){ return String(x.id)===id; })[0]; if(!m) return;
+    var s=state[m.id], a=b.getAttribute("data-ln");
+    if(a==="+") s.q+=1; else if(a==="-") s.q = s.q<=(m.min||1)?0:s.q-1; else s.q=0;
+    summary();
+  });
+  [fNama,fCabang,fCatatan].forEach(function(el){ el.addEventListener("input",function(){ ckErr.textContent=""; }); el.addEventListener("change",function(){ ckErr.textContent=""; }); });
+  document.querySelectorAll('input[name="pm"]').forEach(function(r){ r.addEventListener("change",summary); });
   document.getElementById("form").addEventListener("submit",function(e){e.preventDefault()});
   buildCats(); build(); summary();
 
-  /* simpan pesanan ke database saat tombol kirim ditekan */
-  send.addEventListener("click",function(e){
-    if(send.getAttribute("aria-disabled")==="true"){ e.preventDefault(); return; }
-    var items=[],sum=0;
-    MENU.forEach(function(m){ var s=state[m.id]; if(!s.q) return; var sub=unitPrice(m)*s.q; sum+=sub; items.push({n:m.name,o:label(m),q:s.q,p:unitPrice(m),sub:sub}); });
-    if(!items.length) return;
-    sbPost("orders",{customer_name:fNama.value.trim()||null,branch:fCabang.value||null,note:fCatatan.value.trim()||null,items:items,total:sum});
+  /* alur pembayaran */
+  function newCode(){ var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="MS-",r=new Uint8Array(5); (window.crypto||window.msCrypto).getRandomValues(r); for(var i=0;i<5;i++) o+=A[r[i]%A.length]; return o; }
+  function qrFail(){ document.getElementById("qrBox").innerHTML='<p>QRIS belum bisa dimuat. Pilih <b>Bayar di tempat</b> atau <a target="_blank" rel="noopener" href="'+wa("Halo Mas Senno, saya mau bayar pesanan lewat QRIS tapi gambarnya belum muncul.")+'">hubungi admin lewat WhatsApp</a>.</p>'; document.getElementById("qrDl").hidden=true; }
+  function showQr(){ var box=document.getElementById("qrBox"); box.innerHTML=""; var im=new Image(); im.alt="Kode QRIS Udang Keju Mas Senno"; im.src=qris; box.appendChild(im); var dl=document.getElementById("qrDl"); dl.href=qris; dl.hidden=false; }
+  function loadQris(){
+    if(qris){ showQr(); return; }
+    document.getElementById("qrBox").innerHTML="<p>Memuat QRIS...</p>";
+    sbGet("payment_assets?key=eq.qris&select=data_url").then(function(r){ if(r.length&&/^data:image\//.test(r[0].data_url)){ qris=r[0].data_url; showQr(); } else qrFail(); }).catch(qrFail);
+  }
+  window.__prefetchQris=function(){ if(qris) return; sbGet("payment_assets?key=eq.qris&select=data_url").then(function(r){ if(r.length&&/^data:image\//.test(r[0].data_url)) qris=r[0].data_url; }).catch(function(){}); };
+  function buildMsg(c,code,method){
+    var nm=fNama.value.trim();
+    var head = method==="qris" ? "Halo Mas Senno, saya sudah membayar pesanan "+code+" lewat QRIS." : "Halo Mas Senno, saya mau pesan ("+code+"), bayar tunai saat ambil:";
+    return head+"\n"+c.txt.join("\n")+"\nTotal: "+rp(c.sum)+(nm?"\nNama: "+nm:"")+(fCabang.value?"\nAmbil di: Cabang "+fCabang.value:"")+(fCatatan.value.trim()?"\nCatatan: "+fCatatan.value.trim():"")+
+      (method==="qris"?"\nBukti pembayaran saya lampirkan di chat ini. Mohon dicek. Terima kasih.":"\nMohon konfirmasi stok. Terima kasih.");
+  }
+  function validate(c){
+    if(!c.cnt) return "Keranjang masih kosong.";
+    if(!minOk(c.sum)) return "Minimal belanja "+rp(CONFIG.minOrder)+".";
+    if(!fNama.value.trim()) return "Isi nama kamu dulu.";
+    if(!fCabang.value) return "Pilih cabang pengambilan.";
+    return "";
+  }
+  function finish(method,c){
+    var code=pending||newCode(); pending=null;
+    var msg=buildMsg(c,code,method), url=wa(msg);
+    sbPost("orders",{code:code,customer_name:fNama.value.trim()||null,branch:fCabang.value||null,note:fCatatan.value.trim()||null,items:c.items,total:c.sum,payment_method:method,pay_status:method==="qris"?"menunggu":"belum"});
+    var w=window.open(url,"_blank");
+    document.getElementById("doneCode").textContent=code;
+    document.getElementById("doneTitle").textContent= method==="qris" ? "Pembayaran menunggu dicek" : "Pesanan tercatat";
+    document.getElementById("doneText").textContent= method==="qris" ? "Kirim bukti pembayaran di chat WhatsApp bersama kode pesanan ini. Admin akan mengecek dan mengonfirmasi pesananmu." : "Admin akan mengonfirmasi stok lewat WhatsApp. Bayar tunai saat mengambil pesanan di cabang.";
+    var dw=document.getElementById("doneWa"); dw.href=url;
+    MENU.forEach(function(m){ state[m.id].q=0; });
+    showStep("done"); summary(); if(list.length) render();
+    return w;
+  }
+  send.addEventListener("click",function(){
+    var c=cartData(), er=validate(c); ckErr.textContent=er; if(er) return;
+    var method=payMethod();
+    if(method==="tunai"){ finish("tunai",c); return; }
+    pending=newCode();
+    document.getElementById("payCode").textContent=pending;
+    document.getElementById("payAmt").textContent=rp(c.sum);
+    showStep("pay"); loadQris();
   });
+  document.getElementById("payBack").onclick=function(){ pending=null; showStep("cart"); };
+  document.getElementById("payCopy").onclick=function(){
+    var n=String(cartData().sum), b=this;
+    var ok=function(){ b.textContent="Tersalin"; setTimeout(function(){ b.textContent="Salin jumlah"; },1800); };
+    try{ navigator.clipboard.writeText(n).then(ok,function(){}); }catch(e){}
+  };
+  document.getElementById("payDone").onclick=function(){ var c=cartData(); if(!c.cnt){ showStep("cart"); return; } finish("qris",c); };
+  document.getElementById("doneClose").onclick=function(){ showStep("cart"); closeDrawer(); };
+  document.getElementById("hdCart").addEventListener("click",function(){ openDrawer(); });
 
   /* pendaftaran reseller */
   document.getElementById("rform").addEventListener("submit",function(e){

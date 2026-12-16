@@ -59,8 +59,10 @@ img{max-width:100%;display:block}
 /* animasi pembuka */
 #intro{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 55%,#e4c77f 0%,#cfae60 55%,#a98238 100%);display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s}
 #intro.out{opacity:0;visibility:hidden}
-#intro video{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-aspect-ratio:1/1){#intro video{object-fit:contain}}
+#intro video{width:100%;height:100%;object-fit:contain;display:block;position:relative;z-index:1}
+@media (min-aspect-ratio:12/10) and (max-aspect-ratio:19/10){#intro video{object-fit:cover}}
+@media (max-aspect-ratio:12/10){#intro video{height:min(100vw*.95,70vh);object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}}
+#intro .ic{z-index:2}
 #intro .ic{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
 #intro button{font:700 14px/1 var(--f-body,system-ui);color:#fff;background:rgba(94,45,18,.82);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:12px 18px;min-height:44px;cursor:pointer;backdrop-filter:blur(6px)}
 #intro button:hover{background:rgba(94,45,18,.95)}

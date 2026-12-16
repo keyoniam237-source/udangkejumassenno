@@ -55,6 +55,16 @@ img{max-width:100%;display:block}
 .lead{margin-top:14px;color:var(--muted);font-size:17.5px;max-width:58ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+
+/* animasi pembuka */
+#intro{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 55%,#e4c77f 0%,#cfae60 55%,#a98238 100%);display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s}
+#intro.out{opacity:0;visibility:hidden}
+#intro video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-aspect-ratio:1/1){#intro video{object-fit:contain}}
+#intro .ic{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+#intro button{font:700 14px/1 var(--f-body,system-ui);color:#fff;background:rgba(94,45,18,.82);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:12px 18px;min-height:44px;cursor:pointer;backdrop-filter:blur(6px)}
+#intro button:hover{background:rgba(94,45,18,.95)}
+
 /* header */
 header.top{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px}
@@ -206,6 +216,31 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 </style>
 </head>
 <body>
+<div id="intro" role="dialog" aria-label="Animasi pembuka Udang Keju Mas Senno" hidden>
+  <video id="introVid" src="img/intro.mp4" poster="img/intro-poster.jpg" muted playsinline preload="auto"></video>
+  <div class="ic"><button type="button" id="introSnd">Nyalakan suara</button><button type="button" id="introSkip">Lewati</button></div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('intro'),v=document.getElementById('introVid');
+  var seen=false; try{seen=sessionStorage.getItem('uks_intro')==='1'}catch(e){}
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(seen||calm){box.remove();return}
+  box.hidden=false; document.documentElement.style.overflow='hidden';
+  var done=false;
+  function close(){if(done)return;done=true;try{sessionStorage.setItem('uks_intro','1')}catch(e){}
+    box.classList.add('out');document.documentElement.style.overflow='';try{v.pause()}catch(e){}
+    setTimeout(function(){box.remove()},800)}
+  document.getElementById('introSkip').onclick=close;
+  document.getElementById('introSnd').onclick=function(){v.muted=!v.muted;this.textContent=v.muted?'Nyalakan suara':'Matikan suara';if(v.paused)v.play().catch(function(){})};
+  v.addEventListener('ended',function(){setTimeout(close,400)});
+  v.addEventListener('error',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var p=v.play(); if(p&&p.catch)p.catch(function(){close()});
+  setTimeout(function(){if(!done&&v.readyState<2&&v.currentTime===0)close()},6000);
+})();
+</script>
+
 
 <header class="top">
   <div class="wrap">

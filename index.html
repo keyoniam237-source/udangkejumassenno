@@ -11,12 +11,12 @@
 <meta property="og:site_name" content="Udang Keju Mas Senno">
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://udangkejumassenno.my.id/">
-<meta property="og:image" content="https://udangkejumassenno.my.id/img/intro2-poster.jpg">
+<meta property="og:image" content="https://udangkejumassenno.my.id/img/intro2-poster-hd.jpg">
 <meta property="og:image:width" content="960">
 <meta property="og:image:height" content="540">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Udang Keju Mas Senno | Dimsum dan Camilan Surakarta">
-<meta name="twitter:image" content="https://udangkejumassenno.my.id/img/intro2-poster.jpg">
+<meta name="twitter:image" content="https://udangkejumassenno.my.id/img/intro2-poster-hd.jpg">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://udangkejumassenno.my.id/">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FoodEstablishment", "name": "Udang Keju Mas Senno", "alternateName": ["Mas Senno", "Udang Keju Mas Senno Surakarta"], "url": "https://udangkejumassenno.my.id/", "logo": "https://udangkejumassenno.my.id/img/logo.jpg", "image": ["https://udangkejumassenno.my.id/img/menu-mix.jpg", "https://udangkejumassenno.my.id/img/intro2-poster.jpg"], "description": "Udang keju, dimsum keju lumer, lumpia udang, chikuro dan camilan lain dari Surakarta. Pesan lewat WhatsApp, tersedia frozen, terima reseller.", "telephone": "+62895331010707", "servesCuisine": ["Dimsum", "Camilan", "Udang keju"], "address": {"@type": "PostalAddress", "addressLocality": "Surakarta", "addressRegion": "Jawa Tengah", "addressCountry": "ID"}, "areaServed": "Surakarta", "sameAs": ["https://www.instagram.com/udangkejumassenno", "https://www.tiktok.com/@udangkejumasenno"], "potentialAction": {"@type": "OrderAction", "target": "https://wa.me/62895331010707"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FoodEstablishment", "name": "Udang Keju Mas Senno", "alternateName": ["Mas Senno", "Udang Keju Mas Senno Surakarta"], "url": "https://udangkejumassenno.my.id/", "logo": "https://udangkejumassenno.my.id/img/logo.jpg", "image": ["https://udangkejumassenno.my.id/img/menu-mix.jpg", "https://udangkejumassenno.my.id/img/intro2-poster-hd.jpg"], "description": "Udang keju, dimsum keju lumer, lumpia udang, chikuro dan camilan lain dari Surakarta. Pesan lewat WhatsApp, tersedia frozen, terima reseller.", "telephone": "+62895331010707", "servesCuisine": ["Dimsum", "Camilan", "Udang keju"], "address": {"@type": "PostalAddress", "addressLocality": "Surakarta", "addressRegion": "Jawa Tengah", "addressCountry": "ID"}, "areaServed": "Surakarta", "sameAs": ["https://www.instagram.com/udangkejumassenno", "https://www.tiktok.com/@udangkejumasenno"], "potentialAction": {"@type": "OrderAction", "target": "https://wa.me/62895331010707"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -356,12 +356,13 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Animasi pembuka Udang Keju Mas Senno" hidden>
-  <video id="introVid" src="img/intro2.mp4" poster="img/intro2-poster.jpg" playsinline preload="auto"></video>
+  <video id="introVid" poster="img/intro2-poster-hd.jpg" playsinline preload="auto"></video>
   <div class="ic"><button type="button" id="introSkip">Lewati</button></div>
 </div>
 <script>
 (function(){
   var box=document.getElementById('intro'),v=document.getElementById('introVid');
+  (function(){ var px=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1), big=px>=1200 && (!navigator.connection || !/(^|-)2g|3g/.test(navigator.connection.effectiveType||'')); v.src= big ? 'img/intro2-hd.mp4' : 'img/intro2-720.mp4'; })();
   var seen=false;
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(seen||calm){box.remove();return}

@@ -466,6 +466,7 @@ var MENU = [
 function esc2(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function mapsHref(b){
   if(b.maps_url&&/^https:\/\//i.test(b.maps_url)) return esc2(b.maps_url);
+  if(b.coords&&/^-?\d{1,2}(\.\d+)?,\s*-?\d{1,3}(\.\d+)?$/.test(b.coords)) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(b.coords.replace(/\s+/g,""));
   return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Udang Keju Mas Senno "+b.name+" "+(b.address||"Surakarta"));
 }
 function boot(){
@@ -589,7 +590,7 @@ function sbPost(t,row){
 function loadRemote(done){
   var fin=false, go=function(){ if(!fin){ fin=true; done(); } };
   setTimeout(go,4000);
-  Promise.all([sbGet("menu_items?select=*&active=eq.true&order=sort"),sbGet("branches?select=name,address,maps_url&active=eq.true&order=sort"),sbGet("site_settings?select=key,value"),sbGet("faqs?select=question,answer&active=eq.true&order=sort")]).then(function(r){
+  Promise.all([sbGet("menu_items?select=*&active=eq.true&order=sort"),sbGet("branches?select=name,address,maps_url,coords&active=eq.true&order=sort"),sbGet("site_settings?select=key,value"),sbGet("faqs?select=question,answer&active=eq.true&order=sort")]).then(function(r){
     if(r[0].length){ MENU=r[0].map(function(x){ return {id:x.id,name:x.name,cat:x.cat,img:x.image,desc:x.description,base:x.base_price,opts:x.options,tops:x.toppings,flavors:x.flavors,toppicks:x.topping_picks,min:x.min_qty>1?x.min_qty:0,unit:x.unit}; }); }
     var st={}; r[2].forEach(function(x){ st[x.key]=x.value; });
     if(st.wa) CONFIG.wa=st.wa;

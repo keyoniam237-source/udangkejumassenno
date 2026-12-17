@@ -278,7 +278,8 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
   .mas-b{left:98%;top:auto;bottom:14px;font-size:12.5px;border-radius:14px 14px 14px 4px}
 }
 @media (max-width:860px){
-  .stage{grid-template-columns:1fr auto;grid-template-areas:"head head" "img img" "right right" "left left" "nav next";padding:26px 20px 22px;min-height:0;gap:20px}
+  .stage{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head head" "img img" "right right" "left left" "nav next";padding:26px 20px 22px;min-height:0;gap:20px}
+  .st-head,.st-title{min-width:0;max-width:100%}
   .st-ghost{top:30%;font-size:calc(var(--g,150)*.45px)}
   .st-img{width:min(340px,86vw)}
   .st-img.logo{width:min(280px,72vw)}

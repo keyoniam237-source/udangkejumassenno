@@ -201,8 +201,26 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 .steam i:nth-child(6){--x:80%;--d:6.2s;--t:2s;--dx:10px;width:20%}
 @keyframes steamUp{0%{opacity:0;transform:translate(0,38%) scale(.55,.5)}22%{opacity:.85}55%{opacity:.6;transform:translate(var(--dx),-32%) scale(.95,1.05) rotate(4deg)}100%{opacity:0;transform:translate(calc(var(--dx)*-1.4),-105%) scale(1.35,1.5) rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){.steam{display:none}}
+
+/* maskot udang (gambar sendiri, lapisan bergerak) */
+.mp{position:relative;width:100%;aspect-ratio:540/530;transform-origin:50% 95%;animation:mpHop 3.8s cubic-bezier(.3,.7,.4,1) 1.6s infinite;filter:drop-shadow(0 12px 12px rgba(40,16,4,.4))}
+.mp>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mp-fin{transform-origin:25.2% 55.7%;animation:mpFin 1.9s ease-in-out infinite}
+.mp-ant{transform-origin:51.1% 22.5%;animation:mpAnt 2.6s ease-in-out .3s infinite}
+.mp-eye{position:absolute;width:14.8%;height:15.1%;border-radius:50%;background:#fffdf9;transform:scaleY(0);transform-origin:50% 0;animation:mpBlink 4.4s ease-in-out 1.5s infinite;box-shadow:inset 0 -5px 0 -1px #2a1233}
+.mp-eye.l{left:40.4%;top:33%}.mp-eye.r{left:59.4%;top:31.5%}
+.mp-sp{position:absolute;width:11%;aspect-ratio:1;background:#ffe27a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:mpSp 3.8s ease-in-out infinite}
+.mp-sp.s1{left:8%;top:12%;animation-delay:1.9s}.mp-sp.s2{left:86%;top:4%;width:9%;animation-delay:2.2s}.mp-sp.s3{left:90%;top:56%;width:8%;animation-delay:2.5s}
+.stage:not(.inview) .mp,.stage:not(.inview) .mp *{animation-play-state:paused}
+.mas.cheer .mp{animation:mpCheer .9s cubic-bezier(.3,.7,.4,1) both}
+@keyframes mpHop{0%,62%,100%{transform:translateY(0) scale(1,1) rotate(0)}70%{transform:translateY(2px) scale(1.06,.93)}80%{transform:translateY(-16px) scale(.96,1.06) rotate(-3deg)}90%{transform:translateY(0) scale(1.05,.95) rotate(1deg)}95%{transform:translateY(-3px) scale(.99,1.02)}}
+@keyframes mpFin{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+@keyframes mpAnt{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(4deg)}}
+@keyframes mpBlink{0%,90%,100%{transform:scaleY(0)}93%,95%{transform:scaleY(1)}}
+@keyframes mpSp{0%,66%,100%{opacity:0;transform:scale(.2) rotate(0)}74%{opacity:1;transform:scale(1) rotate(20deg)}88%{opacity:0;transform:scale(.4) rotate(70deg)}}
+@keyframes mpCheer{0%{transform:none}30%{transform:translateY(-26px) scale(.94,1.08) rotate(-8deg)}60%{transform:translateY(0) scale(1.08,.92) rotate(5deg)}80%{transform:translateY(-8px) rotate(-2deg)}100%{transform:none}}
 /* maskot udang */
-.mas{position:absolute;z-index:3;width:190px;left:-176px;top:4%;pointer-events:none}
+.mas{position:absolute;z-index:3;width:210px;left:-196px;top:2%;pointer-events:none}
 .mas-in{animation:mIn .8s cubic-bezier(.2,1.3,.35,1) .35s both}
 .mas-bob{animation:mBob 3.6s ease-in-out 1.2s infinite;transform-origin:50% 90%}
 .mas-svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 10px rgba(40,16,4,.35))}
@@ -211,7 +229,7 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 .m-ant.a1{transform-origin:92px 68px;animation:mWig 2.8s ease-in-out .8s infinite}
 .m-ant.a2{transform-origin:128px 66px;animation:mWig 2.8s ease-in-out 1.3s infinite reverse}
 .m-fin{transform-origin:66px 200px;animation:mFin 2.4s ease-in-out infinite}
-.mas-b{position:absolute;left:48%;top:-30px;white-space:nowrap;background:#fff7ec;color:var(--forest-d);font:700 13px/1 var(--f-body);padding:9px 13px;border-radius:14px 14px 14px 4px;box-shadow:0 8px 18px -8px rgba(40,16,4,.55);animation:mBub .5s cubic-bezier(.2,1.4,.4,1) 1.7s both;transform-origin:0 100%}
+.mas-b{position:absolute;left:46%;top:-34px;white-space:nowrap;background:#fff7ec;color:var(--forest-d);font:700 13px/1 var(--f-body);padding:9px 13px;border-radius:14px 14px 14px 4px;box-shadow:0 8px 18px -8px rgba(40,16,4,.55);animation:mBub .5s cubic-bezier(.2,1.4,.4,1) 1.7s both;transform-origin:0 100%}
 .stage:not(.inview) .mas-in,.stage:not(.inview) .mas-in *,.stage:not(.inview) .mas-b{animation-play-state:paused}
 .mas.cheer .m-arm{animation:mCheer .9s ease-in-out both}
 @keyframes mIn{0%{opacity:0;transform:translate(-40px,50px) scale(.35) rotate(-14deg)}55%{opacity:1}100%{opacity:1;transform:none}}
@@ -269,7 +287,7 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
   .st-grp{justify-items:start}.st-pills{justify-content:flex-start}
   .st-left{max-width:none}
 }
-@media (prefers-reduced-motion:reduce){.st-img>img,.mas *,.mas{animation:none!important}.mas-in{opacity:1}.m-arm{transform:rotate(-30deg)}}
+@media (prefers-reduced-motion:reduce){.st-img>img,.mas *,.mas,.mp{animation:none!important}.mas-in{opacity:1}.m-arm{transform:rotate(-30deg)}}
 
 
 /* keranjang dan pembayaran */
@@ -783,9 +801,9 @@ function boot(){
     document.getElementById("stBuy").innerHTML=h;
   }
   var STEAM='<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
-  var MAS_SVG="<svg class=\"mas-svg\" viewBox=\"0 0 250 240\" aria-hidden=\"true\"> <g class=\"m-fin\"><path d=\"M52 180C22 160 6 176 12 198 18 216 46 216 68 202Z\" fill=\"#ee5a3c\" stroke=\"#3a1a6e\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M56 186C40 182 28 186 18 194M60 194C46 196 34 202 28 208\" stroke=\"#c8412a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/></g> <path d=\"M98 150C54 150 38 198 62 224 80 240 110 234 122 216 102 216 90 198 100 180Z\" fill=\"#f58a6b\" stroke=\"#3a1a6e\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <path d=\"M64 192C74 188 84 190 92 197M70 206C80 203 90 206 98 212\" stroke=\"#fbb9a2\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/> <ellipse cx=\"118\" cy=\"170\" rx=\"36\" ry=\"46\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"4\"/> <g class=\"m-ant a1\"><path d=\"M84 66C58 40 68 10 100 12 100 34 94 52 92 72Z\" fill=\"#ee5a3c\" stroke=\"#3a1a6e\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M92 62C86 44 88 30 96 20\" stroke=\"#c8412a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/></g> <g class=\"m-ant a2\"><path d=\"M120 62C118 34 136 14 160 22 154 40 144 56 134 68Z\" fill=\"#ee5a3c\" stroke=\"#3a1a6e\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M130 58C134 46 142 36 150 30\" stroke=\"#c8412a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/></g> <ellipse cx=\"120\" cy=\"104\" rx=\"56\" ry=\"50\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"4\"/> <path d=\"M68 92C66 62 88 48 108 52 88 60 80 80 84 106 86 122 94 132 104 138 80 136 68 118 68 92Z\" fill=\"#f58a6b\" stroke=\"#3a1a6e\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/> <path d=\"M74 84C80 78 86 76 92 76M76 100C82 96 88 96 94 98\" stroke=\"#fbb9a2\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/> <g class=\"m-eye\" style=\"transform-origin:106px 104px\"><circle cx=\"106\" cy=\"104\" r=\"13\" fill=\"#3a1a6e\"/><circle cx=\"106\" cy=\"104\" r=\"9.5\" fill=\"#5b3bb0\"/><circle cx=\"102.5\" cy=\"99.5\" r=\"4.2\" fill=\"#fff\"/><circle cx=\"109.5\" cy=\"108.5\" r=\"2\" fill=\"#fff\"/></g> <g class=\"m-eye\" style=\"transform-origin:142px 104px\"><circle cx=\"142\" cy=\"104\" r=\"13\" fill=\"#3a1a6e\"/><circle cx=\"142\" cy=\"104\" r=\"9.5\" fill=\"#5b3bb0\"/><circle cx=\"138.5\" cy=\"99.5\" r=\"4.2\" fill=\"#fff\"/><circle cx=\"145.5\" cy=\"108.5\" r=\"2\" fill=\"#fff\"/></g> <ellipse cx=\"90\" cy=\"122\" rx=\"9\" ry=\"6.5\" fill=\"#f7a9c2\" opacity=\".92\"/><ellipse cx=\"156\" cy=\"122\" rx=\"9\" ry=\"6.5\" fill=\"#f7a9c2\" opacity=\".92\"/> <path d=\"M112 124C116 142 134 142 138 124 130 129 120 129 112 124Z\" fill=\"#e94f5f\" stroke=\"#3a1a6e\" stroke-width=\"3\" stroke-linejoin=\"round\"/> <ellipse cx=\"125\" cy=\"136\" rx=\"5.5\" ry=\"3\" fill=\"#f7a9c2\"/> <g class=\"m-arm\" style=\"transform-origin:140px 160px\"><g transform=\"translate(140 160)\"><rect x=\"-6\" y=\"-9\" width=\"52\" height=\"18\" rx=\"9\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"4\"/><circle cx=\"46\" cy=\"0\" r=\"11\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"4\"/><path d=\"M52-5Q80-4 83 0 80 4 52 5Z\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"46\" cy=\"0\" r=\"7\" fill=\"#fffdf8\"/></g></g></svg>";
-  var MAS_TXT=["Yuk, coba yang ini!","Ini dia, Kak!","Mau yang ini?","Hmm, gurih nih!"];
-  function masHtml(i){ return '<div class="mas" id="mas" aria-hidden="true"><div class="mas-in"><div class="mas-bob">'+MAS_SVG+'</div><span class="mas-b">'+MAS_TXT[i%MAS_TXT.length]+'</span></div></div>'; }
+  var MAS_TXT=["Yuk, coba yang ini!","Ini dia, Kak!","Mau yang ini?","Ayo pesan sekarang!"];
+  var MAS_PIC='<div class="mp"><img class="mp-base" src="img/mascot/base.webp" alt="" width="540" height="530"><img class="mp-fin" src="img/mascot/fin.webp" alt="" width="540" height="530"><img class="mp-ant" src="img/mascot/ant.webp" alt="" width="540" height="530"><i class="mp-eye l"></i><i class="mp-eye r"></i><b class="mp-sp s1"></b><b class="mp-sp s2"></b><b class="mp-sp s3"></b></div>';
+  function masHtml(i){ return '<div class="mas" id="mas" aria-hidden="true"><div class="mas-in"><div class="mas-bob">'+MAS_PIC+'</div><span class="mas-b">'+MAS_TXT[i%MAS_TXT.length]+'</span></div></div>'; }
   function masCheer(){ var m=document.getElementById("mas"); if(!m) return; m.classList.remove("cheer"); void m.offsetWidth; m.classList.add("cheer"); setTimeout(function(){ m.classList.remove("cheer"); },1000); }
   if("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ stage.classList.add("inview"); io.disconnect(); } }); },{threshold:.3}); io.observe(stage); } else stage.classList.add("inview");
   function render(){

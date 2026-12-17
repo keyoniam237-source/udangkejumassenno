@@ -188,6 +188,18 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 .st-img.logo>img{width:78%;height:auto;aspect-ratio:1/1;margin:11%;border:0;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.2)}
 @keyframes bobT{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 93% 10%,rgba(255,255,255,.10) 0 110px,transparent 111px),radial-gradient(circle at 5% 90%,rgba(0,0,0,.09) 0 150px,transparent 151px),radial-gradient(circle at 84% 80%,rgba(255,255,255,.06) 0 60px,transparent 61px);pointer-events:none}
+
+/* efek asap kukusan */
+.steam{position:absolute;left:4%;right:4%;top:-22%;height:66%;pointer-events:none;z-index:2}
+.steam i{position:absolute;bottom:0;left:var(--x,20%);width:24%;height:100%;opacity:0;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 60%,rgba(255,255,255,.95),rgba(255,255,255,.42) 46%,rgba(255,255,255,0) 72%);filter:blur(7px);animation:steamUp var(--d,5.5s) ease-out var(--t,0s) infinite;will-change:transform,opacity}
+.steam i:nth-child(1){--x:6%;--d:5.2s;--t:0s;--dx:-14px}
+.steam i:nth-child(2){--x:22%;--d:6.4s;--t:1.4s;--dx:16px;width:20%}
+.steam i:nth-child(3){--x:38%;--d:5.8s;--t:2.6s;--dx:-10px;width:28%}
+.steam i:nth-child(4){--x:54%;--d:6.8s;--t:.8s;--dx:14px;width:22%}
+.steam i:nth-child(5){--x:68%;--d:5.4s;--t:3.4s;--dx:-16px}
+.steam i:nth-child(6){--x:80%;--d:6.2s;--t:2s;--dx:10px;width:20%}
+@keyframes steamUp{0%{opacity:0;transform:translate(0,38%) scale(.55,.5)}22%{opacity:.85}55%{opacity:.6;transform:translate(var(--dx),-32%) scale(.95,1.05) rotate(4deg)}100%{opacity:0;transform:translate(calc(var(--dx)*-1.4),-105%) scale(1.35,1.5) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.steam{display:none}}
 /* maskot udang */
 .mas{position:absolute;z-index:3;width:190px;left:-176px;top:4%;pointer-events:none}
 .mas-in{animation:mIn .8s cubic-bezier(.2,1.3,.35,1) .35s both}
@@ -500,7 +512,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
       </ul>
     </div>
     <div class="plate">
-      <img class="main" src="img/menu-mix-bulat.webp" alt="Menu mix dimsum dan udang keju dalam kukusan bambu" width="460" height="460">
+      <img class="main" src="img/hd/steamer-cut.webp" alt="Menu mix dimsum dan udang keju dalam kukusan bambu" width="1400" height="1400" fetchpriority="high">
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 48V22C120 0 240 0 360 14s240 30 360 22 240-34 360-30 240 22 360 28V48z"/></svg>
@@ -747,7 +760,7 @@ function boot(){
   var stage=document.getElementById("stage"), cur=0, list=[];
   var colorOf=function(m){ var i=MENU.indexOf(m); return PAL[(i<0?0:i)%PAL.length]; };
   var HD={"bola-crumble.jpg":1,"chili-oil.jpg":1,"dimsum-keju-lumer.jpg":1,"lumpia-udang.jpg":1};
-  var imgOf=function(m){ if(m.img==="menu-mix.jpg") return "img/hd/menu-mix-cut.webp"; if(m.img && HD[m.img]) return "img/hd/"+m.img.replace(/\.jpg$/,".webp"); return m.img ? (/^https?:/.test(m.img)?m.img:PHOTO+m.img) : "img/logo.jpg"; };
+  var imgOf=function(m){ if(m.img==="menu-mix.jpg") return "img/hd/steamer-cut.webp"; if(m.img && HD[m.img]) return "img/hd/"+m.img.replace(/\.jpg$/,".webp"); return m.img ? (/^https?:/.test(m.img)?m.img:PHOTO+m.img) : "img/logo.jpg"; };
   var pad=function(n){ return (n<10?"0":"")+n; };
   function unitLabel(m){ var s=state[m.id]; return (m.opts&&m.opts[s.o].l.indexOf("Frozen")===0)?"pcs":m.unit; }
   function build(){ list=MENU.filter(function(m){ return activeCat==="Semua"||m.cat===activeCat; }); cur=0; render(); }
@@ -768,6 +781,7 @@ function boot(){
     if(m.min) h+='<div class="st-min">Minimal pesan '+m.min+'</div>';
     document.getElementById("stBuy").innerHTML=h;
   }
+  var STEAM='<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
   var MAS_SVG="<svg class=\"mas-svg\" viewBox=\"0 0 250 240\" aria-hidden=\"true\"> <g class=\"m-fin\"><path d=\"M52 180C22 160 6 176 12 198 18 216 46 216 68 202Z\" fill=\"#ee5a3c\" stroke=\"#3a1a6e\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M56 186C40 182 28 186 18 194M60 194C46 196 34 202 28 208\" stroke=\"#c8412a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/></g> <path d=\"M98 150C54 150 38 198 62 224 80 240 110 234 122 216 102 216 90 198 100 180Z\" fill=\"#f58a6b\" stroke=\"#3a1a6e\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <path d=\"M64 192C74 188 84 190 92 197M70 206C80 203 90 206 98 212\" stroke=\"#fbb9a2\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/> <ellipse cx=\"118\" cy=\"170\" rx=\"36\" ry=\"46\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"4\"/> <g class=\"m-ant a1\"><path d=\"M84 66C58 40 68 10 100 12 100 34 94 52 92 72Z\" fill=\"#ee5a3c\" stroke=\"#3a1a6e\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M92 62C86 44 88 30 96 20\" stroke=\"#c8412a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/></g> <g class=\"m-ant a2\"><path d=\"M120 62C118 34 136 14 160 22 154 40 144 56 134 68Z\" fill=\"#ee5a3c\" stroke=\"#3a1a6e\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M130 58C134 46 142 36 150 30\" stroke=\"#c8412a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/></g> <ellipse cx=\"120\" cy=\"104\" rx=\"56\" ry=\"50\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"4\"/> <path d=\"M68 92C66 62 88 48 108 52 88 60 80 80 84 106 86 122 94 132 104 138 80 136 68 118 68 92Z\" fill=\"#f58a6b\" stroke=\"#3a1a6e\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/> <path d=\"M74 84C80 78 86 76 92 76M76 100C82 96 88 96 94 98\" stroke=\"#fbb9a2\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/> <g class=\"m-eye\" style=\"transform-origin:106px 104px\"><circle cx=\"106\" cy=\"104\" r=\"13\" fill=\"#3a1a6e\"/><circle cx=\"106\" cy=\"104\" r=\"9.5\" fill=\"#5b3bb0\"/><circle cx=\"102.5\" cy=\"99.5\" r=\"4.2\" fill=\"#fff\"/><circle cx=\"109.5\" cy=\"108.5\" r=\"2\" fill=\"#fff\"/></g> <g class=\"m-eye\" style=\"transform-origin:142px 104px\"><circle cx=\"142\" cy=\"104\" r=\"13\" fill=\"#3a1a6e\"/><circle cx=\"142\" cy=\"104\" r=\"9.5\" fill=\"#5b3bb0\"/><circle cx=\"138.5\" cy=\"99.5\" r=\"4.2\" fill=\"#fff\"/><circle cx=\"145.5\" cy=\"108.5\" r=\"2\" fill=\"#fff\"/></g> <ellipse cx=\"90\" cy=\"122\" rx=\"9\" ry=\"6.5\" fill=\"#f7a9c2\" opacity=\".92\"/><ellipse cx=\"156\" cy=\"122\" rx=\"9\" ry=\"6.5\" fill=\"#f7a9c2\" opacity=\".92\"/> <path d=\"M112 124C116 142 134 142 138 124 130 129 120 129 112 124Z\" fill=\"#e94f5f\" stroke=\"#3a1a6e\" stroke-width=\"3\" stroke-linejoin=\"round\"/> <ellipse cx=\"125\" cy=\"136\" rx=\"5.5\" ry=\"3\" fill=\"#f7a9c2\"/> <g class=\"m-arm\" style=\"transform-origin:140px 160px\"><g transform=\"translate(140 160)\"><rect x=\"-6\" y=\"-9\" width=\"52\" height=\"18\" rx=\"9\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"4\"/><circle cx=\"46\" cy=\"0\" r=\"11\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"4\"/><path d=\"M52-5Q80-4 83 0 80 4 52 5Z\" fill=\"#fffdf8\" stroke=\"#3a1a6e\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"46\" cy=\"0\" r=\"7\" fill=\"#fffdf8\"/></g></g></svg>";
   var MAS_TXT=["Yuk, coba yang ini!","Ini dia, Kak!","Mau yang ini?","Hmm, gurih nih!"];
   function masHtml(i){ return '<div class="mas" id="mas" aria-hidden="true"><div class="mas-in"><div class="mas-bob">'+MAS_SVG+'</div><span class="mas-b">'+MAS_TXT[i%MAS_TXT.length]+'</span></div></div>'; }
@@ -779,7 +793,7 @@ function boot(){
     document.getElementById("stEye").textContent=m.cat;
     document.getElementById("stTitle").textContent=m.name;
     var g=document.getElementById("stGhost"); g.textContent=m.name.toUpperCase(); g.style.setProperty("--g",Math.round(Math.max(64,Math.min(200,1500/Math.max(m.name.length,6)))));
-    var im=document.getElementById("stImg"); im.className="st-img"+(m.img?"":" logo")+(m.img==="menu-mix.jpg"?" cut":""); im.innerHTML='<img src="'+imgOf(m)+'" alt="'+esc2(m.name)+'" width="1200" height="900">'+masHtml(cur);
+    var im=document.getElementById("stImg"); im.className="st-img"+(m.img?"":" logo")+(m.img==="menu-mix.jpg"?" cut":""); im.innerHTML='<img src="'+imgOf(m)+'" alt="'+esc2(m.name)+'" width="1200" height="900">'+(m.img==="menu-mix.jpg"?STEAM:"")+masHtml(cur);
     document.getElementById("stDesc").textContent=m.desc||"";
     renderOpts(); renderBuy();
     document.getElementById("stCount").textContent=pad(cur+1)+" / "+pad(list.length);

@@ -724,20 +724,20 @@ var PHOTO = "img/";
 var MENU = [
   {id:"mix", name:"Menu Mix", cat:"Dimsum", img:"menu-mix.jpg", desc:"Menu campuran, isi 4.",
    base:10000, unit:"porsi"},
-  {id:"udang-keju", name:"Udang Keju", cat:"Camilan", img:null, desc:"Pilihan isi 2, isi 3, isi 4 atau frozen.",
+  {id:"udang-keju", name:"Udang Keju", cat:"Camilan", img:"udang-keju.jpg", desc:"Pilihan isi 2, isi 3, isi 4 atau frozen.",
    opts:[{l:"Isi 2",p:4000},{l:"Isi 3",p:7000},{l:"Isi 4",p:9000},{l:"Frozen (per pcs)",p:1200}], unit:"porsi"},
   {id:"dimsum-keju", name:"Dimsum Keju Lumer", cat:"Dimsum", img:"dimsum-keju-lumer.jpg", desc:"Pilihan isi 2, isi 3, isi 4 atau frozen. Topping mentai tersedia.",
    opts:[{l:"Isi 2",p:4000},{l:"Isi 3",p:7000},{l:"Isi 4",p:9000},{l:"Frozen (per pcs)",p:1200}],
    tops:[{l:"Topping mentai",p:2000}], unit:"porsi"},
-  {id:"dimsum-ori", name:"Dimsum Ori", cat:"Dimsum", img:null, desc:"Isi 4. Bisa ditambah topping mentai.",
+  {id:"dimsum-ori", name:"Dimsum Ori", cat:"Dimsum", img:"dimsum-ori.jpg", desc:"Isi 4. Bisa ditambah topping mentai.",
    base:10000, tops:[{l:"Topping mentai",p:2000}], unit:"porsi"},
   {id:"lumpia", name:"Lumpia Udang", cat:"Camilan", img:"lumpia-udang.jpg", desc:"Isi 4. Minimal pesan 4.",
    base:10000, min:4, unit:"porsi"},
-  {id:"rambutan", name:"Udang Rambutan", cat:"Camilan", img:null, desc:"Isi 4.",
+  {id:"rambutan", name:"Udang Rambutan", cat:"Camilan", img:"udang-rambutan.jpg", desc:"Isi 4.",
    base:10000, unit:"porsi"},
   {id:"crumble", name:"Bola Crumble", cat:"Camilan", img:"bola-crumble.jpg", desc:"Isi 4.",
    base:10000, unit:"porsi"},
-  {id:"chikuro", name:"Chikuro", cat:"Camilan", img:"chikuro.jpg", desc:"Pilih rasa nori, pedas atau truffle, dan topping keju, pedas atau mentai.",
+  {id:"chikuro", name:"Chikuro", cat:"Camilan", img:null, desc:"Pilih rasa nori, pedas atau truffle, dan topping keju, pedas atau mentai.",
    base:13000, flavors:["Nori","Pedas","Truffle"], toppicks:["Keju","Pedas","Mentai"], unit:"pcs"},
   {id:"chili-oil", name:"Chili Oil", cat:"Saus", img:"chili-oil.jpg", desc:"Kemasan sachet 20 gr. Minimal pesan 5.",
    base:1000, min:5, unit:"pcs"},
@@ -778,7 +778,7 @@ function boot(){
   var PAL=["#a9501d","#8c441c","#9a5e1a","#7a3519","#93552a","#9b4326","#a85b24","#744520","#8f3b1f","#845419"];
   var stage=document.getElementById("stage"), cur=0, list=[];
   var colorOf=function(m){ var i=MENU.indexOf(m); return PAL[(i<0?0:i)%PAL.length]; };
-  var HD={"chikuro.jpg":1,"bola-crumble.jpg":1,"chili-oil.jpg":1,"dimsum-keju-lumer.jpg":1,"lumpia-udang.jpg":1};
+  var HD={"udang-keju.jpg":1,"dimsum-ori.jpg":1,"udang-rambutan.jpg":1,"bola-crumble.jpg":1,"chili-oil.jpg":1,"dimsum-keju-lumer.jpg":1,"lumpia-udang.jpg":1};
   var imgOf=function(m){ if(m.img==="menu-mix.jpg") return "img/hd/steamer-cut.webp"; if(m.img && HD[m.img]) return "img/hd/"+m.img.replace(/\.jpg$/,".webp"); return m.img ? (/^https?:/.test(m.img)?m.img:PHOTO+m.img) : "img/logo.jpg"; };
   var pad=function(n){ return (n<10?"0":"")+n; };
   function unitLabel(m){ var s=state[m.id]; return (m.opts&&m.opts[s.o].l.indexOf("Frozen")===0)?"pcs":m.unit; }

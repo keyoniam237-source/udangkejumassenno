@@ -794,7 +794,7 @@ function boot(){
     document.getElementById("stEye").textContent=m.cat;
     document.getElementById("stTitle").textContent=m.name;
     var g=document.getElementById("stGhost"); g.textContent=m.name.toUpperCase(); g.style.setProperty("--g",Math.round(Math.max(64,Math.min(200,1500/Math.max(m.name.length,6)))));
-    var im=document.getElementById("stImg"); im.className="st-img"+(m.img?"":" logo")+(m.img==="menu-mix.jpg"?" cut":""); im.innerHTML='<img src="'+imgOf(m)+'" alt="'+esc2(m.name)+'" width="1200" height="900">'+((m.img&&HD[m.img])||m.img==="menu-mix.jpg"?STEAM:"")+masHtml(cur);
+    var im=document.getElementById("stImg"); im.className="st-img"+(m.img?"":" logo")+((m.img==="menu-mix.jpg"||(m.img&&HD[m.img]))?" cut":""); im.innerHTML='<img src="'+imgOf(m)+'" alt="'+esc2(m.name)+'" width="1200" height="900">'+((m.img&&HD[m.img])||m.img==="menu-mix.jpg"?STEAM:"")+masHtml(cur);
     document.getElementById("stDesc").textContent=m.desc||"";
     renderOpts(); renderBuy();
     document.getElementById("stCount").textContent=pad(cur+1)+" / "+pad(list.length);

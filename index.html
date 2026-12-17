@@ -402,7 +402,7 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 
 /* footer */
 footer{background:var(--forest-d);color:#ecc8a6;padding:56px 0 30px}
-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:34px}
 footer h3{font-size:18px;color:#fff;margin-bottom:12px}
 footer a{text-decoration:none;font-weight:500}
 footer a:hover{color:#fff;text-decoration:underline}
@@ -410,7 +410,21 @@ footer ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px
 footer .fb{display:flex;align-items:center;gap:12px;font:600 22px var(--f-display);color:#fff}
 footer .fb img{width:52px;height:52px;border-radius:50%}
 footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13.5px}
-@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+@media (max-width:980px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){footer .wrap{grid-template-columns:1fr}}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.more a{display:grid;gap:8px;padding:30px;border-radius:22px;text-decoration:none;background:var(--forest-d);color:#fff;position:relative;overflow:hidden;transition:transform .2s}
+.more a:hover{transform:translateY(-3px)}
+.more a::after{content:"";position:absolute;right:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)}
+.more a.alt{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.more a.alt::after{background:var(--amber-l);opacity:.5}
+.more .eb{font:600 12.5px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--amber-l)}
+.more a.alt .eb{color:var(--amber)}
+.more h3{font-size:clamp(24px,3vw,32px);color:inherit}
+.more p{opacity:.85;max-width:38ch}
+.more a.alt h3{color:var(--forest)}
+.more .go{font-weight:700;margin-top:6px}
+@media (max-width:760px){.more{grid-template-columns:1fr}}
 
 /* bar pesanan */
 .cartbar{position:fixed;left:12px;right:12px;bottom:14px;z-index:60;max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--forest-d);color:#fff;border-radius:16px;padding:10px 10px 10px 22px;box-shadow:0 18px 36px -14px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12)}
@@ -507,6 +521,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
       <a href="#reseller">Reseller</a>
       <a href="#cabang">Cabang</a>
       <a href="#faq">FAQ</a>
+      <a href="cerita.html">Cerita Kita</a>
+      <a href="karir.html">Karir</a>
       <a class="btn btn-chili" data-wa data-msg="Halo Mas Senno, saya mau tanya menu dan stok hari ini." href="https://wa.me/62895331010707">Chat WhatsApp</a>
     </nav>
     <button type="button" class="cartbtn" id="hdCart" aria-label="Buka keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="hdCount" hidden>0</b></button>
@@ -630,6 +646,15 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
     </div>
   </div>
 </section>
+
+<section class="sec" id="tentang-kami" style="padding:64px 0 80px">
+  <div class="wrap">
+    <div class="more">
+      <a href="cerita.html"><span class="eb">Cerita Kita</span><h3>Di balik setiap porsi ada tim</h3><p>Lihat dokumentasi kegiatan tim kami di dapur dan cabang.</p><span class="go">Baca cerita &rarr;</span></a>
+      <a class="alt" href="karir.html"><span class="eb">Karir</span><h3>Gabung bersama kami</h3><p>Lihat lowongan dan peluang bekerja di Mas Senno.</p><span class="go">Lihat lowongan &rarr;</span></a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -649,6 +674,10 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
     <div>
       <h3>Cabang</h3>
       <ul><li>Cemani, Cuplik, Daleman</li><li>Gawok, UMS, UNS</li><li>Surakarta</li></ul>
+    </div>
+    <div>
+      <h3>Jelajahi</h3>
+      <ul><li><a href="cerita.html">Cerita Kita</a></li><li><a href="karir.html">Karir</a></li></ul>
     </div>
     <p class="copy">&copy; <span id="yr">2026</span> Udang Keju Mas Senno. Semua hak dilindungi.</p>
   </div>

@@ -85,6 +85,8 @@ a{color:var(--forest);font-weight:700}
       <button data-t="branches" aria-pressed="false">Cabang</button>
       <button data-t="rules" aria-pressed="false">Aturan dan info</button>
       <button data-t="leads" aria-pressed="false">Reseller</button>
+      <button data-t="careers" aria-pressed="false">Lowongan</button>
+      <button data-t="stories" aria-pressed="false">Cerita Kita</button>
     </div>
     <div id="view"></div>
   </section>
@@ -129,7 +131,7 @@ $("doSignup").onclick=async function(){
 };
 $("logout").onclick=async function(){ await sb.auth.signOut(); location.reload(); };
 $("tabs").onclick=function(e){ var t=e.target.getAttribute("data-t"); if(!t) return; tab=t; [].forEach.call($("tabs").children,function(b){b.setAttribute("aria-pressed",b===e.target)}); show(t); };
-function show(t){ $("view").innerHTML='<p class="empty">Memuat...</p>'; ({orders:orders,leads:leads,menu:menu,branches:branches,rules:rules})[t](); }
+function show(t){ $("view").innerHTML='<p class="empty">Memuat...</p>'; ({orders:orders,leads:leads,menu:menu,branches:branches,rules:rules,careers:careers,stories:stories})[t](); }
 function when(s){ return new Date(s).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}); }
 function flash(el,ok,text){ el.className=ok?"ok":"bad"; el.textContent=text; setTimeout(function(){el.textContent=""},3500); }
 
@@ -283,6 +285,104 @@ async function branches(){
   }
   list.forEach(function(b){ $("brs").appendChild(row(b)); });
   $("addBr").onclick=function(){ $("brs").appendChild(row({name:"",address:"Surakarta",sort:list.length+1,active:true})); };
+}
+
+
+/* ---------- lowongan ---------- */
+var lines=function(v){ var a=String(v||"").split("\n").map(function(x){return x.trim()}).filter(Boolean); return a.length?a:null; };
+async function careers(){
+  var r=await sb.from("careers").select("*").order("sort");
+  if(r.error){ $("view").innerHTML='<p class="empty">Gagal memuat: '+esc(r.error.message)+'</p>'; return; }
+  var list=r.data;
+  $("view").innerHTML='<div class="top"><h2>Lowongan kerja</h2><button class="btn" id="addJob">+ Tambah lowongan</button></div><p class="help" style="margin:-6px 0 14px">Lowongan hanya tampil di halaman Karir jika kotak &quot;Tampil di web&quot; dicentang. Tiga contoh awal sengaja tidak aktif: ubah isinya sesuai kebutuhan Anda, lalu aktifkan.</p><div class="list" id="jobs"></div>';
+  function row(j){
+    var d=document.createElement("details"); d.className="card item"; if(!j.id) d.open=true;
+    d.innerHTML='<summary class="itemhead"><div class="n"><b>'+esc(j.title||"Lowongan baru")+'</b><small>'+esc(j.dept||"")+' &middot; '+esc(j.job_type||"")+'</small></div><span class="pill">'+(j.active?"Tampil":"Draf")+'</span></summary>'
+     +'<div class="grid2"><label>Nama posisi<input data-f="title" maxlength="80" value="'+esc(j.title)+'"></label><label>Bagian<input data-f="dept" list="deptL" maxlength="40" value="'+esc(j.dept||"Operasional")+'"></label></div>'
+     +'<div class="grid3" style="margin-top:12px"><label>Jenis kerja<select data-f="job_type">'+["Penuh waktu","Paruh waktu","Magang","Freelance","Kontrak"].map(function(o){return '<option'+(o===j.job_type?' selected':'')+'>'+o+'</option>'}).join('')+'</select></label><label>Lokasi<input data-f="location" maxlength="60" value="'+esc(j.location||"Surakarta")+'"></label><label>Gaji (opsional)<input data-f="salary_text" maxlength="60" placeholder="Contoh: Rp2,2 juta - Rp2,8 juta" value="'+esc(j.salary_text||"")+'"></label></div>'
+     +'<label style="margin-top:12px">Deskripsi singkat<textarea data-f="description" maxlength="600">'+esc(j.description||"")+'</textarea></label>'
+     +'<div class="grid3" style="margin-top:12px"><label>Tugas utama<textarea data-f="responsibilities" placeholder="Satu poin per baris">'+esc((j.responsibilities||[]).join("\n"))+'</textarea></label><label>Yang kami cari<textarea data-f="requirements" placeholder="Satu poin per baris">'+esc((j.requirements||[]).join("\n"))+'</textarea></label><label>Yang didapat<textarea data-f="perks" placeholder="Satu poin per baris">'+esc((j.perks||[]).join("\n"))+'</textarea></label></div>'
+     +'<div class="grid3" style="margin-top:12px"><label>Ditutup tanggal (opsional)<input data-f="closes_at" type="date" value="'+esc(j.closes_at||"")+'"></label><label>Urutan<input data-f="sort" type="number" value="'+(j.sort||0)+'"></label></div>'
+     +'<div class="actions"><label class="inl"><input type="checkbox" data-f="active" '+(j.active?'checked':'')+'> Tampil di web</label><button class="btn" data-save>Simpan</button>'+(j.id?'<button class="btn danger" data-del>Hapus</button>':'<button class="btn out" data-cancel>Batal</button>')+'<span data-st></span></div>';
+    var f=function(k){ return d.querySelector('[data-f="'+k+'"]'); }, st=d.querySelector("[data-st]");
+    d.querySelector("[data-save]").onclick=async function(){
+      var v={title:f("title").value.trim(),dept:f("dept").value.trim()||"Operasional",job_type:f("job_type").value,location:f("location").value.trim()||"Surakarta",salary_text:f("salary_text").value.trim()||null,description:f("description").value.trim(),responsibilities:lines(f("responsibilities").value),requirements:lines(f("requirements").value),perks:lines(f("perks").value),closes_at:f("closes_at").value||null,sort:parseInt(f("sort").value,10)||0,active:f("active").checked,updated_at:new Date().toISOString()};
+      if(v.title.length<2){ flash(st,false,"Nama posisi wajib diisi."); return; }
+      var x; if(j.id) x=await sb.from("careers").update(v).eq("id",j.id); else { v.id=slug(v.title)+"-"+Date.now().toString(36); x=await sb.from("careers").insert(v); }
+      if(x.error){ flash(st,false,"Gagal menyimpan: "+x.error.message); return; }
+      flash(st,true,v.active?"Tersimpan. Sudah tampil di halaman Karir.":"Tersimpan sebagai draf (belum tampil)."); setTimeout(function(){ if(tab==="careers") careers(); },800);
+    };
+    var del=d.querySelector("[data-del]"); if(del) del.onclick=async function(){ if(!confirm("Hapus lowongan "+j.title+"? Tindakan ini tidak bisa dibatalkan.")) return; var x=await sb.from("careers").delete().eq("id",j.id); if(x.error) flash(st,false,"Gagal menghapus"); else careers(); };
+    var cn=d.querySelector("[data-cancel]"); if(cn) cn.onclick=function(){ d.remove(); };
+    return d;
+  }
+  var dl=document.createElement("datalist"); dl.id="deptL"; dl.innerHTML=["Produksi","Cabang","Pemasaran","Administrasi","Pengiriman"].map(function(o){return '<option value="'+o+'">'}).join(""); $("view").appendChild(dl);
+  list.forEach(function(j){ $("jobs").appendChild(row(j)); });
+  if(!list.length) $("jobs").innerHTML='<p class="empty">Belum ada lowongan. Tekan &quot;Tambah lowongan&quot;.</p>';
+  $("addJob").onclick=function(){ var e=$("jobs").querySelector(".empty"); if(e) e.remove(); $("jobs").prepend(row({title:"",dept:"Operasional",job_type:"Penuh waktu",location:"Surakarta",active:false,sort:list.length+1})); };
+}
+
+/* ---------- cerita kita ---------- */
+async function stories(){
+  var r=await sb.from("stories").select("*").order("story_date",{ascending:false});
+  if(r.error){ $("view").innerHTML='<p class="empty">Gagal memuat: '+esc(r.error.message)+'</p>'; return; }
+  var list=r.data;
+  $("view").innerHTML='<div class="top"><h2>Cerita Kita</h2><button class="btn" id="addSt">+ Tambah cerita</button></div><p class="help" style="margin:-6px 0 14px">Dokumentasi kegiatan tim. Foto pertama menjadi sampul. Foto diperkecil otomatis sebelum diunggah. Pastikan orang yang tampil di foto setuju fotonya dipublikasikan.</p><div class="list" id="sts"></div>';
+  function row(s){
+    var ph=(s.photos||[]).slice();
+    var d=document.createElement("details"); d.className="card item"; if(!s.id) d.open=true;
+    d.innerHTML='<summary class="itemhead"><div class="n"><b>'+esc(s.title||"Cerita baru")+'</b><small>'+esc(s.category||"")+' &middot; '+esc(s.story_date||"")+' &middot; '+ph.length+' foto</small></div><span class="pill">'+(s.active?"Tampil":"Disembunyikan")+'</span></summary>'
+     +'<div class="grid3"><label>Judul<input data-f="title" maxlength="120" value="'+esc(s.title)+'"></label><label>Kategori<input data-f="category" list="catL" maxlength="40" value="'+esc(s.category||"Kegiatan staf")+'"></label><label>Tanggal kegiatan<input data-f="story_date" type="date" value="'+esc(s.story_date||new Date().toISOString().slice(0,10))+'"></label></div>'
+     +'<label style="margin-top:12px">Cerita<textarea data-f="body" maxlength="2000" style="min-height:110px">'+esc(s.body||"")+'</textarea></label>'
+     +'<div class="sub">Foto</div><div data-ph style="display:flex;gap:12px;flex-wrap:wrap"></div><div class="actions" style="margin-top:10px"><label class="btn out sm" style="display:inline-block;cursor:pointer">+ Tambah foto<input type="file" accept="image/*" multiple data-file hidden></label><span class="help" data-up></span></div>'
+     +'<div class="grid2" style="margin-top:12px"><label>Urutan (opsional)<input data-f="sort" type="number" value="'+(s.sort||0)+'"></label></div>'
+     +'<div class="actions"><label class="inl"><input type="checkbox" data-f="active" '+(s.active!==false?'checked':'')+'> Tampil di web</label><button class="btn" data-save>Simpan</button>'+(s.id?'<button class="btn danger" data-del>Hapus</button>':'<button class="btn out" data-cancel>Batal</button>')+'<span data-st></span></div>';
+    var f=function(k){ return d.querySelector('[data-f="'+k+'"]'); }, st=d.querySelector("[data-st]"), up=d.querySelector("[data-up]"), box=d.querySelector("[data-ph]");
+    function draw(){
+      box.innerHTML=""; if(!ph.length) box.innerHTML='<span class="help">Belum ada foto.</span>';
+      ph.forEach(function(u,i){
+        var w=document.createElement("div"); w.style.cssText="width:118px;display:grid;gap:6px";
+        w.innerHTML='<img src="'+esc(u)+'" alt="" style="width:118px;height:92px;object-fit:cover;border-radius:10px;border:1px solid var(--line)">'+(i===0?'<span class="pill" style="text-align:center">Sampul</span>':'<button type="button" class="btn out sm" data-cov>Jadikan sampul</button>')+'<button type="button" class="btn danger sm" data-rm>Hapus</button>';
+        var c=w.querySelector("[data-cov]"); if(c) c.onclick=function(){ ph.unshift(ph.splice(i,1)[0]); draw(); };
+        w.querySelector("[data-rm]").onclick=function(){ ph.splice(i,1); draw(); };
+        box.appendChild(w);
+      });
+    }
+    draw();
+    d.querySelector("[data-file]").onchange=async function(e){
+      var fs=[].slice.call(e.target.files); if(!fs.length) return; var ok=0;
+      for(var i=0;i<fs.length;i++){
+        up.textContent="Mengunggah "+(i+1)+" dari "+fs.length+"...";
+        try{
+          var blob=await shrink(fs[i],1600);
+          var path="cerita/"+slug(f("title").value||"cerita")+"-"+Date.now()+"-"+i+".jpg";
+          var x=await sb.storage.from("menu").upload(path,blob,{contentType:"image/jpeg",upsert:true});
+          if(x.error) throw x.error; ph.push(sb.storage.from("menu").getPublicUrl(path).data.publicUrl); ok++;
+        }catch(err){ up.textContent="Gagal unggah: "+(err.message||err); }
+      }
+      e.target.value=""; if(ok){ up.textContent=ok+" foto terunggah. Tekan Simpan untuk menerapkan."; draw(); }
+    };
+    d.querySelector("[data-save]").onclick=async function(){
+      var v={title:f("title").value.trim(),category:f("category").value.trim()||"Kegiatan staf",story_date:f("story_date").value||new Date().toISOString().slice(0,10),body:f("body").value.trim(),photos:ph,sort:parseInt(f("sort").value,10)||0,active:f("active").checked,updated_at:new Date().toISOString()};
+      if(v.title.length<2){ flash(st,false,"Judul wajib diisi."); return; }
+      var x=s.id?await sb.from("stories").update(v).eq("id",s.id):await sb.from("stories").insert(v);
+      if(x.error){ flash(st,false,"Gagal menyimpan: "+x.error.message); return; }
+      flash(st,true,"Tersimpan."+(v.active?" Sudah tampil di halaman Cerita Kita.":"")); setTimeout(function(){ if(tab==="stories") stories(); },800);
+    };
+    var del=d.querySelector("[data-del]"); if(del) del.onclick=async function(){
+      if(!confirm("Hapus cerita "+s.title+" beserta fotonya? Tindakan ini tidak bisa dibatalkan.")) return;
+      var x=await sb.from("stories").delete().eq("id",s.id); if(x.error){ flash(st,false,"Gagal menghapus"); return; }
+      var pre=SB_URL+"/storage/v1/object/public/menu/"; var paths=(s.photos||[]).filter(function(u){return u.indexOf(pre+"cerita/")===0}).map(function(u){return decodeURIComponent(u.slice(pre.length))});
+      if(paths.length) try{ await sb.storage.from("menu").remove(paths); }catch(e){}
+      stories();
+    };
+    var cn=d.querySelector("[data-cancel]"); if(cn) cn.onclick=function(){ d.remove(); };
+    return d;
+  }
+  var dl=document.createElement("datalist"); dl.id="catL"; dl.innerHTML=["Kegiatan staf","Dapur","Cabang","Pelatihan","Kebersamaan","Acara"].map(function(o){return '<option value="'+o+'">'}).join(""); $("view").appendChild(dl);
+  list.forEach(function(s){ $("sts").appendChild(row(s)); });
+  if(!list.length) $("sts").innerHTML='<p class="empty">Belum ada cerita. Tekan &quot;Tambah cerita&quot;.</p>';
+  $("addSt").onclick=function(){ var e=$("sts").querySelector(".empty"); if(e) e.remove(); $("sts").prepend(row({title:"",category:"Kegiatan staf",photos:[],active:true,sort:0})); };
 }
 
 /* ---------- aturan dan info ---------- */

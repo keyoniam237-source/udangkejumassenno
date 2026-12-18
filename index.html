@@ -124,6 +124,15 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 
 /* menu */
 .cats{margin-top:32px;display:flex;flex-wrap:wrap;gap:8px}
+.brpick{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 18px;border-radius:18px;background:#fff7ea;border:1.5px solid #e8c79a}
+.brpick label{display:flex;flex-direction:column;gap:2px;flex:1 1 240px}.brpick label b{font-size:1.05rem;color:#5a2a12}.brpick label span{font-size:.88rem;color:#7a5a44}
+.brpick select{flex:1 1 220px;font:inherit;font-weight:600;padding:12px 14px;border-radius:12px;border:1.5px solid #d9a66b;background:#fff;color:#3b1d0e}
+.brpick.need{animation:brNeed .6s ease 2}@keyframes brNeed{50%{box-shadow:0 0 0 4px rgba(176,83,31,.35)}}
+.st-mx{display:flex;flex-direction:column;gap:6px}.st-mx .r{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.92rem}
+.st-mx .r button{width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:1.1rem;line-height:1}
+.st-mx .r output{min-width:22px;text-align:center;font-weight:700}.st-mx .tt{font-size:.85rem;opacity:.85}
+.st-out{margin-top:8px;font-weight:700;color:#ffd9a8}#stepDone .done-st{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff3e2;color:#5a2a12;opacity:1;font-weight:700;border:1.5px solid #e8c79a}
+
 .cats button{font:600 14.5px var(--f-body);padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:all .2s}
 .cats button:hover{border-color:var(--forest)}
 .cats button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
@@ -567,7 +576,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
   <div class="wrap">
     <p class="eyebrow">Menu dan harga</p>
     <h2>Pilih camilan favoritmu</h2>
-    <p class="lead">Atur pilihan dan jumlahnya langsung di sini. Total pesanan terhitung otomatis dan siap dikirim ke WhatsApp.</p>
+    <p class="lead">Atur pilihan dan jumlahnya langsung di sini. Total pesanan terhitung otomatis dan pesanan dikirim ke cabang pilihanmu.</p>
+    <div class="brpick" id="brPick"><label for="brSel"><b>Pilih cabang dulu</b><span id="brInfo">Menu, harga dan stok mengikuti cabang yang kamu pilih.</span></label><select id="brSel" aria-label="Pilih cabang"><option value="">Pilih cabang&hellip;</option></select></div>
     <div class="cats" role="group" aria-label="Kategori menu" id="cats"></div>
     <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Katalog menu. Gunakan panah kiri dan kanan untuk berganti menu.">
       <div class="st-ghost" id="stGhost" aria-hidden="true"></div>
@@ -735,6 +745,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
         <h4 id="doneTitle">Pesanan tercatat</h4>
         <div class="done-code" id="doneCode"></div>
         <p id="doneText"></p>
+        <p class="done-st" id="doneSt" hidden></p>
         <button type="button" class="pay-dl" id="strukShare" style="width:100%">Kirim file PDF langsung (HP)</button>
         <div class="struk" id="struk"></div>
         <button type="button" class="pay-dl" id="strukDl">Unduh struk PDF</button>
@@ -756,8 +767,14 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 var CONFIG = {
   wa: "62895331010707",
   sbUrl: "https://orpdamvocuhseokmpagt.supabase.co",
-  sbKey: "sb_publishable_TJlAUrVTxdcHtjHZBH6KiA_mtAJIqb4"   /* kunci publik, aman ditaruh di web */
+  sbKey: "sb_publishable_TJlAUrVTxdcHtjHZBH6KiA_mtAJIqb4",   /* kunci publik, aman ditaruh di web */
+  /* Jaga Kasir: menu, harga & stok cabang + pesanan langsung ke kasir cabang */
+  jkUrl: "https://flwajaadllviewenerya.supabase.co",
+  jkKey: "sb_publishable_1zd0fWLLIKEIABemgeyj6g_3rZssbCq",
+  jkLive: ["CABANG UNS"]   /* cabang yang pesanannya sudah langsung masuk ke kasir (uji coba) */
 };
+function jkRpc(fn,args){ return fetch(CONFIG.jkUrl+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.jkKey,Authorization:"Bearer "+CONFIG.jkKey},body:JSON.stringify(args||{})}).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
+function brKey(n){ return String(n||"").toLowerCase().replace(/cabang/g,"").replace(/[^a-z0-9]/g,""); }
 var PHOTO = "img/";
 var MENU = [
   {id:"mix", name:"Menu Mix", cat:"Dimsum", img:"menu-mix.jpg", desc:"Menu campuran, isi 4.",
@@ -796,7 +813,8 @@ function boot(){
   document.getElementById("yr").textContent=new Date().getFullYear();
 
   var glyph='<svg viewBox="0 0 64 64" fill="none" stroke="#b0531f" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M14 40c-3-14 8-26 22-24 9 1 13 9 9 16-2 4-8 6-12 3"/><path d="M14 40l-6 5m6-5l-1 8" stroke-width="3"/><circle cx="40" cy="22" r="2" fill="#b0531f"/></svg>';
-  var state={}; MENU.forEach(function(m){state[m.id]={q:0,o:0,t:[],f:0,tp:0}});
+  var JK={list:[],branch:null,items:[],mix:null,base:MENU.slice(),ckNote:document.getElementById("ckNote").textContent};
+  var state={}; function resetState(){ state={}; MENU.forEach(function(m){state[m.id]={q:0,o:0,t:[],f:0,tp:0,mx:{}}}); } resetState();
   var cats=document.getElementById("cats"), activeCat="Semua";
 
   function unitPrice(m){
@@ -806,6 +824,7 @@ function boot(){
   }
   function label(m){
     var s=state[m.id], parts=[];
+    if(m.mix){ var mm=[]; Object.keys(s.mx).forEach(function(k){ var it=JK.items.filter(function(x){return x.id===k})[0]; if(it&&s.mx[k]) mm.push(prettyName(it.name)+" "+s.mx[k]); }); if(mm.length) parts.push(mm.join(", ")); }
     if(m.opts) parts.push(m.opts[s.o].l);
     if(m.flavors) parts.push("rasa "+m.flavors[s.f]);
     if(m.toppicks) parts.push("topping "+m.toppicks[s.tp]);
@@ -824,16 +843,18 @@ function boot(){
   function renderOpts(){
     var m=list[cur], s=state[m.id], h="";
     var grp=function(lbl,pills){ return '<div class="st-grp"><span class="st-lbl">'+lbl+'</span><div class="st-pills">'+pills+'</div></div>'; };
-    if(m.opts) h+=grp("Pilihan",m.opts.map(function(o,i){ return '<button type="button" class="pill" data-pk="o" data-v="'+i+'" aria-pressed="'+(s.o===i)+'">'+esc2(o.l)+'<small>'+rp(o.p)+'</small></button>'; }).join(""));
+    if(m.mix){ var got=mixCount(s); h+='<div class="st-grp"><span class="st-lbl">Pilih isi mix ('+got+' dari '+m.isi+')</span><div class="st-mx">'+m.mixList.map(function(it){ var n=s.mx[it.id]||0; return '<div class="r"><span>'+esc2(prettyName(it.name))+(it.stock!=null&&it.stock<1?' <small>(habis)</small>':'')+'</span><span><button type="button" data-pk="mx" data-v="'+esc2(it.id)+'" data-d="-1" aria-label="Kurangi '+esc2(it.name)+'">&minus;</button> <output>'+n+'</output> <button type="button" data-pk="mx" data-v="'+esc2(it.id)+'" data-d="1" aria-label="Tambah '+esc2(it.name)+'"'+((got>=m.isi||(it.stock!=null&&it.stock<1))?' disabled':'')+'>+</button></span></div>'; }).join("")+'<span class="tt">Satu porsi berisi '+m.isi+' pilihan, boleh dicampur.</span></div></div>'; }
+    if(m.opts) h+=grp(m.optLbl||"Pilihan",m.opts.map(function(o,i){ return '<button type="button" class="pill" data-pk="o" data-v="'+i+'" aria-pressed="'+(s.o===i)+'">'+esc2(o.l)+'<small>'+rp(o.p)+'</small></button>'; }).join(""));
     if(m.flavors) h+=grp("Rasa",m.flavors.map(function(o,i){ return '<button type="button" class="pill" data-pk="f" data-v="'+i+'" aria-pressed="'+(s.f===i)+'">'+esc2(o)+'</button>'; }).join(""));
     if(m.toppicks) h+=grp("Topping",m.toppicks.map(function(o,i){ return '<button type="button" class="pill" data-pk="tp" data-v="'+i+'" aria-pressed="'+(s.tp===i)+'">'+esc2(o)+'</button>'; }).join(""));
-    if(m.tops&&m.tops.length) h+=grp("Tambahan",m.tops.map(function(t,i){ return '<button type="button" class="pill" data-pk="t" data-v="'+i+'" aria-pressed="'+(s.t.indexOf(i)>-1)+'">'+esc2(t.l)+'<small>+'+rp(t.p)+'</small></button>'; }).join(""));
+    if(m.tops&&m.tops.length) h+=grp(m.one?"Topping (boleh tanpa, pilih satu)":"Tambahan",m.tops.map(function(t,i){ return '<button type="button" class="pill" data-pk="t" data-v="'+i+'" aria-pressed="'+(s.t.indexOf(i)>-1)+'">'+esc2(t.l)+(t.p?'<small>+'+rp(t.p)+'</small>':'')+'</button>'; }).join(""));
     document.getElementById("stOpts").innerHTML=h;
   }
   function renderBuy(){
     var m=list[cur]; if(!m) return; var s=state[m.id];
     var h='<div class="st-price">'+rp(unitPrice(m))+' <small>/ '+unitLabel(m)+'</small></div>';
-    if(!s.q) h+='<button type="button" class="st-add" data-a="add">Masukkan ke keranjang</button>';
+    if(m.stock!=null && m.stock<1 && !s.q) h+='<div class="st-out">Habis di '+esc2(JK.branch?prettyBr(JK.branch.name):"cabang ini")+'</div>';
+    else if(!s.q) h+='<button type="button" class="st-add" data-a="add">'+(JK.branch||!JK.list.length?'Masukkan ke keranjang':'Pilih cabang dulu')+'</button>';
     else h+='<div class="st-step"><button type="button" data-a="-" aria-label="Kurangi '+esc2(m.name)+'">&minus;</button><output>'+s.q+'</output><button type="button" data-a="+" aria-label="Tambah '+esc2(m.name)+'">+</button></div><button type="button" class="st-view" data-a="open">Lihat keranjang</button>';
     if(m.min) h+='<div class="st-min">Minimal pesan '+m.min+'</div>';
     document.getElementById("stBuy").innerHTML=h;
@@ -877,13 +898,14 @@ function boot(){
     var t=e.target.closest("[data-a],[data-pk]"); if(!t||!list[cur]) return;
     var m=list[cur], s=state[m.id], a=t.getAttribute("data-a"), pk=t.getAttribute("data-pk");
     if(pk){ var v=+t.getAttribute("data-v");
-      if(pk==="t"){ var at=s.t.indexOf(v); if(at<0) s.t.push(v); else s.t.splice(at,1); } else s[pk]=v;
+      if(pk==="mx"){ var id=t.getAttribute("data-v"), d=+t.getAttribute("data-d"), nn=Math.max(0,(s.mx[id]||0)+d); if(d>0&&mixCount(s)>=m.isi) return; if(nn) s.mx[id]=nn; else delete s.mx[id]; if(mixCount(s)<m.isi&&s.q){ s.q=0; } renderOpts(); renderBuy(); summary(); return; }
+      if(pk==="t"){ var at=s.t.indexOf(v); if(m.one){ s.t = at<0?[v]:[]; } else if(at<0) s.t.push(v); else s.t.splice(at,1); } else s[pk]=v;
       renderOpts(); renderBuy(); summary(); return; }
     if(a==="prev") goTo(cur-1);
     else if(a==="next") goTo(cur+1);
     else if(a==="open") openDrawer();
-    else if(a==="add"){ s.q=m.min||1; summary(); toast(m.name+" masuk keranjang"); masCheer(); }
-    else if(a==="+"){ s.q+=1; summary(); }
+    else if(a==="add"){ if(!jkReady()) return; if(m.mix&&mixCount(s)!==m.isi){ toast("Pilih "+m.isi+" isi mix dulu"); return; } if(m.stock!=null&&(m.min||1)>m.stock){ toast("Stok di cabang ini tidak cukup"); return; } s.q=m.min||1; summary(); toast(m.name+" masuk keranjang"); masCheer(); }
+    else if(a==="+"){ if(m.stock!=null&&s.q+1>m.stock){ toast("Sisa stok di cabang ini "+m.stock+" porsi"); return; } s.q+=1; summary(); }
     else if(a==="-"){ s.q = s.q<=(m.min||1) ? 0 : s.q-1; summary(); }
   });
   stage.addEventListener("keydown",function(e){ if(e.key==="ArrowRight"){ e.preventDefault(); goTo(cur+1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); goTo(cur-1); } });
@@ -907,7 +929,10 @@ function boot(){
     MENU.forEach(function(m){
       var s=state[m.id]; if(!s.q) return;
       var up=unitPrice(m), sub=up*s.q, lb=label(m); sum+=sub; cnt+=s.q;
-      items.push({id:m.id,n:m.name,o:lb,q:s.q,p:up,sub:sub});
+      var it={id:m.id,n:m.name,o:lb,q:s.q,p:up,sub:sub};
+      if(m.mix) it.jk={mix:Object.assign({},s.mx),q:s.q};
+      else if(m.jk){ it.jk={pid:m.jk,q:s.q}; if(m.opts) it.jk.v=m.opts[s.o].n; if(m.tops&&s.t.length) it.jk.t=s.t.map(function(i){return m.tops[i].n}); }
+      items.push(it);
       txt.push("- "+s.q+" x "+m.name+(lb?" ("+lb+")":"")+" = "+rp(sub));
     });
     return {items:items,sum:sum,cnt:cnt,txt:txt};
@@ -944,13 +969,70 @@ function boot(){
     var b=e.target.closest("[data-ln]"); if(!b) return;
     var id=b.getAttribute("data-id"), m=MENU.filter(function(x){ return String(x.id)===id; })[0]; if(!m) return;
     var s=state[m.id], a=b.getAttribute("data-ln");
-    if(a==="+") s.q+=1; else if(a==="-") s.q = s.q<=(m.min||1)?0:s.q-1; else s.q=0;
+    if(a==="+"){ if(m.stock!=null&&s.q+1>m.stock){ toast("Sisa stok di cabang ini "+m.stock+" porsi"); return; } s.q+=1; } else if(a==="-") s.q = s.q<=(m.min||1)?0:s.q-1; else s.q=0;
     summary();
   });
   [fNama,fHp,fCabang,fCatatan].forEach(function(el){ el.addEventListener("input",function(){ ckErr.textContent=""; }); el.addEventListener("change",function(){ ckErr.textContent=""; }); });
   document.querySelectorAll('input[name="pm"]').forEach(function(r){ r.addEventListener("change",summary); });
   document.getElementById("form").addEventListener("submit",function(e){e.preventDefault()});
   buildCats(); build(); summary();
+
+  /* ===== Jaga Kasir: pilih cabang -> menu, harga & stok dari kasir cabang ===== */
+  var brSel=document.getElementById("brSel"), brInfo=document.getElementById("brInfo"), brPick=document.getElementById("brPick");
+  function prettyBr(n){ var s=String(n||"").replace(/^cabang\s*/i,""); return ("Cabang "+s.charAt(0).toUpperCase()+s.slice(1).toLowerCase()).replace(/\b(uns|ums)\b/gi,function(x){return x.toUpperCase()}); }
+  function prettyName(n){ n=String(n||"").replace(/\s+/g," ").trim(); return n===n.toUpperCase()? n.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase()}) : n; }
+  function cap1(n){ n=String(n||""); return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase(); }
+  function mixCount(s){ var c=0; Object.keys(s.mx||{}).forEach(function(k){ c+=s.mx[k]; }); return c; }
+  function isLive(b){ return !!b && CONFIG.jkLive.some(function(x){ return brKey(x)===brKey(b.name); }); }
+  function jkReady(){ if(JK.branch||!JK.list.length) return true; brPick.classList.remove("need"); void brPick.offsetWidth; brPick.classList.add("need"); brPick.scrollIntoView({behavior:"smooth",block:"center"}); toast("Pilih cabang dulu ya"); return false; }
+  function baseOf(name){ var k=brKey(name).replace(/s$/,""); return JK.base.filter(function(m){ return brKey(m.name).replace(/s$/,"")===k; })[0]; }
+  function jkMenu(d){
+    var out=[]; JK.items=d.items||[];
+    var mx=d.mix||{};
+    if(!mx.off){ var bm=baseOf("Menu Mix")||{};
+      var ml=JK.items.filter(function(it){ return (mx.excl||[]).indexOf(it.id)<0 && it.pcs>1; });
+      out.push({id:"mix",mix:true,name:bm.name||prettyName(mx.name||"Menu Mix"),cat:bm.cat||"Dimsum",img:bm.img||null,desc:"Campur sendiri isi "+(mx.isi||4)+" dari menu favorit.",base:mx.price||10000,isi:mx.isi||4,mixList:ml,unit:"porsi",
+        stock:null}); }
+    JK.items.forEach(function(it){
+      var bm=baseOf(it.name)||{}, vars=it.vars||[], tops=it.tops||[];
+      var m={id:"jk-"+it.id,jk:it.id,name:bm.name||prettyName(it.name),cat:bm.cat||prettyName(it.cat||"Menu"),img:bm.img||it.img||null,desc:bm.desc||"",unit:bm.unit||(it.pcs>1?"porsi":"pcs"),min:bm.min||0,stock:it.stock};
+      if(vars.length){ m.opts=vars.map(function(v){ return {l:cap1(v.n),n:v.n,p:it.sell+(v.p||0)}; }); m.optLbl=/isi/i.test(vars[0].n)?"Isian":"Pilihan rasa"; if(m.desc&&/isi 2|frozen/i.test(m.desc)) m.desc=""; }
+      else m.base=it.sell;
+      if(tops.length){ m.tops=tops.map(function(t){ return {l:cap1(t.n),n:t.n,p:t.p||0}; }); m.one=true; }
+      if(!m.desc) m.desc=vars.length?"Pilih isian"+(tops.length?" dan topping":"")+" sesuai selera.":(tops.length?"Bisa ditambah topping.":"");
+      out.push(m);
+    });
+    return out;
+  }
+  function setMenu(arr){ MENU=arr; resetState(); activeCat="Semua"; buildCats(); build(); summary(); }
+  function ago(t){ var m=Math.round((Date.now()-new Date(t).getTime())/60000); return m<1?"baru saja":m<60?m+" menit lalu":m<1440?Math.round(m/60)+" jam lalu":Math.round(m/1440)+" hari lalu"; }
+  function pickBranch(id){
+    var b=JK.list.filter(function(x){ return x.id===id; })[0];
+    var hasCart=MENU.some(function(m){ return state[m.id]&&state[m.id].q; });
+    if(hasCart && JK.branch && (!b || b.id!==JK.branch.id) && !confirm("Ganti cabang? Keranjang akan dikosongkan karena stok tiap cabang berbeda.")){ brSel.value=JK.branch.id; return; }
+    JK.branch=b||null;
+    if(b){ var opt=[].filter.call(fCabang.options,function(o){ return brKey(o.value||o.text)===brKey(b.name); })[0]; if(opt) fCabang.value=opt.value||opt.text; }
+    try{ localStorage.setItem("uks_br",b?b.id:""); }catch(e){}
+    if(!b||!isLive(b)) document.getElementById("ckNote").textContent=JK.ckNote;
+    if(!b){ brInfo.textContent="Menu, harga dan stok mengikuti cabang yang kamu pilih."; setMenu(JK.base.slice()); return; }
+    if(!isLive(b)){ brInfo.textContent="Pesanan di "+prettyBr(b.name)+" dikonfirmasi admin lewat WhatsApp."; setMenu(JK.base.slice()); return; }
+    brInfo.textContent="Memuat menu dan stok "+prettyBr(b.name)+"...";
+    document.getElementById("ckNote").textContent="Harga dan stok sesuai kasir "+prettyBr(b.name)+". Pesanan langsung masuk ke kasir cabang.";
+    jkRpc("uks_menu",{p_branch:b.id}).then(function(d){
+      if(!d||!d.ok) throw 0; if(!JK.branch||JK.branch.id!==b.id) return;
+      setMenu(jkMenu(d));
+      brInfo.textContent="Stok "+prettyBr(b.name)+" diperbarui "+ago(d.synced_at)+(b.online?" · kasir sedang buka":"")+". Pesanan langsung masuk ke kasir cabang.";
+    }).catch(function(){ brInfo.textContent="Menu cabang belum bisa dimuat. Pesanan tetap bisa dikirim lewat WhatsApp."; setMenu(JK.base.slice()); JK.branch=b; });
+  }
+  brSel.addEventListener("change",function(){ pickBranch(brSel.value); });
+  jkRpc("uks_info",{}).then(function(d){
+    if(!d||!d.ok||!d.branches||!d.branches.length) throw 0;
+    JK.list=d.branches;
+    brSel.innerHTML='<option value="">Pilih cabang&hellip;</option>'+d.branches.map(function(b){ return '<option value="'+esc2(b.id)+'">'+esc2(prettyBr(b.name))+(isLive(b)?"":" (via WhatsApp)")+'</option>'; }).join("");
+    var last=""; try{ last=localStorage.getItem("uks_br")||""; }catch(e){}
+    if(last&&JK.list.some(function(b){ return b.id===last; })){ brSel.value=last; pickBranch(last); } else summary();
+  }).catch(function(){ brPick.hidden=true; });
+  fCabang.addEventListener("change",function(){ var b=JK.list.filter(function(x){ return brKey(x.name)===brKey(fCabang.value); })[0]; if(b&&(!JK.branch||JK.branch.id!==b.id)){ brSel.value=b.id; pickBranch(b.id); } });
 
 
   /* struk */
@@ -1036,7 +1118,10 @@ function boot(){
     var dw=document.getElementById("doneWa"), sh=document.getElementById("strukShare"); dw.removeAttribute("href"); dw.textContent="Menyiapkan struk PDF..."; dw.setAttribute("aria-disabled","true");
     document.getElementById("doneCode").textContent=code;
     document.getElementById("doneTitle").textContent= method==="qris" ? "Pembayaran menunggu dicek" : "Pesanan tercatat";
-    document.getElementById("doneText").textContent= method==="qris" ? "Kirim bukti pembayaran di chat WhatsApp bersama kode pesanan ini. Admin akan mengecek dan mengonfirmasi pesananmu." : "Admin akan mengonfirmasi stok lewat WhatsApp. Bayar tunai saat mengambil pesanan di cabang.";
+    var viaJk=!!(JK.order&&JK.order.code===code);
+    document.getElementById("doneText").textContent= viaJk ? (method==="qris" ? "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Kirim bukti pembayaran QRIS lewat WhatsApp agar kasir bisa mengeceknya." : "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Bayar tunai saat mengambil pesanan.") : (method==="qris" ? "Kirim bukti pembayaran di chat WhatsApp bersama kode pesanan ini. Admin akan mengecek dan mengonfirmasi pesananmu." : "Admin akan mengonfirmasi stok lewat WhatsApp. Bayar tunai saat mengambil pesanan di cabang.");
+    if(viaJk) watchStatus(code,JK.order.phone); else document.getElementById("doneSt").hidden=true;
+    setTimeout(function(){ if(viaJk) document.getElementById("strukNote").textContent = method==="qris" ? "Simpan struk ini, lalu kirim bukti bayar QRIS lewat WhatsApp." : "Simpan struk ini dan tunjukkan kode pesanan saat mengambil di cabang."; },0);
     renderStruk();
     var snap={items:c.items,sum:c.sum,txt:c.txt,cnt:c.cnt}, nm=fNama.value.trim(), br=fCabang.value, nt=fCatatan.value.trim();
     MENU.forEach(function(m){ state[m.id].q=0; });
@@ -1050,16 +1135,35 @@ function boot(){
     });
     return w;
   }
+  var ST_TXT={baru:"Menunggu diterima kasir",diterima:"Diterima kasir, sedang disiapkan",siap:"Siap diambil di cabang",selesai:"Selesai. Terima kasih!",ditolak:"Ditolak kasir"};
+  var stT=null;
+  function watchStatus(code,phone){ var el=document.getElementById("doneSt"); el.hidden=false; el.textContent="Status: menunggu diterima kasir...";
+    clearInterval(stT); var tick=function(){ jkRpc("uks_order_status",{p_code:code,p_phone:phone}).then(function(r){ if(!r||!r.ok) return; el.textContent="Status "+r.code+": "+(ST_TXT[r.status]||r.status)+(r.reason?" ("+r.reason+")":""); if(r.status==="selesai"||r.status==="ditolak") clearInterval(stT); }).catch(function(){}); };
+    tick(); stT=setInterval(tick,15000); }
+  var sending=false;
   send.addEventListener("click",function(){
     var c=cartData(), er=validate(c); ckErr.textContent=er; if(er) return;
     var method=payMethod();
+    if(JK.branch && isLive(JK.branch) && c.items.every(function(i){ return i.jk; })){
+      if(sending) return; sending=true; var old=send.textContent; send.textContent="Mengirim pesanan ke kasir...";
+      jkRpc("uks_order",{p_branch:JK.branch.id,p_order:{name:fNama.value.trim(),phone:normHp(fHp.value),method:method,note:fCatatan.value.trim(),items:c.items.map(function(i){ return i.jk; })}}).then(function(r){
+        sending=false; send.textContent=old;
+        if(!r||!r.ok){ ckErr.textContent=(r&&r.error)||"Pesanan belum terkirim. Coba lagi."; if(r&&r.stock) pickBranch(JK.branch.id); return; }
+        c.sum=r.total; JK.order={code:r.code,phone:normHp(fHp.value)};
+        try{ localStorage.setItem("uks_last",JSON.stringify({code:r.code,phone:JK.order.phone,at:Date.now()})); }catch(e){}
+        if(method==="tunai"){ pending=r.code; finish("tunai",c); return; }
+        pending=r.code; document.getElementById("payCode").textContent=r.code; document.getElementById("payAmt").textContent=rp(r.total);
+        showStep("pay"); loadQris();
+      }).catch(function(){ sending=false; send.textContent=old; ckErr.textContent="Koneksi bermasalah. Pesanan belum terkirim, coba lagi."; });
+      return;
+    }
     if(method==="tunai"){ finish("tunai",c); return; }
     pending=newCode();
     document.getElementById("payCode").textContent=pending;
     document.getElementById("payAmt").textContent=rp(c.sum);
     showStep("pay"); loadQris();
   });
-  document.getElementById("payBack").onclick=function(){ pending=null; showStep("cart"); };
+  document.getElementById("payBack").onclick=function(){ if(JK.order&&pending===JK.order.code){ alert("Pesanan "+JK.order.code+" sudah masuk ke kasir. Untuk mengubah atau membatalkan, hubungi kasir lewat WhatsApp."); return; } pending=null; showStep("cart"); };
   document.getElementById("payCopy").onclick=function(){
     var n=String(cartData().sum), b=this;
     var ok=function(){ b.textContent="Tersalin"; setTimeout(function(){ b.textContent="Salin jumlah"; },1800); };

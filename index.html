@@ -124,6 +124,7 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 
 /* menu */
 .cats{margin-top:32px;display:flex;flex-wrap:wrap;gap:8px}
+.dlv{display:flex;flex-direction:column;gap:8px;margin:2px 0 6px}
 .brpick{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 18px;border-radius:18px;background:#fff7ea;border:1.5px solid #e8c79a}
 .brpick label{display:flex;flex-direction:column;gap:2px;flex:1 1 240px}.brpick label b{font-size:1.05rem;color:#5a2a12}.brpick label span{font-size:.88rem;color:#7a5a44}
 .brpick select{flex:1 1 220px;font:inherit;font-weight:600;padding:12px 14px;border-radius:12px;border:1.5px solid #d9a66b;background:#fff;color:#3b1d0e}
@@ -131,7 +132,34 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 .st-mx{display:flex;flex-direction:column;gap:6px}.st-mx .r{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.92rem}
 .st-mx .r button{width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:1.1rem;line-height:1}
 .st-mx .r output{min-width:22px;text-align:center;font-weight:700}.st-mx .tt{font-size:.85rem;opacity:.85}
-.st-out{margin-top:8px;font-weight:700;color:#ffd9a8}#stepDone .done-st{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff3e2;color:#5a2a12;opacity:1;font-weight:700;border:1.5px solid #e8c79a}
+.st-out{margin-top:8px;font-weight:700;color:#ffd9a8}
+.drv-box{margin:12px 0 4px;padding:14px;border-radius:16px;background:#fff;border:1.5px solid #e8c79a;color:#3a1a0b;text-align:left}
+.drv-box>b{display:block;font-size:16px}#stepDone .drv-box p{margin:6px 0 10px;font-size:14px;line-height:1.45;opacity:1;color:#5a2a12;text-align:left}#stepDone .drv-box .drv-due{color:#3a1a0b}
+.drv-box .btn{width:100%;justify-content:center}.drv-box .btn[disabled]{opacity:.45;cursor:not-allowed}
+.drv-steps{display:flex;gap:4px;margin:0 0 12px;padding:0;list-style:none}.drv-steps li{flex:1;font-size:11px;font-weight:700;color:#b08a6a;text-align:center}
+.drv-steps li:before{content:"";display:block;height:5px;border-radius:5px;background:#f1dfc8;margin-bottom:5px}.drv-steps li.on{color:#5a2a12}.drv-steps li.on:before{background:#e2561f}
+.drv-card{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#fff6ea}
+.drv-ava{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e2561f;color:#fff;font-weight:800;font-size:18px}
+.drv-card b{display:block;font-size:15px}.drv-card small{font-size:12.5px;color:#7a4a2a}
+.drv-due{padding:10px 12px;border-radius:12px;background:#fdecdc;font-size:14px}
+.drv-wa{display:block;text-align:center;margin-top:8px;padding:11px;border-radius:999px;border:1.5px solid #25d366;color:#128c4a;font-weight:700;text-decoration:none}
+.drv-spin{width:28px;height:28px;border-radius:50%;border:3px solid #f1dfc8;border-top-color:#e2561f;animation:drvspin 1s linear infinite;margin-bottom:8px}@keyframes drvspin{to{transform:rotate(360deg)}}
+.drv-x{display:block;width:100%;margin-top:8px;background:none;border:0;color:#9a5a3a;font-weight:700;text-decoration:underline;cursor:pointer;font:inherit}
+#stepDone.track-only .struk,#stepDone.track-only #strukShare,#stepDone.track-only #strukDl,#stepDone.track-only #strukNote,#stepDone.track-only #doneWa{display:none}
+.track-btn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;padding:12px 18px;border-radius:999px;border:0;background:#e2561f;color:#fff;font:inherit;font-weight:800;box-shadow:0 8px 24px rgba(90,42,18,.3);cursor:pointer;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:reduce){.drv-spin{animation:none}}
+body:has(.drawer.open) .track-btn{display:none}
+.trkbtn{margin-right:6px}
+.trk-form[hidden],.trk-info[hidden],.drv-box[hidden]{display:none}
+.trk-form{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px;text-align:left}
+.trk-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#fff3e2}
+.trk-form input{padding:13px 14px;border-radius:12px;border:1.5px solid #e8c79a;background:#fff;color:#3a1a0b;font:inherit;font-size:16px}
+.trk-form #trkCode{text-transform:uppercase;letter-spacing:2px;font-weight:800}
+.trk-err{margin:0;min-height:1em;color:#ffd0b5;font-weight:700;font-size:14px}
+.trk-info{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff6ea;color:#3a1a0b;text-align:left;font-size:14px}
+.trk-info .kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.trk-info .kv span{color:#7a4a2a}
+.trk-info ul{margin:6px 0;padding-left:18px}.trk-info li{margin:2px 0}
+#stepDone.track-only #doneSt:empty{display:none}#stepDone .done-st{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff3e2;color:#5a2a12;opacity:1;font-weight:700;border:1.5px solid #e8c79a}
 
 .cats button{font:600 14.5px var(--f-body);padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:all .2s}
 .cats button:hover{border-color:var(--forest)}
@@ -322,6 +350,7 @@ nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none
 .cartbtn b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:999px;background:var(--amber);color:var(--forest-d);font:700 11.5px/20px var(--f-body);text-align:center;padding:0 5px}
 .cartbtn b[hidden]{display:none}
 @media (max-width:520px){.cartbtn{display:none}}
+@media (max-width:520px){.cartbtn.trkbtn{display:grid;width:40px;height:40px;margin-right:0}}
 .lines li:not(.empty){display:grid;gap:8px}
 .lines .ln{display:flex;justify-content:space-between;gap:12px}
 .lines .lc{display:flex;gap:6px;align-items:center}
@@ -539,10 +568,12 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
       <a href="#reseller">Reseller</a>
       <a href="#cabang">Cabang</a>
       <a href="#faq">FAQ</a>
+      <a href="#lacak" data-track>Lacak pesanan</a>
       <a href="cerita.html">Cerita Kita</a>
       <a href="karir.html">Karir</a>
       <a class="btn btn-chili" data-wa data-msg="Halo Mas Senno, saya mau tanya menu dan stok hari ini." href="https://wa.me/62895331010707">Chat WhatsApp</a>
     </nav>
+    <button type="button" class="cartbtn trkbtn" data-track aria-label="Lacak pesanan" title="Lacak pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
     <button type="button" class="cartbtn" id="hdCart" aria-label="Buka keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="hdCount" hidden>0</b></button>
   </div>
 </header>
@@ -557,6 +588,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
       <div class="cta">
         <a class="btn btn-chili" href="#menu">Lihat menu</a>
         <a class="btn btn-out" href="#reseller">Jadi reseller</a>
+        <a class="btn btn-out" href="#lacak" data-track>Lacak pesanan</a>
       </div>
       <ul class="meta">
         <li>6 cabang di Surakarta</li>
@@ -703,18 +735,29 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 </footer>
 
 <div class="dim" id="dim"></div>
+<button type="button" class="track-btn" id="trackBtn" hidden></button>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Keranjang" inert>
   <div class="dr-head"><h3><span id="drTitle">Keranjang</span> <span id="drCount"></span></h3><button type="button" class="dr-x" id="drClose" aria-label="Tutup keranjang">&#10005;</button></div>
   <div class="dr-body" id="pesanan">
     <section id="stepCart">
       <ul class="lines" id="lines"></ul>
+      <div class="tot" id="ongRow" hidden style="font-size:.95rem;opacity:.9"><span id="ongLbl">Ongkir</span><strong id="ongVal">Rp0</strong></div>
       <div class="tot"><span>Perkiraan total</span><strong id="total">Rp0</strong></div>
       <p class="ck-note" id="ckNote">Stok dan total akhir dikonfirmasi admin lewat WhatsApp.</p>
       <p class="ck-note" id="minNote" style="color:var(--amber-l);font-weight:600"></p>
       <form class="fields" id="form" autocomplete="off" style="margin-top:18px">
         <label>Nama<input id="fNama" type="text" placeholder="Nama kamu" maxlength="60"></label>
         <label>No. HP / WhatsApp<input id="fHp" type="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890" maxlength="20" autocomplete="tel"></label>
-        <label>Ambil di cabang
+        <fieldset class="paym" id="takeBox" hidden><legend>Cara terima</legend>
+          <label class="pm"><input type="radio" name="tk" value="ambil" checked><span><b>Ambil sendiri</b><small>Ambil di cabang yang kamu pilih</small></span></label>
+          <label class="pm"><input type="radio" name="tk" value="antar"><span><b>Diantar</b><small>Ongkir Rp1.000 per 500 m dari cabang</small></span></label>
+        </fieldset>
+        <div class="dlv" id="dlvBox" hidden>
+          <button type="button" class="pay-dl" id="locBtn" style="width:100%">Pakai lokasiku sekarang</button>
+          <p class="ck-note" id="locInfo">Titik lokasi dipakai untuk menghitung ongkir dan memandu kurir.</p>
+          <label>Alamat lengkap pengantaran<textarea id="fAlamat" placeholder="Nama jalan, nomor rumah, RT/RW, patokan" maxlength="200"></textarea></label>
+        </div>
+        <label>Cabang
           <select id="fCabang">
             <option value="">Belum memilih</option>
             <option>Cemani</option><option>Cuplik</option><option>Daleman</option><option>Gawok</option><option>UMS</option><option>UNS</option>
@@ -723,7 +766,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
         <label>Catatan<textarea id="fCatatan" placeholder="Contoh: pedas, tanpa mentai, ambil jam 4 sore" maxlength="300"></textarea></label>
         <fieldset class="paym"><legend>Pembayaran</legend>
           <label class="pm"><input type="radio" name="pm" value="qris" checked><span><b>QRIS</b><small>Scan dan bayar sekarang, bukti dikirim lewat WhatsApp</small></span></label>
-          <label class="pm"><input type="radio" name="pm" value="tunai"><span><b>Bayar di tempat</b><small>Tunai saat ambil pesanan di cabang</small></span></label>
+          <label class="pm"><input type="radio" name="pm" value="tunai"><span><b>Bayar di tempat</b><small id="pmTunai">Tunai saat ambil pesanan di cabang</small></span></label>
         </fieldset>
         <p class="ck-err" id="ckErr" role="alert"></p>
         <button type="button" class="btn btn-chili" id="send">Lanjut ke pembayaran</button>
@@ -745,12 +788,21 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
         <h4 id="doneTitle">Pesanan tercatat</h4>
         <div class="done-code" id="doneCode"></div>
         <p id="doneText"></p>
+        <div class="trk-form" id="trkForm" hidden>
+          <label>Kode pesanan<input id="trkCode" placeholder="MS-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          <label>No. HP saat memesan<input id="trkHp" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+          <p class="trk-err" id="trkErr" role="alert"></p>
+          <button type="button" class="btn btn-chili" id="trkGo">Lacak pesanan</button>
+        </div>
         <p class="done-st" id="doneSt" hidden></p>
+        <div class="trk-info" id="trkInfo" hidden></div>
+        <div class="drv-box" id="drvBox" hidden></div>
         <button type="button" class="pay-dl" id="strukShare" style="width:100%">Kirim file PDF langsung (HP)</button>
         <div class="struk" id="struk"></div>
         <button type="button" class="pay-dl" id="strukDl">Unduh struk PDF</button>
         <p class="ck-note" id="strukNote"></p>
         <a class="btn btn-chili" id="doneWa" target="_blank" rel="noopener">Kirim ke WhatsApp admin</a>
+        <button type="button" class="st-view" id="trkOther" hidden>Lacak pesanan lain</button>
         <button type="button" class="st-view" id="doneClose">Tutup dan pesan lagi</button>
       </div>
     </section>
@@ -814,6 +866,10 @@ function boot(){
 
   var glyph='<svg viewBox="0 0 64 64" fill="none" stroke="#b0531f" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M14 40c-3-14 8-26 22-24 9 1 13 9 9 16-2 4-8 6-12 3"/><path d="M14 40l-6 5m6-5l-1 8" stroke-width="3"/><circle cx="40" cy="22" r="2" fill="#b0531f"/></svg>';
   var JK={list:[],branch:null,items:[],mix:null,base:MENU.slice(),ckNote:document.getElementById("ckNote").textContent};
+  var DLV={loc:null,q:null,busy:false};
+  function takeMode(){ var r=document.querySelector('input[name="tk"]:checked'); return (JK.branch&&isLive(JK.branch)&&JK.branch.antar!==false&&r)?r.value:"ambil"; }
+  function ongkirNow(){ return takeMode()==="antar"&&DLV.q&&DLV.q.ok&&!DLV.q.too_far ? DLV.q.ongkir : 0; }
+  function kmTxt(m){ return (m/1000).toFixed(1).replace(".",",")+" km"; }
   var state={}; function resetState(){ state={}; MENU.forEach(function(m){state[m.id]={q:0,o:0,t:[],f:0,tp:0,mx:{}}}); } resetState();
   var cats=document.getElementById("cats"), activeCat="Semua";
 
@@ -953,9 +1009,11 @@ function boot(){
       lines.appendChild(li);
     });
     if(!c.cnt){ var e=document.createElement("li"); e.className="empty"; e.textContent="Keranjang masih kosong. Pilih menu dulu ya."; lines.appendChild(e); }
-    total.textContent=rp(c.sum);
+    var og=ongkirNow(), orow=document.getElementById("ongRow"); orow.hidden=!(takeMode()==="antar");
+    if(takeMode()==="antar"){ document.getElementById("ongLbl").textContent=DLV.q&&DLV.q.ok?"Ongkir ("+kmTxt(DLV.q.dist)+")":"Ongkir"; document.getElementById("ongVal").textContent=DLV.q&&DLV.q.ok?(DLV.q.too_far?"Terlalu jauh":rp(og)):"Tandai lokasi dulu"; }
+    total.textContent=rp(c.sum+og);
     document.getElementById("cbCount").textContent = c.cnt? c.cnt+" item di keranjang":"Keranjang kosong";
-    document.getElementById("cbTotal").textContent = c.cnt? "Total "+rp(c.sum):"Pilih menu di atas";
+    document.getElementById("cbTotal").textContent = c.cnt? "Total "+rp(c.sum+ongkirNow()):"Pilih menu di atas";
     var mn=document.getElementById("minNote"); mn.textContent = (c.cnt && !minOk(c.sum)) ? "Minimal belanja "+rp(CONFIG.minOrder)+". Tambah pesananmu untuk melanjutkan." : "";
     send.setAttribute("aria-disabled", (c.cnt && minOk(c.sum)) ? "false":"true");
     send.textContent = payMethod()==="qris" ? "Lanjut ke pembayaran" : "Kirim pesanan ke WhatsApp";
@@ -1010,7 +1068,7 @@ function boot(){
     var b=JK.list.filter(function(x){ return x.id===id; })[0];
     var hasCart=MENU.some(function(m){ return state[m.id]&&state[m.id].q; });
     if(hasCart && JK.branch && (!b || b.id!==JK.branch.id) && !confirm("Ganti cabang? Keranjang akan dikosongkan karena stok tiap cabang berbeda.")){ brSel.value=JK.branch.id; return; }
-    JK.branch=b||null;
+    JK.branch=b||null; DLV.q=null; setTimeout(function(){ takeUI(); if(DLV.loc&&b&&isLive(b)) quote(); },0);
     if(b){ var opt=[].filter.call(fCabang.options,function(o){ return brKey(o.value||o.text)===brKey(b.name); })[0]; if(opt) fCabang.value=opt.value||opt.text; }
     try{ localStorage.setItem("uks_br",b?b.id:""); }catch(e){}
     if(!b||!isLive(b)) document.getElementById("ckNote").textContent=JK.ckNote;
@@ -1032,16 +1090,31 @@ function boot(){
     var last=""; try{ last=localStorage.getItem("uks_br")||""; }catch(e){}
     if(last&&JK.list.some(function(b){ return b.id===last; })){ brSel.value=last; pickBranch(last); } else summary();
   }).catch(function(){ brPick.hidden=true; });
+  var takeBox=document.getElementById("takeBox"), dlvBox=document.getElementById("dlvBox"), locInfo=document.getElementById("locInfo");
+  function takeUI(){ var live=!!(JK.branch&&isLive(JK.branch)&&JK.branch.antar!==false); takeBox.hidden=!live; dlvBox.hidden=takeMode()!=="antar";
+    document.getElementById("pmTunai").textContent= takeMode()==="antar"?"Tunai ke kurir saat pesanan tiba":"Tunai saat ambil pesanan di cabang"; summary(); }
+  function quote(){ if(!DLV.loc||!JK.branch) return; DLV.q=null; locInfo.textContent="Menghitung ongkir..."; summary();
+    jkRpc("uks_quote",{p_branch:JK.branch.id,p_lat:DLV.loc.lat,p_lng:DLV.loc.lng}).then(function(q){ DLV.q=q;
+      locInfo.textContent = !q||!q.ok ? "Ongkir belum bisa dihitung. Coba lagi." : q.too_far ? "Lokasimu sekitar "+kmTxt(q.dist)+" dari "+prettyBr(JK.branch.name)+". Pengantaran maksimal "+kmTxt(q.max_m)+"." : "Lokasi tersimpan · sekitar "+kmTxt(q.dist)+" dari "+prettyBr(JK.branch.name)+" · ongkir "+rp(q.ongkir)+(DLV.loc.acc>100?" (akurasi GPS ±"+DLV.loc.acc+" m)":"");
+      summary(); }).catch(function(){ locInfo.textContent="Koneksi bermasalah, ongkir belum terhitung."; }); }
+  document.getElementById("locBtn").addEventListener("click",function(){ var b=this;
+    if(!navigator.geolocation){ locInfo.textContent="HP ini tidak bisa membaca lokasi. Pilih ambil sendiri."; return; }
+    b.textContent="Membaca lokasi..."; navigator.geolocation.getCurrentPosition(function(p){ b.textContent="Perbarui lokasiku";
+      DLV.loc={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy||0)}; quote(); },
+      function(e){ b.textContent="Pakai lokasiku sekarang"; locInfo.textContent= e.code===1 ? "Izin lokasi ditolak. Izinkan lokasi untuk situs ini di pengaturan browser, lalu coba lagi." : "Lokasi belum terbaca. Nyalakan GPS lalu coba lagi."; },
+      {enableHighAccuracy:true,timeout:20000,maximumAge:60000}); });
+  document.querySelectorAll('input[name="tk"]').forEach(function(r){ r.addEventListener("change",takeUI); });
   fCabang.addEventListener("change",function(){ var b=JK.list.filter(function(x){ return brKey(x.name)===brKey(fCabang.value); })[0]; if(b&&(!JK.branch||JK.branch.id!==b.id)){ brSel.value=b.id; pickBranch(b.id); } });
 
 
   /* struk */
   var NAMA_USAHA="Udang Keju Mas Senno";
   function fmtTgl(d){ try{ return d.toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }catch(e){ return String(d); } }
-  function statusTxt(r){ return r.method==="qris" ? "QRIS (menunggu dicek admin)" : "Bayar tunai di cabang"; }
+  function statusTxt(r){ return r.method==="qris" ? "QRIS (menunggu dicek admin)" : (r.take==="antar"?"Bayar tunai ke kurir":"Bayar tunai di cabang"); }
   function renderStruk(){
-    var r=receipt; if(!r) return; var h='<h5>'+NAMA_USAHA+'</h5><div class="sr"><span>Kode</span><b>'+esc2(r.code)+'</b></div><div class="sr"><span>Waktu</span><span>'+esc2(fmtTgl(r.at))+'</span></div><div class="sr"><span>Nama</span><span>'+esc2(r.name)+'</span></div><div class="sr"><span>No. HP</span><span>+'+esc2(r.phone)+'</span></div><div class="sr"><span>Ambil di</span><span>Cabang '+esc2(r.branch)+'</span></div><hr>';
+    var r=receipt; if(!r) return; var h='<h5>'+NAMA_USAHA+'</h5><div class="sr"><span>Kode</span><b>'+esc2(r.code)+'</b></div><div class="sr"><span>Waktu</span><span>'+esc2(fmtTgl(r.at))+'</span></div><div class="sr"><span>Nama</span><span>'+esc2(r.name)+'</span></div><div class="sr"><span>No. HP</span><span>+'+esc2(r.phone)+'</span></div><div class="sr"><span>'+(r.take==="antar"?"Dari":"Ambil di")+'</span><span>Cabang '+esc2(r.branch)+'</span></div>'+(r.take==="antar"?'<div class="sr"><span>Antar ke</span><span>'+esc2(r.addr)+'</span></div>':'')+'<hr>';
     r.items.forEach(function(i){ h+='<div class="sr"><span>'+i.q+' x '+esc2(i.n)+(i.o?' ('+esc2(i.o)+')':'')+'</span><span>'+rp(i.sub)+'</span></div>'; });
+    if(r.ongkir) h+='<div class="sr"><span>Ongkir ('+kmTxt(r.dist||0)+')</span><span>'+rp(r.ongkir)+'</span></div>';
     h+='<hr><div class="sr sb"><span>Total</span><span>'+rp(r.total)+'</span></div><div class="sr"><span>Pembayaran</span><span>'+esc2(statusTxt(r))+'</span></div>'+(r.note?'<div class="sr"><span>Catatan</span><span>'+esc2(r.note)+'</span></div>':'');
     document.getElementById("struk").innerHTML=h;
     document.getElementById("strukNote").textContent="Simpan struk PDF ini. Kirim ke WhatsApp admin agar pesananmu diproses.";
@@ -1055,8 +1128,9 @@ function boot(){
       function row(a,b,bold){ doc.setFontSize(9); doc.setFont("helvetica",bold?"bold":"normal"); var w=doc.splitTextToSize(a,R-L-26); doc.text(w,L,y); doc.text(b,R,y,{align:"right"}); y+=lh*w.length; }
       function line(){ doc.setDrawColor(150); doc.setLineDashPattern([1,1],0); doc.line(L,y-2,R,y-2); y+=2; }
       ctr(NAMA_USAHA,13,true); ctr("Struk Pemesanan",9,false); line();
-      row("Kode",r.code,true); row("Waktu",fmtTgl(r.at)); row("Nama",r.name); row("No. HP","+"+r.phone); row("Ambil di","Cabang "+r.branch); line();
+      row("Kode",r.code,true); row("Waktu",fmtTgl(r.at)); row("Nama",r.name); row("No. HP","+"+r.phone); row(r.take==="antar"?"Dari":"Ambil di","Cabang "+r.branch); if(r.take==="antar") row("Antar ke",r.addr); line();
       r.items.forEach(function(i){ row(i.q+" x "+i.n+(i.o?" ("+i.o+")":""),rp(i.sub).replace(/\u00a0/g," ")); });
+      if(r.ongkir) row("Ongkir ("+kmTxt(r.dist||0)+")",rp(r.ongkir).replace(/\u00a0/g," "));
       line(); row("TOTAL",rp(r.total).replace(/\u00a0/g," "),true); row("Pembayaran",statusTxt(r));
       if(r.note) row("Catatan",r.note);
       y+=3; doc.setFontSize(8); doc.setFont("helvetica","normal"); doc.text("Terima kasih sudah memesan!",W/2,y,{align:"center"}); y+=4; doc.text("udangkejumassenno.my.id",W/2,y,{align:"center"});
@@ -1101,6 +1175,7 @@ function boot(){
     if(!fNama.value.trim()) return "Isi nama kamu dulu.";
     if(!normHp(fHp.value)) return "Isi nomor HP/WhatsApp yang benar, contoh 0812 3456 7890.";
     if(!fCabang.value) return "Pilih cabang pengambilan.";
+    if(takeMode()==="antar"){ if(!DLV.q||!DLV.q.ok) return "Tekan \"Pakai lokasiku sekarang\" supaya ongkir bisa dihitung."; if(DLV.q.too_far) return "Lokasimu lebih dari "+kmTxt(DLV.q.max_m)+" dari cabang. Pilih ambil sendiri atau cabang lain."; if(document.getElementById("fAlamat").value.trim().length<8) return "Tulis alamat lengkap pengantaran."; }
     return "";
   }
   function rnd8(){ var A="abcdefghijklmnopqrstuvwxyz0123456789",r=new Uint8Array(8),o=""; (window.crypto||window.msCrypto).getRandomValues(r); for(var i=0;i<8;i++) o+=A[r[i]%A.length]; return o; }
@@ -1114,13 +1189,15 @@ function boot(){
   function finish(method,c){
     var code=pending||newCode(); pending=null;
     receipt={code:code,method:method,name:fNama.value.trim(),phone:normHp(fHp.value),branch:fCabang.value,note:fCatatan.value.trim(),items:c.items,total:c.sum,at:new Date()};
+    if(JK.order&&JK.order.code===code&&JK.order.take==="antar"){ receipt.take="antar"; receipt.addr=JK.order.addr; receipt.ongkir=JK.order.ongkir; receipt.dist=JK.order.dist; receipt.total=c.sum; }
     var r=receipt, w=null; try{ w=window.open("about:blank","_blank"); }catch(e){}
     var dw=document.getElementById("doneWa"), sh=document.getElementById("strukShare"); dw.removeAttribute("href"); dw.textContent="Menyiapkan struk PDF..."; dw.setAttribute("aria-disabled","true");
     document.getElementById("doneCode").textContent=code;
     document.getElementById("doneTitle").textContent= method==="qris" ? "Pembayaran menunggu dicek" : "Pesanan tercatat";
     var viaJk=!!(JK.order&&JK.order.code===code);
-    document.getElementById("doneText").textContent= viaJk ? (method==="qris" ? "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Kirim bukti pembayaran QRIS lewat WhatsApp agar kasir bisa mengeceknya." : "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Bayar tunai saat mengambil pesanan.") : (method==="qris" ? "Kirim bukti pembayaran di chat WhatsApp bersama kode pesanan ini. Admin akan mengecek dan mengonfirmasi pesananmu." : "Admin akan mengonfirmasi stok lewat WhatsApp. Bayar tunai saat mengambil pesanan di cabang.");
-    if(viaJk) watchStatus(code,JK.order.phone); else document.getElementById("doneSt").hidden=true;
+    if(viaJk&&JK.order.take==="antar") document.getElementById("doneText").textContent="Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Setelah kasir menerima, tekan Cari driver JAGA di bawah. Driver mengambil pesanan di cabang lalu mengantarnya ke alamatmu."+(method==="qris"?" Kirim bukti pembayaran QRIS lewat WhatsApp agar kasir bisa mengeceknya.":" Driver menalangi harga barang; bayar barang + fee antar saat pesanan tiba.");
+    else document.getElementById("doneText").textContent= viaJk ? (method==="qris" ? "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Kirim bukti pembayaran QRIS lewat WhatsApp agar kasir bisa mengeceknya." : "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Bayar tunai saat mengambil pesanan.") : (method==="qris" ? "Kirim bukti pembayaran di chat WhatsApp bersama kode pesanan ini. Admin akan mengecek dan mengonfirmasi pesananmu." : "Admin akan mengonfirmasi stok lewat WhatsApp. Bayar tunai saat mengambil pesanan di cabang.");
+    stepDone.classList.remove("track-only"); document.getElementById("trkForm").hidden=true; document.getElementById("trkInfo").hidden=true; document.getElementById("trkOther").hidden=true; document.getElementById("doneCode").hidden=false; if(viaJk) watchStatus(code,JK.order.phone,method); else { document.getElementById("doneSt").hidden=true; document.getElementById("drvBox").hidden=true; }
     setTimeout(function(){ if(viaJk) document.getElementById("strukNote").textContent = method==="qris" ? "Simpan struk ini, lalu kirim bukti bayar QRIS lewat WhatsApp." : "Simpan struk ini dan tunjukkan kode pesanan saat mengambil di cabang."; },0);
     renderStruk();
     var snap={items:c.items,sum:c.sum,txt:c.txt,cnt:c.cnt}, nm=fNama.value.trim(), br=fCabang.value, nt=fCatatan.value.trim();
@@ -1135,24 +1212,85 @@ function boot(){
     });
     return w;
   }
-  var ST_TXT={baru:"Menunggu diterima kasir",diterima:"Diterima kasir, sedang disiapkan",siap:"Siap diambil di cabang",selesai:"Selesai. Terima kasih!",ditolak:"Ditolak kasir"};
+  var ST_TXT={baru:"Menunggu diterima kasir",diterima:"Diterima kasir, sedang disiapkan",siap:"Siap diambil di cabang",diantar:"Sedang diantar ke alamatmu",selesai:"Selesai. Terima kasih!",ditolak:"Ditolak kasir"};
   var stT=null;
-  function watchStatus(code,phone){ var el=document.getElementById("doneSt"); el.hidden=false; el.textContent="Status: menunggu diterima kasir...";
-    clearInterval(stT); var tick=function(){ jkRpc("uks_order_status",{p_code:code,p_phone:phone}).then(function(r){ if(!r||!r.ok) return; el.textContent="Status "+r.code+": "+(ST_TXT[r.status]||r.status)+(r.reason?" ("+r.reason+")":""); if(r.status==="selesai"||r.status==="ditolak") clearInterval(stT); }).catch(function(){}); };
-    tick(); stT=setInterval(tick,15000); }
+  function hEsc(t){ return String(t==null?"":t).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  var DRV_T=null, DRV_STEPS=["Diterima kasir","Driver ke cabang","Diantar","Sampai"];
+  function drvRender(r){ var bx=document.getElementById("drvBox");
+    if(!r){ bx.hidden=true; return; } bx.hidden=false;
+    if(r.status==="ditolak"){ bx.innerHTML='<b>Pesanan dibatalkan kasir</b><p>'+hEsc(r.reason||"Hubungi admin lewat WhatsApp untuk info lebih lanjut.")+'</p>'; return; }
+    if(r.take!=="antar"){ var la={baru:1,diterima:2,siap:3,selesai:4}[r.status]||1, ta={baru:"Pesanan masuk, menunggu kasir menerima.",diterima:"Kasir sedang menyiapkan pesananmu.",siap:"Pesanan siap. Silakan ambil di "+prettyBr(r.branch||"cabang")+" dan sebutkan kode pesanan.",selesai:"Pesanan sudah diambil. Terima kasih!"}[r.status]||"";
+      bx.innerHTML='<ol class="drv-steps">'+["Pesanan masuk","Disiapkan","Siap diambil","Selesai"].map(function(t,i){ return '<li class="'+(i<la?'on':'')+'">'+t+'</li>'; }).join("")+'</ol><b>'+hEsc(ta)+'</b>'+(r.status!=="selesai"?'<p>Bayar '+(r.method==="qris"?'sudah lewat QRIS':'tunai <b>'+rp(+r.total||0)+'</b> saat mengambil')+'.</p>':''); return; }
+    var v=r.drv, fee=rp(+r.ongkir||0), cod=(r.method||(DRV_T&&DRV_T.method))!=="qris", due=cod?(+r.total||0)+(+r.ongkir||0):(+r.ongkir||0), h="", lv=0;
+    if(r.status==="baru") h='<b>Driver JAGA</b><p>Tunggu kasir menerima pesananmu, lalu tombol cari driver aktif.</p><button type="button" class="btn btn-chili" disabled>Cari driver JAGA</button>';
+    else if(!v||v.st==="dibatalkan"){ lv=1; h='<b>Pesananmu sudah diterima kasir</b><p>Pesan driver JAGA untuk mengambil pesanan di '+hEsc(prettyBr(r.branch||""))+' dan mengantarnya ke alamatmu. Fee antar <b>'+fee+'</b> dibayar langsung ke driver'+(cod?'; driver menalangi harga barang dulu':'')+'.</p><button type="button" class="btn btn-chili" id="drvFind">Cari driver JAGA</button>'; }
+    else if(v.st==="mencari_driver"){ lv=1; h='<div class="drv-spin" aria-hidden="true"></div><b>Mencari driver JAGA terdekat…</b><p>Driver yang menerima melihat isi pesanan, harga barang '+rp(+r.total||0)+' dan fee antar '+fee+'.</p><button type="button" class="drv-x" id="drvCancel">Batalkan pencarian</button>'; }
+    else { lv=v.st==="selesai"?4:v.st==="diantar"?3:2;
+      var nm=v.name||"Driver JAGA", wa=v.wa?String(v.wa).replace(/\D/g,"").replace(/^0/,"62"):"";
+      var msg=v.st==="driver_ke_toko"?(v.handed?"Pesanan sudah diambil driver dari cabang.":"Driver menuju "+prettyBr(r.branch||"cabang")+" untuk mengambil pesananmu."):v.st==="diantar"?"Pesanan sudah diambil driver dan sedang diantar ke alamatmu.":v.st==="selesai"?"Pesanan sudah sampai. Terima kasih!":"";
+      h='<div class="drv-card"><span class="drv-ava">'+hEsc(nm.charAt(0).toUpperCase())+'</span><span><b>'+hEsc(nm)+'</b><small>'+hEsc([v.vehicle,v.plate].filter(Boolean).join(" · "))+'</small></span></div><p>'+hEsc(msg)+'</p>'+
+        (v.st!=="selesai"?'<p class="drv-due">Siapkan <b>'+rp(due)+'</b> untuk driver'+(cod?' (barang '+rp(+r.total||0)+' + fee antar '+fee+')':' (fee antar, barang sudah dibayar QRIS)')+'</p>':'')+
+        (wa&&v.st!=="selesai"?'<a class="drv-wa" href="https://wa.me/'+wa+'" target="_blank" rel="noopener">Chat driver di WhatsApp</a>':''); }
+    bx.innerHTML='<ol class="drv-steps">'+DRV_STEPS.map(function(t,i){ return '<li class="'+(i<lv?'on':'')+'">'+t+'</li>'; }).join("")+'</ol>'+h;
+    var f=document.getElementById("drvFind"), x=document.getElementById("drvCancel");
+    if(f) f.onclick=function(){ f.disabled=true; f.textContent="Memesan driver..."; jkRpc("uks_find_driver",{p_code:DRV_T.code,p_phone:DRV_T.phone}).then(function(q){ if(!q||!q.ok){ f.disabled=false; f.textContent="Cari driver JAGA"; alert((q&&q.error)||"Belum bisa mencari driver. Coba lagi."); return; } DRV_T.tick(); }).catch(function(){ f.disabled=false; f.textContent="Cari driver JAGA"; }); };
+    if(x) x.onclick=function(){ x.disabled=true; jkRpc("uks_cancel_driver",{p_code:DRV_T.code,p_phone:DRV_T.phone}).then(function(q){ if(q&&!q.ok) alert(q.error); DRV_T.tick(); }).catch(function(){ x.disabled=false; }); };
+  }
+  function trkInfo(r){ var bx=document.getElementById("trkInfo"); if(!stepDone.classList.contains("track-only")||!r.items){ bx.hidden=true; return; } bx.hidden=false;
+    bx.innerHTML='<div class="kv"><span>Cabang</span><b>'+hEsc(prettyBr(r.branch||"-"))+'</b></div><div class="kv"><span>Atas nama</span><b>'+hEsc(r.name||"-")+'</b></div><div class="kv"><span>'+(r.take==="antar"?"Antar ke":"Ambil")+'</span><b>'+hEsc(r.take==="antar"?(r.addr||"-"):"Di cabang")+'</b></div>'+
+      '<ul>'+r.items.map(function(i){ return '<li>'+hEsc(i.q+"× "+i.n)+'</li>'; }).join("")+'</ul><div class="kv"><span>Harga barang</span><b>'+rp(+r.total||0)+'</b></div>'+(r.take==="antar"?'<div class="kv"><span>Fee antar driver</span><b>'+rp(+r.ongkir||0)+'</b></div>':'')+
+      '<div class="kv"><span>Bayar</span><b>'+(r.method==="qris"?"QRIS":"Tunai")+'</b></div>'; }
+  function watchStatus(code,phone,method){ var el=document.getElementById("doneSt"); el.hidden=false; el.textContent="Status: menunggu diterima kasir...";
+    clearInterval(stT); DRV_T={code:code,phone:phone,method:method||"tunai"};
+    var tick=function(){ jkRpc("uks_order_status",{p_code:code,p_phone:phone}).then(function(r){ if(!r||!r.ok) return;
+      var v=r.take==="antar"&&r.drv&&r.drv.st!=="dibatalkan"?r.drv:null, st=v?({mencari_driver:"Mencari driver JAGA",driver_ke_toko:v.handed?"Diambil driver":"Driver menuju cabang",diantar:"Sedang diantar driver",selesai:"Sampai. Terima kasih!"}[v.st]||ST_TXT[r.status]):(r.status==="siap"&&r.take==="antar"?"Siap, tinggal cari driver":(r.take==="antar"&&r.status==="selesai"?"Diterima kasir":ST_TXT[r.status]||r.status));
+      el.textContent="Status "+r.code+": "+st+(r.reason?" ("+r.reason+")":""); drvRender(r); trkInfo(r);
+      var end=r.status==="ditolak"||(r.take!=="antar"&&r.status==="selesai")||(v&&v.st==="selesai");
+      var tb0=document.getElementById("trackBtn"); if(tb0&&!end&&r.status!=="baru"||tb0&&!end&&r.take==="antar"){ tb0.textContent="Lacak pesanan "+r.code; tb0.hidden=false; tb0.onclick=function(){ openTrack(r.code,phone); }; }
+      if(end){ clearInterval(stT); try{ localStorage.removeItem("uks_last"); }catch(e){} var tb=document.getElementById("trackBtn"); if(tb) tb.hidden=true; } }).catch(function(){}); };
+    DRV_T.tick=tick; tick(); stT=setInterval(tick,8000); }
+  function lastOrder(){ var L=null; try{ L=JSON.parse(localStorage.getItem("uks_last")||"null"); }catch(e){} return L&&L.code&&L.phone?L:null; }
+  function trackForm(code,phone,err){ clearInterval(stT); var f=document.getElementById("trkForm");
+    document.getElementById("doneTitle").textContent="Lacak pesanan"; document.getElementById("doneCode").hidden=true;
+    document.getElementById("doneText").textContent="Masukkan kode pesanan (contoh MS-1A2B3) dan nomor HP yang dipakai saat memesan.";
+    ["doneSt","drvBox","trkInfo","trkOther"].forEach(function(id){ document.getElementById(id).hidden=true; });
+    f.hidden=false; document.getElementById("trkCode").value=code||""; document.getElementById("trkHp").value=phone?String(phone).replace(/^62/,"0"):""; document.getElementById("trkErr").textContent=err||""; }
+  function trackGo(code,phone){ code=String(code||"").trim().toUpperCase(); var hp=normHp(phone||""), er=document.getElementById("trkErr"), g=document.getElementById("trkGo");
+    if(!/^MS-[0-9A-F]{5}$/.test(code)){ er.textContent="Kode pesanan tidak valid. Contoh: MS-1A2B3"; return; }
+    if(hp.length<10){ er.textContent="Masukkan nomor HP yang dipakai saat memesan."; return; }
+    g.disabled=true; g.textContent="Mencari pesanan..."; er.textContent="";
+    jkRpc("uks_order_status",{p_code:code,p_phone:hp}).then(function(r){ g.disabled=false; g.textContent="Lacak pesanan";
+      if(!r||!r.ok){ er.textContent=(r&&r.error)||"Pesanan tidak ditemukan."; return; }
+      var L=lastOrder(); try{ localStorage.setItem("uks_last",JSON.stringify({code:code,phone:hp,take:r.take,method:r.method,at:L&&L.code===code?L.at:Date.now()})); }catch(e){}
+      document.getElementById("trkForm").hidden=true; document.getElementById("doneCode").hidden=false; document.getElementById("doneCode").textContent=code;
+      document.getElementById("doneText").textContent=r.take==="antar"?"Pantau pesanan dan driver JAGA-mu di sini. Halaman ini diperbarui otomatis.":"Pantau status pesananmu di sini. Halaman ini diperbarui otomatis.";
+      document.getElementById("trkOther").hidden=false; watchStatus(code,hp,r.method);
+      try{ history.replaceState(null,"","#lacak"); }catch(e){} }).catch(function(){ g.disabled=false; g.textContent="Lacak pesanan"; er.textContent="Koneksi bermasalah. Coba lagi."; });
+  }
+  function openTrack(code,phone){ stepDone.classList.add("track-only"); showStep("done"); drTitle.textContent="Lacak pesanan"; openDrawer();
+    var L=lastOrder(); code=code||(L&&L.code); phone=phone||(L&&L.phone);
+    trackForm(code,phone); if(code&&phone) trackGo(code,phone); }
+  document.getElementById("trkGo").onclick=function(){ trackGo(document.getElementById("trkCode").value,document.getElementById("trkHp").value); };
+  ["trkCode","trkHp"].forEach(function(id){ document.getElementById(id).addEventListener("keydown",function(e){ if(e.key==="Enter") document.getElementById("trkGo").click(); }); });
+  document.getElementById("trkOther").onclick=function(){ trackForm("",""); };
+  document.querySelectorAll("[data-track]").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); openTrack(); }); });
+  (function(){ var q=new URLSearchParams(location.search), c=q.get("lacak"), L=lastOrder(), tb=document.getElementById("trackBtn");
+    if(c||location.hash==="#lacak") setTimeout(function(){ openTrack(c||null, c&&L&&L.code===c.toUpperCase()?L.phone:null); },300);
+    if(L&&Date.now()-L.at<12*3600e3){ tb.textContent="Lacak pesanan "+L.code; tb.hidden=false; tb.onclick=function(){ openTrack(L.code,L.phone); }; }
+  })();
   var sending=false;
   send.addEventListener("click",function(){
     var c=cartData(), er=validate(c); ckErr.textContent=er; if(er) return;
     var method=payMethod();
     if(JK.branch && isLive(JK.branch) && c.items.every(function(i){ return i.jk; })){
       if(sending) return; sending=true; var old=send.textContent; send.textContent="Mengirim pesanan ke kasir...";
-      jkRpc("uks_order",{p_branch:JK.branch.id,p_order:{name:fNama.value.trim(),phone:normHp(fHp.value),method:method,note:fCatatan.value.trim(),items:c.items.map(function(i){ return i.jk; })}}).then(function(r){
+      jkRpc("uks_order",{p_branch:JK.branch.id,p_order:{name:fNama.value.trim(),phone:normHp(fHp.value),method:method,note:fCatatan.value.trim(),take:takeMode(),addr:document.getElementById("fAlamat").value.trim(),loc:takeMode()==="antar"?DLV.loc:null,items:c.items.map(function(i){ return i.jk; })}}).then(function(r){
         sending=false; send.textContent=old;
         if(!r||!r.ok){ ckErr.textContent=(r&&r.error)||"Pesanan belum terkirim. Coba lagi."; if(r&&r.stock) pickBranch(JK.branch.id); return; }
-        c.sum=r.total; JK.order={code:r.code,phone:normHp(fHp.value)};
-        try{ localStorage.setItem("uks_last",JSON.stringify({code:r.code,phone:JK.order.phone,at:Date.now()})); }catch(e){}
+        c.sum=r.grand||r.total; JK.order={code:r.code,phone:normHp(fHp.value),take:takeMode(),addr:document.getElementById("fAlamat").value.trim(),ongkir:r.ongkir||0,dist:r.dist||0};
+        try{ localStorage.setItem("uks_last",JSON.stringify({code:r.code,phone:JK.order.phone,take:takeMode(),method:method,at:Date.now()})); }catch(e){}
         if(method==="tunai"){ pending=r.code; finish("tunai",c); return; }
-        pending=r.code; document.getElementById("payCode").textContent=r.code; document.getElementById("payAmt").textContent=rp(r.total);
+        pending=r.code; document.getElementById("payCode").textContent=r.code; document.getElementById("payAmt").textContent=rp(r.grand||r.total);
         showStep("pay"); loadQris();
       }).catch(function(){ sending=false; send.textContent=old; ckErr.textContent="Koneksi bermasalah. Pesanan belum terkirim, coba lagi."; });
       return;
@@ -1169,7 +1307,7 @@ function boot(){
     var ok=function(){ b.textContent="Tersalin"; setTimeout(function(){ b.textContent="Salin jumlah"; },1800); };
     try{ navigator.clipboard.writeText(n).then(ok,function(){}); }catch(e){}
   };
-  document.getElementById("payDone").onclick=function(){ var c=cartData(); if(!c.cnt){ showStep("cart"); return; } finish("qris",c); };
+  document.getElementById("payDone").onclick=function(){ var c=cartData(); if(!c.cnt){ showStep("cart"); return; } if(JK.order&&JK.order.code===pending) c.sum+=JK.order.ongkir||0; finish("qris",c); };
   document.getElementById("doneClose").onclick=function(){ showStep("cart"); closeDrawer(); };
   document.getElementById("hdCart").addEventListener("click",function(){ openDrawer(); });
 
@@ -1201,7 +1339,7 @@ function loadRemote(done){
     if(st.wa) CONFIG.wa=st.wa;
     var $=function(i){return document.getElementById(i)};
     var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-    if(st.hero_title) $("hTitle").innerHTML=esc(st.hero_title).replace(/\*([^*]+)\*/g,"<em>$1</em>");
+    if(st.hero_title) $("hTitle").innerHTML=hEsc(st.hero_title).replace(/\*([^*]+)\*/g,"<em>$1</em>");
     if(st.hero_sub) $("hSub").textContent=st.hero_sub;
     if(st.reseller_lead) $("rLead").textContent=st.reseller_lead;
     var note=[st.aturan_pesanan,st.pembayaran].filter(Boolean).join(" "); if(note) $("ckNote").textContent=note;

@@ -96,7 +96,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 nav.main{display:flex;align-items:center;gap:26px}nav.main a{white-space:nowrap}
 .brand span{white-space:nowrap}
 header.top .wrap{justify-content:flex-start}nav.main{margin-left:auto}header.top .cartbtn{margin-left:0}
-@media (max-width:1320px){nav.main{gap:18px}nav.main a[href="cerita.html"],nav.main a[href="karir.html"]{display:none}}@media (max-width:1060px){nav.main a:not(.btn){display:none}}@media (max-width:520px){.brand span{white-space:normal}}
+@media (max-width:1320px){nav.main{gap:18px}}@media (max-width:1150px){nav.main a[href="cerita.html"],nav.main a[href="karir.html"]{display:none}}@media (max-width:1060px){nav.main a:not(.btn){display:none}}@media (max-width:520px){.brand span{white-space:normal}}
 nav.main a:not(.btn){text-decoration:none;font-weight:600;font-size:14.5px;color:var(--ink);opacity:.8}
 nav.main a:not(.btn):hover{opacity:1;color:var(--forest)}
 nav.main .btn{min-height:42px;padding:10px 20px;font-size:14.5px;box-shadow:none}
@@ -416,6 +416,7 @@ body:has(.drawer.open) .track-btn{display:none}
 .steps li{counter-increment:s;padding:0 26px 0 0;position:relative}
 .steps li::before{content:counter(s,decimal-leading-zero);display:block;font:500 40px var(--f-display);color:var(--amber);line-height:1;margin-bottom:14px}
 .steps li::after{content:"";display:block;height:1px;background:var(--line);position:absolute;left:0;right:20px;top:54px}
+.steps-note{margin:30px 0 0;font-size:15px;color:var(--ink);opacity:.85}.steps-note a{font-weight:700;color:var(--forest);margin-left:6px}
 .steps h3{font-size:20px;color:var(--forest);margin:26px 0 8px}
 .steps p{font-size:15px;color:var(--muted)}
 @media (max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:34px 20px}}
@@ -575,8 +576,6 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
       <span>Udang Keju Mas Senno</span>
     </a>
     <nav class="main" aria-label="Menu utama">
-      <a href="#menu">Menu</a>
-      <a href="#cara-pesan">Cara pesan</a>
       <a href="#reseller">Reseller</a>
       <a href="#cabang">Cabang</a>
       <a href="#faq">FAQ</a>
@@ -595,7 +594,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
     <div>
       <p class="eyebrow">Camilan dan dimsum dari Surakarta</p>
       <h1 id="hTitle">Udang keju dan dimsum <em>keju lumer</em> dari Surakarta.</h1>
-      <p class="sub" id="hSub">Udang keju, dimsum, lumpia udang, chikuro dan camilan lain dari Mas Senno. Pilih menu, kirim pesanan lewat WhatsApp, lalu ambil di cabang pilihanmu.</p>
+      <p class="sub" id="hSub">Udang keju, dimsum, lumpia udang, chikuro dan camilan lain dari Mas Senno. Pilih cabang dan menu, pesan langsung dari sini, lalu ambil sendiri atau diantar driver JAGA.</p>
       <div class="cta">
         <a class="btn btn-chili" href="#menu">Lihat menu</a>
         <a class="btn btn-out" href="#reseller">Jadi reseller</a>
@@ -640,11 +639,12 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
     <p class="eyebrow">Cara pesan</p>
     <h2>Pesan dalam empat langkah</h2>
     <ol class="steps">
-      <li><h3>Pilih menu</h3><p>Tentukan menu, pilihan isi atau topping, dan jumlahnya di halaman ini.</p></li>
-      <li><h3>Kirim lewat WhatsApp</h3><p>Tekan tombol kirim. Pesanan sudah tertulis rapi di chat, tinggal dikirim.</p></li>
-      <li><h3>Konfirmasi admin</h3><p>Admin mengecek stok dan memastikan total pesananmu.</p></li>
-      <li><h3>Ambil pesanan</h3><p>Ambil pesananmu di cabang yang kamu pilih.</p></li>
+      <li><h3>Pilih cabang dan menu</h3><p>Pilih cabang terdekat. Menu, harga, dan stok langsung sesuai cabang itu. Tentukan isi, topping, dan jumlahnya.</p></li>
+      <li><h3>Isi data dan cara terima</h3><p>Tulis nama dan nomor HP. Pilih <b>Ambil sendiri</b> atau <b>Diantar</b> (tandai lokasimu, fee antar Rp1.000 per 500 m). Bayar dengan QRIS atau tunai.</p></li>
+      <li><h3>Kirim pesanan</h3><p>Pesanan langsung masuk ke kasir cabang, tanpa perlu chat WhatsApp. Simpan kode pesananmu, misalnya MS-1A2B3.</p></li>
+      <li><h3>Ambil atau tunggu driver</h3><p>Ambil sendiri: datang ke cabang saat status &ldquo;Siap diambil&rdquo;. Diantar: tekan <b>Cari driver JAGA</b>, lalu bayar ke driver saat pesanan tiba.</p></li>
     </ol>
+    <p class="steps-note">Pantau pesanan kapan saja dengan kode pesanan dan nomor HP. <a href="#lacak" data-track>Lacak pesanan</a></p>
   </div>
 </section>
 
@@ -760,21 +760,21 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
         <label>Nama<input id="fNama" type="text" placeholder="Nama kamu" maxlength="60"></label>
         <label>No. HP / WhatsApp<input id="fHp" type="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890" maxlength="20" autocomplete="tel"></label>
         <fieldset class="paym" id="takeBox" hidden><legend>Cara terima</legend>
-          <label class="pm"><input type="radio" name="tk" value="ambil" checked><span><b>Ambil sendiri</b><small>Ambil di cabang yang kamu pilih</small></span></label>
-          <label class="pm"><input type="radio" name="tk" value="antar"><span><b>Diantar</b><small>Ongkir Rp1.000 per 500 m dari cabang</small></span></label>
+          <label class="pm"><input type="radio" name="tk" value="ambil" checked><span><b>Ambil sendiri</b><small id="tkAmbil">Ambil di cabang yang kamu pilih</small></span></label>
+          <label class="pm"><input type="radio" name="tk" value="antar"><span><b>Diantar driver JAGA</b><small>Fee antar Rp1.000 per 500 m dari cabang</small></span></label>
         </fieldset>
         <div class="dlv" id="dlvBox" hidden>
           <button type="button" class="pay-dl" id="locBtn" style="width:100%">Pakai lokasiku sekarang</button>
-          <p class="ck-note" id="locInfo">Titik lokasi dipakai untuk menghitung ongkir dan memandu kurir.</p>
-          <label>Alamat lengkap pengantaran<textarea id="fAlamat" placeholder="Nama jalan, nomor rumah, RT/RW, patokan" maxlength="200"></textarea></label>
+          <p class="ck-note" id="locInfo">Tekan tombol di atas. Lokasimu dipakai untuk menghitung fee antar dan memandu driver ke alamatmu.</p>
+          <label style="display:none">Alamat lengkap pengantaran<textarea id="fAlamat" placeholder="Nama jalan, nomor rumah, RT/RW, patokan" maxlength="200"></textarea></label>
         </div>
-        <label>Cabang
+        <label style="display:none">Cabang
           <select id="fCabang">
             <option value="">Belum memilih</option>
             <option>Cemani</option><option>Cuplik</option><option>Daleman</option><option>Gawok</option><option>UMS</option><option>UNS</option>
                       </select>
         </label>
-        <label>Catatan<textarea id="fCatatan" placeholder="Contoh: pedas, tanpa mentai, ambil jam 4 sore" maxlength="300"></textarea></label>
+        <label style="display:none">Catatan<textarea id="fCatatan" placeholder="Contoh: pedas, tanpa mentai, ambil jam 4 sore" maxlength="300"></textarea></label>
         <fieldset class="paym"><legend>Pembayaran</legend>
           <label class="pm"><input type="radio" name="pm" value="qris" checked><span><b>QRIS</b><small>Scan dan bayar sekarang, kasir cabang mengecek pembayaran</small></span></label>
           <label class="pm"><input type="radio" name="pm" value="tunai"><span><b>Bayar di tempat</b><small id="pmTunai">Tunai saat ambil pesanan di cabang</small></span></label>
@@ -1086,7 +1086,7 @@ function boot(){
     if(!b){ brInfo.textContent="Menu, harga dan stok mengikuti cabang yang kamu pilih."; setMenu(JK.base.slice()); return; }
     if(!isLive(b)){ brInfo.textContent="Pesanan di "+prettyBr(b.name)+" dikonfirmasi admin lewat WhatsApp."; setMenu(JK.base.slice()); return; }
     brInfo.textContent="Memuat menu dan stok "+prettyBr(b.name)+"...";
-    document.getElementById("ckNote").textContent="Harga dan stok sesuai kasir "+prettyBr(b.name)+". Pesanan langsung masuk ke kasir cabang.";
+    document.getElementById("ckNote").textContent="Harga dan stok sesuai kasir "+prettyBr(b.name)+". Pesanan langsung masuk ke kasir cabang."; document.getElementById("tkAmbil").textContent="Ambil di "+prettyBr(b.name);
     jkRpc("uks_menu",{p_branch:b.id}).then(function(d){
       if(!d||!d.ok) throw 0; if(!JK.branch||JK.branch.id!==b.id) return;
       setMenu(jkMenu(d));
@@ -1106,8 +1106,13 @@ function boot(){
     document.getElementById("pmTunai").textContent= takeMode()==="antar"?"Driver menalangi barang, bayar tunai ke driver saat tiba":"Tunai saat ambil pesanan di cabang"; summary(); }
   function quote(){ if(!DLV.loc||!JK.branch) return; DLV.q=null; locInfo.textContent="Menghitung ongkir..."; summary();
     jkRpc("uks_quote",{p_branch:JK.branch.id,p_lat:DLV.loc.lat,p_lng:DLV.loc.lng}).then(function(q){ DLV.q=q;
-      locInfo.textContent = !q||!q.ok ? "Ongkir belum bisa dihitung. Coba lagi." : q.too_far ? "Lokasimu sekitar "+kmTxt(q.dist)+" dari "+prettyBr(JK.branch.name)+". Pengantaran maksimal "+kmTxt(q.max_m)+"." : "Lokasi tersimpan · sekitar "+kmTxt(q.dist)+" dari "+prettyBr(JK.branch.name)+" · ongkir "+rp(q.ongkir)+(DLV.loc.acc>100?" (akurasi GPS ±"+DLV.loc.acc+" m)":"");
-      summary(); }).catch(function(){ locInfo.textContent="Koneksi bermasalah, ongkir belum terhitung."; }); }
+      locInfo.textContent = !q||!q.ok ? "Ongkir belum bisa dihitung. Coba lagi." : q.too_far ? "Lokasimu sekitar "+kmTxt(q.dist)+" dari "+prettyBr(JK.branch.name)+". Pengantaran maksimal "+kmTxt(q.max_m)+"." : "Lokasi tersimpan · sekitar "+kmTxt(q.dist)+" dari "+prettyBr(JK.branch.name)+" · fee antar "+rp(q.ongkir)+(DLV.loc.acc>100?" (akurasi GPS ±"+DLV.loc.acc+" m)":"");
+      summary(); if(q&&q.ok&&!q.too_far) revAddr(); }).catch(function(){ locInfo.textContent="Koneksi bermasalah, ongkir belum terhitung."; }); }
+  function locFallback(){ return "Titik lokasi di peta ("+DLV.loc.lat+", "+DLV.loc.lng+")"; }
+  function revAddr(){ var fa=document.getElementById("fAlamat"), L=DLV.loc; fa.value=locFallback();
+    fetch("https://photon.komoot.io/reverse?lat="+L.lat+"&lon="+L.lng).then(function(r){ return r.json(); }).then(function(j){ var p=(j.features&&j.features[0]||{}).properties||{};
+      var a=[[p.street,p.housenumber].filter(Boolean).join(" ")||p.name,p.district||p.locality,p.city||p.county].filter(Boolean).filter(function(v,i,x){ return x.indexOf(v)===i; }).join(", ");
+      if(DLV.loc!==L||!a) return; fa.value=(a+" (titik di peta)").slice(0,200); var d=document.createElement("span"); d.className="loc-addr"; d.textContent="Sekitar: "+a; locInfo.appendChild(document.createElement("br")); locInfo.appendChild(d); }).catch(function(){}); }
   document.getElementById("locBtn").addEventListener("click",function(){ var b=this;
     if(!navigator.geolocation){ locInfo.textContent="HP ini tidak bisa membaca lokasi. Pilih ambil sendiri."; return; }
     b.textContent="Membaca lokasi..."; navigator.geolocation.getCurrentPosition(function(p){ b.textContent="Perbarui lokasiku";
@@ -1185,8 +1190,8 @@ function boot(){
     if(!minOk(c.sum)) return "Minimal belanja "+rp(CONFIG.minOrder)+".";
     if(!fNama.value.trim()) return "Isi nama kamu dulu.";
     if(!normHp(fHp.value)) return "Isi nomor HP/WhatsApp yang benar, contoh 0812 3456 7890.";
-    if(!fCabang.value) return "Pilih cabang pengambilan.";
-    if(takeMode()==="antar"){ if(!DLV.q||!DLV.q.ok) return "Tekan \"Pakai lokasiku sekarang\" supaya ongkir bisa dihitung."; if(DLV.q.too_far) return "Lokasimu lebih dari "+kmTxt(DLV.q.max_m)+" dari cabang. Pilih ambil sendiri atau cabang lain."; if(document.getElementById("fAlamat").value.trim().length<8) return "Tulis alamat lengkap pengantaran."; }
+    if(!fCabang.value) return "Pilih cabang dulu di bagian atas menu.";
+    if(takeMode()==="antar"){ if(!DLV.q||!DLV.q.ok) return "Tekan \"Pakai lokasiku sekarang\" supaya ongkir bisa dihitung."; if(DLV.q.too_far) return "Lokasimu lebih dari "+kmTxt(DLV.q.max_m)+" dari cabang. Pilih ambil sendiri atau cabang lain."; }
     return "";
   }
   function rnd8(){ var A="abcdefghijklmnopqrstuvwxyz0123456789",r=new Uint8Array(8),o=""; (window.crypto||window.msCrypto).getRandomValues(r); for(var i=0;i<8;i++) o+=A[r[i]%A.length]; return o; }
@@ -1307,7 +1312,7 @@ function boot(){
     var method=payMethod();
     if(JK.branch && isLive(JK.branch) && c.items.every(function(i){ return i.jk; })){
       if(sending) return; sending=true; var old=send.textContent; send.textContent="Mengirim pesanan ke kasir...";
-      jkRpc("uks_order",{p_branch:JK.branch.id,p_order:{name:fNama.value.trim(),phone:normHp(fHp.value),method:method,note:fCatatan.value.trim(),take:takeMode(),addr:document.getElementById("fAlamat").value.trim(),loc:takeMode()==="antar"?DLV.loc:null,items:c.items.map(function(i){ return i.jk; })}}).then(function(r){
+      jkRpc("uks_order",{p_branch:JK.branch.id,p_order:{name:fNama.value.trim(),phone:normHp(fHp.value),method:method,note:fCatatan.value.trim(),take:takeMode(),addr:takeMode()==="antar"?(document.getElementById("fAlamat").value.trim()||locFallback()):"",loc:takeMode()==="antar"?DLV.loc:null,items:c.items.map(function(i){ return i.jk; })}}).then(function(r){
         sending=false; send.textContent=old;
         if(!r||!r.ok){ ckErr.textContent=(r&&r.error)||"Pesanan belum terkirim. Coba lagi."; if(r&&r.stock) pickBranch(JK.branch.id); return; }
         c.sum=r.grand||r.total; JK.order={code:r.code,phone:normHp(fHp.value),take:takeMode(),addr:document.getElementById("fAlamat").value.trim(),ongkir:r.ongkir||0,dist:r.dist||0};

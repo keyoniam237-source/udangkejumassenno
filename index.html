@@ -700,7 +700,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
     <p class="eyebrow">Pertanyaan umum</p>
     <h2>Yang sering ditanyakan</h2>
     <div class="faq" id="faqList">
-      <details><summary>Bagaimana cara memesan?</summary><p>Pilih menu dan jumlah di bagian Menu, isi nama serta cabang pengambilan, lalu tekan Kirim pesanan ke WhatsApp. Admin akan mengonfirmasi stok dan total.</p></details>
+      <details><summary>Bagaimana cara memesan?</summary><p>Pilih menu dan jumlah di bagian Menu, isi nama serta cabang pengambilan, lalu kirim pesanan. Pesanan langsung masuk ke kasir cabang, dan untuk pesanan antar kamu bisa langsung mencari driver JAGA. Pantau semuanya lewat Lacak pesanan.</p></details>
       <details><summary>Apa bedanya isi 2, isi 3, isi 4 dan frozen?</summary><p>Isi 2, isi 3 dan isi 4 adalah pilihan porsi dengan jumlah potong berbeda. Frozen dijual per pcs.</p></details>
       <details><summary>Apakah bisa jadi reseller?</summary><p>Bisa. Hubungi admin lewat tombol di bagian Reseller untuk mendapat harga reseller dan aturan pemesanan.</p></details>
       <details><summary>Apakah bisa bayar dengan QRIS?</summary><p>Bisa. Toko menerima pembayaran QRIS. Tanyakan metode lain ke admin saat memesan.</p></details>
@@ -776,7 +776,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
         </label>
         <label>Catatan<textarea id="fCatatan" placeholder="Contoh: pedas, tanpa mentai, ambil jam 4 sore" maxlength="300"></textarea></label>
         <fieldset class="paym"><legend>Pembayaran</legend>
-          <label class="pm"><input type="radio" name="pm" value="qris" checked><span><b>QRIS</b><small>Scan dan bayar sekarang, bukti dikirim lewat WhatsApp</small></span></label>
+          <label class="pm"><input type="radio" name="pm" value="qris" checked><span><b>QRIS</b><small>Scan dan bayar sekarang, kasir cabang mengecek pembayaran</small></span></label>
           <label class="pm"><input type="radio" name="pm" value="tunai"><span><b>Bayar di tempat</b><small id="pmTunai">Tunai saat ambil pesanan di cabang</small></span></label>
         </fieldset>
         <p class="ck-err" id="ckErr" role="alert"></p>
@@ -790,9 +790,9 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
         <div class="pay-amt"><span>Total yang dibayar</span><strong id="payAmt">Rp0</strong><button type="button" id="payCopy">Salin jumlah</button></div>
         <div class="qr" id="qrBox"><p>Memuat QRIS...</p></div>
         <a class="pay-dl" id="qrDl" download="QRIS-Udang-Keju-Mas-Senno.jpg" hidden>Simpan gambar QRIS</a>
-        <ol class="pay-steps"><li>Buka aplikasi bank atau e-wallet, pilih Scan QRIS.</li><li>Bayar tepat sesuai total di atas.</li><li>Screenshot bukti bayar, tekan tombol di bawah, lalu kirim buktinya di chat WhatsApp.</li></ol>
+        <ol class="pay-steps"><li>Buka aplikasi bank atau e-wallet, pilih Scan QRIS.</li><li>Bayar tepat sesuai total di atas.</li><li>Setelah berhasil bayar, tekan tombol di bawah. Kasir cabang langsung mendapat notifikasi dan mengecek pembayaranmu.</li></ol>
       </div>
-      <button type="button" class="btn btn-chili" id="payDone" style="width:100%">Saya sudah bayar, kirim bukti via WhatsApp</button>
+      <button type="button" class="btn btn-chili" id="payDone" style="width:100%">Saya sudah bayar</button>
     </section>
     <section id="stepDone" hidden>
       <div class="done-card">
@@ -1027,7 +1027,7 @@ function boot(){
     document.getElementById("cbTotal").textContent = c.cnt? "Total "+rp(c.sum+ongkirNow()):"Pilih menu di atas";
     var mn=document.getElementById("minNote"); mn.textContent = (c.cnt && !minOk(c.sum)) ? "Minimal belanja "+rp(CONFIG.minOrder)+". Tambah pesananmu untuk melanjutkan." : "";
     send.setAttribute("aria-disabled", (c.cnt && minOk(c.sum)) ? "false":"true");
-    send.textContent = payMethod()==="qris" ? "Lanjut ke pembayaran" : "Kirim pesanan ke WhatsApp";
+    send.textContent = payMethod()==="qris" ? "Lanjut ke pembayaran" : (JK.branch&&isLive(JK.branch)?"Kirim pesanan":"Kirim pesanan ke WhatsApp");
     if(list.length) renderBuy();
     var dc=document.getElementById("drCount"); if(dc) dc.textContent=c.cnt?c.cnt:"";
     document.getElementById("cartbar").classList.toggle("on",c.cnt>0);
@@ -1201,15 +1201,16 @@ function boot(){
     var code=pending||newCode(); pending=null;
     receipt={code:code,method:method,name:fNama.value.trim(),phone:normHp(fHp.value),branch:fCabang.value,note:fCatatan.value.trim(),items:c.items,total:c.sum,at:new Date()};
     if(JK.order&&JK.order.code===code&&JK.order.take==="antar"){ receipt.take="antar"; receipt.addr=JK.order.addr; receipt.ongkir=JK.order.ongkir; receipt.dist=JK.order.dist; receipt.total=c.sum; }
-    var r=receipt, w=null; try{ w=window.open("about:blank","_blank"); }catch(e){}
+    var viaJk=!!(JK.order&&JK.order.code===code);
+    var r=receipt, w=null; if(!viaJk){ try{ w=window.open("about:blank","_blank"); }catch(e){} }
     var dw=document.getElementById("doneWa"), sh=document.getElementById("strukShare"); dw.removeAttribute("href"); dw.textContent="Menyiapkan struk PDF..."; dw.setAttribute("aria-disabled","true");
     document.getElementById("doneCode").textContent=code;
     document.getElementById("doneTitle").textContent= method==="qris" ? "Pembayaran menunggu dicek" : "Pesanan tercatat";
-    var viaJk=!!(JK.order&&JK.order.code===code);
-    if(viaJk&&JK.order.take==="antar") document.getElementById("doneText").textContent="Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Setelah kasir menerima, tekan Cari driver JAGA di bawah. Driver mengambil pesanan di cabang lalu mengantarnya ke alamatmu."+(method==="qris"?" Kirim bukti pembayaran QRIS lewat WhatsApp agar kasir bisa mengeceknya.":" Driver menalangi harga barang; bayar barang + fee antar saat pesanan tiba.");
-    else document.getElementById("doneText").textContent= viaJk ? (method==="qris" ? "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Kirim bukti pembayaran QRIS lewat WhatsApp agar kasir bisa mengeceknya." : "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+". Bayar tunai saat mengambil pesanan.") : (method==="qris" ? "Kirim bukti pembayaran di chat WhatsApp bersama kode pesanan ini. Admin akan mengecek dan mengonfirmasi pesananmu." : "Admin akan mengonfirmasi stok lewat WhatsApp. Bayar tunai saat mengambil pesanan di cabang.");
+    dw.hidden=viaJk;
+    if(viaJk&&JK.order.take==="antar") document.getElementById("doneText").textContent="Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+" dan kasir sudah mendapat notifikasi. Tekan Cari driver JAGA di bawah sekarang; driver mengambil pesanan di cabang lalu mengantarnya ke alamatmu."+(method==="qris"?" Kasir cabang mengecek pembayaran QRIS-mu.":" Driver menalangi harga barang; bayar barang + fee antar saat pesanan tiba.");
+    else document.getElementById("doneText").textContent= viaJk ? (method==="qris" ? "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+" dan kasir sudah mendapat notifikasi. Kasir mengecek pembayaran QRIS-mu, pantau statusnya di bawah." : "Pesananmu sudah masuk ke kasir "+prettyBr(JK.branch.name)+" dan kasir sudah mendapat notifikasi. Bayar tunai saat mengambil pesanan.") : (method==="qris" ? "Kirim bukti pembayaran di chat WhatsApp bersama kode pesanan ini. Admin akan mengecek dan mengonfirmasi pesananmu." : "Admin akan mengonfirmasi stok lewat WhatsApp. Bayar tunai saat mengambil pesanan di cabang.");
     stepDone.classList.remove("track-only"); document.getElementById("trkForm").hidden=true; document.getElementById("trkInfo").hidden=true; document.getElementById("trkOther").hidden=true; document.getElementById("doneCode").hidden=false; if(viaJk) watchStatus(code,JK.order.phone,method); else { document.getElementById("doneSt").hidden=true; document.getElementById("drvBox").hidden=true; }
-    setTimeout(function(){ if(viaJk) document.getElementById("strukNote").textContent = method==="qris" ? "Simpan struk ini, lalu kirim bukti bayar QRIS lewat WhatsApp." : "Simpan struk ini dan tunjukkan kode pesanan saat mengambil di cabang."; },0);
+    setTimeout(function(){ if(viaJk) document.getElementById("strukNote").textContent = method==="qris" ? "Simpan struk ini. Kode pesanan dipakai untuk melacak pesanan." : "Simpan struk ini dan tunjukkan kode pesanan saat mengambil di cabang."; },0);
     renderStruk();
     var snap={items:c.items,sum:c.sum,txt:c.txt,cnt:c.cnt}, nm=fNama.value.trim(), br=fCabang.value, nt=fCatatan.value.trim();
     MENU.forEach(function(m){ state[m.id].q=0; });
@@ -1218,12 +1219,13 @@ function boot(){
       r.strukUrl=link;
       var msg=buildMsg(snap,code,method,r)+(link?"\n\nStruk PDF: "+link:""), url=wa(msg);
       sbPost("orders",{code:code,phone:r.phone,customer_name:nm||null,branch:br||null,note:nt||null,items:snap.items,total:snap.sum,payment_method:method,pay_status:method==="qris"?"menunggu":"belum",struk_url:link||null});
+      if(viaJk) return;
       dw.href=url; dw.textContent="Kirim ke WhatsApp admin (dengan tautan struk PDF)"; dw.removeAttribute("aria-disabled");
       if(w && !w.closed){ try{ w.location.href=url; }catch(e){} }
     });
     return w;
   }
-  var ST_TXT={baru:"Menunggu diterima kasir",diterima:"Diterima kasir, sedang disiapkan",siap:"Siap diambil di cabang",diantar:"Sedang diantar ke alamatmu",selesai:"Selesai. Terima kasih!",ditolak:"Ditolak kasir"};
+  var ST_TXT={baru:"Sudah masuk ke kasir cabang",diterima:"Diterima kasir, sedang disiapkan",siap:"Siap diambil di cabang",diantar:"Sedang diantar ke alamatmu",selesai:"Selesai. Terima kasih!",ditolak:"Ditolak kasir"};
   var stT=null;
   function hEsc(t){ return String(t==null?"":t).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   var DRV_T=null, DRV_STEPS=["Diterima kasir","Driver ke cabang","Diantar","Sampai"];
@@ -1235,8 +1237,7 @@ function boot(){
     if(r.take!=="antar"){ var la={baru:1,diterima:2,siap:3,selesai:4}[r.status]||1, ta={baru:"Pesanan masuk, menunggu kasir menerima.",diterima:"Kasir sedang menyiapkan pesananmu.",siap:"Pesanan siap. Silakan ambil di "+prettyBr(r.branch||"cabang")+" dan sebutkan kode pesanan.",selesai:"Pesanan sudah diambil. Terima kasih!"}[r.status]||"";
       bx.innerHTML='<ol class="drv-steps">'+["Pesanan masuk","Disiapkan","Siap diambil","Selesai"].map(function(t,i){ return '<li class="'+(i<la?'on':'')+'">'+t+'</li>'; }).join("")+'</ol><b>'+hEsc(ta)+'</b>'+(r.status!=="selesai"?'<p>Bayar '+(r.method==="qris"?'sudah lewat QRIS':'tunai <b>'+rp(+r.total||0)+'</b> saat mengambil')+'.</p>':''); return; }
     var v=r.drv, fee=rp(+r.ongkir||0), cod=(r.method||(DRV_T&&DRV_T.method))!=="qris", due=cod?(+r.total||0)+(+r.ongkir||0):(+r.ongkir||0), h="", lv=0;
-    if(r.status==="baru") h='<b>Driver JAGA</b><p>Tunggu kasir menerima pesananmu, lalu tombol cari driver aktif.</p><button type="button" class="btn btn-chili" disabled>Cari driver JAGA</button>';
-    else if(!v||v.st==="dibatalkan"){ lv=1; h='<b>Pesananmu sudah diterima kasir</b><p>Pesan driver JAGA untuk mengambil pesanan di '+hEsc(prettyBr(r.branch||""))+' dan mengantarnya ke alamatmu. Fee antar <b>'+fee+'</b> dibayar langsung ke driver'+(cod?'; driver menalangi harga barang dulu':'')+'.</p><button type="button" class="btn btn-chili" id="drvFind">Cari driver JAGA</button>'; }
+    if(!v||v.st==="dibatalkan"){ lv=r.status==="baru"?0:1; h='<b>'+(r.status==="baru"?'Pesananmu sudah masuk ke kasir':'Pesananmu sudah diterima kasir')+'</b><p>Pesan driver JAGA untuk mengambil pesanan di '+hEsc(prettyBr(r.branch||""))+' dan mengantarnya ke alamatmu. Fee antar <b>'+fee+'</b> dibayar langsung ke driver'+(cod?'; driver menalangi harga barang dulu':'')+'.</p><button type="button" class="btn btn-chili" id="drvFind">Cari driver JAGA</button>'; }
     else if(v.st==="mencari_driver"){ lv=1; var si=DRV_T&&DRV_T.si, sec=si&&si.searching?si.secs:0;
       var ex=bx.querySelector(".radar"), rs=document.getElementById("radarS");
       if(ex&&rs&&si&&si.searching){ rs.innerHTML='Radius pencarian '+(si.radius/1000).toLocaleString("id-ID")+' km dari cabang · '+(si.online>0?si.online+' driver aktif di area ini':'belum ada driver aktif di area ini')+'<br>Sudah mencari <span id="radarTm">'+drvTm(sec)+'</span>';

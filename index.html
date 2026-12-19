@@ -1293,7 +1293,7 @@ function boot(){
       document.getElementById("trkForm").hidden=true; document.getElementById("doneCode").hidden=false; document.getElementById("doneCode").textContent=code;
       document.getElementById("doneText").textContent=r.take==="antar"?"Pantau pesanan dan driver JAGA-mu di sini. Halaman ini diperbarui otomatis.":"Pantau status pesananmu di sini. Halaman ini diperbarui otomatis.";
       document.getElementById("trkOther").hidden=false; watchStatus(code,hp,r.method);
-      try{ history.replaceState(null,"","#lacak"); }catch(e){} }).catch(function(){ g.disabled=false; g.textContent="Lacak pesanan"; er.textContent="Koneksi bermasalah. Coba lagi."; });
+      }).catch(function(){ g.disabled=false; g.textContent="Lacak pesanan"; er.textContent="Koneksi bermasalah. Coba lagi."; });
   }
   function openTrack(code,phone){ stepDone.classList.add("track-only"); showStep("done"); drTitle.textContent="Lacak pesanan"; openDrawer();
     var L=lastOrder(); code=code||(L&&L.code); phone=phone||(L&&L.phone);
@@ -1303,7 +1303,8 @@ function boot(){
   document.getElementById("trkOther").onclick=function(){ trackForm("",""); };
   document.querySelectorAll("[data-track]").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); openTrack(); }); });
   (function(){ var q=new URLSearchParams(location.search), c=q.get("lacak"), L=lastOrder(), tb=document.getElementById("trackBtn");
-    if(c||location.hash==="#lacak") setTimeout(function(){ openTrack(c||null, c&&L&&L.code===c.toUpperCase()?L.phone:null); },300);
+    if(location.hash==="#lacak"){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
+    if(c){ try{ history.replaceState(null,"",location.pathname); }catch(e){} setTimeout(function(){ openTrack(c, L&&L.code===c.toUpperCase()?L.phone:null); },300); }
     if(L&&Date.now()-L.at<12*3600e3){ tb.textContent="Lacak pesanan "+L.code; tb.hidden=false; tb.onclick=function(){ openTrack(L.code,L.phone); }; }
   })();
   var sending=false;
